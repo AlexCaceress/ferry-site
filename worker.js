@@ -127,11 +127,53 @@ async function feedback(request, env) {
   return json({ ok: true });
 }
 
+// "Move your whole account" offer on the landing page (#pro). Nothing is sold yet:
+// a click on "Get it for $15" and the email left afterwards are both emailed, to count interest.
+async function preorder(request, env) {
+  if (request.method !== 'POST') return json({ ok: false }, 405);
+  let data;
+  try { data = await request.json(); } catch { return json({ ok: false, error: 'bad-request' }, 400); }
+  if (data.website) return json({ ok: true });
+  const paso = data.paso === 'email' ? 'email' : data.paso === 'click' ? 'click' : null;
+  if (!paso) return json({ ok: false, error: 'bad-request' }, 400);
+  const email = String(data.email || '').trim();
+  if (paso === 'email' && (email.length > 254 || !EMAIL_OK.test(email))) return json({ ok: false, error: 'email' }, 400);
+  const lang = data.lang === 'es' ? 'es' : 'en';
+  const now = new Date();
+  const raw = [
+    `From: Ferry pre-order <${FROM}>`,
+    `To: ${TO}`,
+    ...(paso === 'email' ? [`Reply-To: ${email}`] : []),
+    `Subject: Ferry pre-order ${paso === 'email' ? 'email' : 'click'}: whole account`,
+    `Date: ${now.toUTCString()}`,
+    `Message-ID: <${crypto.randomUUID()}@getferry.net>`,
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=utf-8',
+    '',
+    paso === 'email'
+      ? 'Someone left their email for "Move your whole account" (shown at $15 / 15 EUR, one-time).'
+      : 'Someone clicked "Get it" on "Move your whole account" (shown at $15 / 15 EUR, one-time).',
+    '',
+    `Email: ${paso === 'email' ? email : '(not yet)'}`,
+    `Language: ${lang}`,
+    `Country: ${request.cf && request.cf.country ? request.cf.country : 'unknown'}`,
+    `Time: ${now.toISOString()}`,
+  ].join('\r\n');
+  try {
+    await env.AVISO.send(new EmailMessage(FROM, TO, raw));
+  } catch (e) {
+    console.error('preorder send failed', e && e.message);
+    return json({ ok: false, error: 'send' }, 502);
+  }
+  return json({ ok: true });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/waitlist') return waitlist(request, env);
     if (url.pathname === '/api/feedback') return feedback(request, env);
+    if (url.pathname === '/api/preorder') return preorder(request, env);
     return env.ASSETS.fetch(request);
   },
 };

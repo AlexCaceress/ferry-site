@@ -315,3 +315,21 @@ h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.08; margin: 0; }
   .fb-ops { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .fb-op { transition: none; } }
+
+/* "Move your whole account" offer (#pro) */
+.pro-compra { position: relative; z-index: 1; }
+.pro-lista { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
+.pro-lista li { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; }
+.pro-lista svg { width: 20px; height: 20px; color: var(--verde); margin-top: 2px; }
+.pro-precio { margin: 0 0 14px; display: flex; align-items: baseline; gap: 8px; }
+.pro-precio b { font-size: 40px; letter-spacing: -0.03em; line-height: 1; }
+.pro-precio span { color: var(--suave); }
+.pro-comprar { width: 100%; border: 0; cursor: pointer; font-family: inherit; font-size: 16px; padding: 16px 22px; }
+.pro-compra > .pro-nota { text-align: center; }
+.pro-pronto { margin: 0 0 16px; font-weight: 600; }
+.pro-pronto:focus { outline: none; }
+.fb-oferta { background: var(--grafito); color: #fff; box-shadow: none; }
+.fb-oferta h2 { font-size: 24px; }
+.fb-oferta .fb-sub { color: #B9C1C4; margin: 8px 0 20px; }
+.pro-comprar[hidden], .pro-form[hidden] { display: none; }
+.pro-compra .pro-form { margin-top: 18px; }

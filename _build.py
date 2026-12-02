@@ -67,9 +67,11 @@ T = {
    ('Which browsers are supported?', 'Chrome. Other Chromium browsers such as Edge or Brave may work, but they are not tested yet.'),
    ('Will it keep working?', 'Ferry uses the same pages claude.ai uses. If claude.ai changes, a feature may stop working until Ferry is updated.'),
   ],
-  nav_pro='Any AI', pro_tag='Coming next', pro_h='Ferry for every AI', pro_p='Move your chats, projects and memory between ChatGPT, Claude, Gemini and more. Tell us which move you need and we will email you when it is ready, with early access.',
+  nav_pro='Whole account', pro_tag='Coming soon', pro_h='Move your whole account at once', pro_p='Every project, every chat and your memory, from one Claude account to another in one go. No more moving things one by one.',
+  pro_items=['All your projects, with their instructions and files', 'All your chats, saved and searchable in the new account', 'Your memory, if you want it'],
+  pro_price='$15', pro_price_note='one-time payment', pro_buy='Get it for $15', pro_free='Moving one project at a time stays free.',
+  pro_soon='It is not ready yet. Leave your email and you will be the first to get it, with an early-bird discount.',
   pro_label='Your email', pro_ph='you@example.com', pro_btn='Notify me', pro_note='One email when it is ready. Nothing else.',
-  pro_from='I want to move from', pro_to='to', pro_other='Other',
   pro_ok="You're on the list. Thanks!", pro_err='That did not work. Check the email or write to support@getferry.net.',
   final_h='Ready to move your projects?', final_p='Install Ferry and bring your first project over in a couple of minutes.',
   foot='Ferry is an independent tool, not affiliated with Anthropic. Claude is a trademark of Anthropic.', foot_priv='Privacy policy', foot_guide='Guide: move Claude projects', nav_guide='Guide', faq_guide='Read the full guide: how to move Claude projects to another account', guide_url='guides/move-claude-projects-to-another-account/',
@@ -117,9 +119,11 @@ T = {
    ('¿Qué navegadores funcionan?', 'Chrome. Otros navegadores basados en Chromium, como Edge o Brave, pueden funcionar, pero aún no están probados.'),
    ('¿Seguirá funcionando?', 'Ferry usa las mismas páginas que usa claude.ai. Si claude.ai cambia, alguna función puede dejar de ir hasta que Ferry se actualice.'),
   ],
-  nav_pro='Cualquier IA', pro_tag='Próximamente', pro_h='Ferry para cualquier IA', pro_p='Mueve tus chats, proyectos y memoria entre ChatGPT, Claude, Gemini y más. Dinos qué cambio necesitas y te escribiremos cuando esté listo, con acceso anticipado.',
+  nav_pro='Cuenta entera', pro_tag='Muy pronto', pro_h='Mueve toda tu cuenta de golpe', pro_p='Todos tus proyectos, todos tus chats y tu memoria, de una cuenta de Claude a otra de una vez. Sin ir de uno en uno.',
+  pro_items=['Todos tus proyectos, con sus instrucciones y archivos', 'Todos tus chats, guardados y consultables en la cuenta nueva', 'Tu memoria, si la quieres'],
+  pro_price='15 €', pro_price_note='pago único', pro_buy='Lo quiero por 15 €', pro_free='Mover proyectos de uno en uno sigue siendo gratis.',
+  pro_soon='Todavía no está listo. Déjanos tu correo y serás el primero en tenerlo, con descuento de lanzamiento.',
   pro_label='Tu correo', pro_ph='tu@ejemplo.com', pro_btn='Avisarme', pro_note='Un único correo cuando esté listo. Nada más.',
-  pro_from='Quiero pasar de', pro_to='a', pro_other='Otra',
   pro_ok='¡Ya estás en la lista! Gracias.', pro_err='No ha funcionado. Revisa el correo o escribe a support@getferry.net.',
   final_h='¿Listo para mover tus proyectos?', final_p='Instala Ferry y trae tu primer proyecto en un par de minutos.',
   foot='Ferry es una herramienta independiente, no afiliada a Anthropic. Claude es una marca de Anthropic.', foot_priv='Política de privacidad', foot_guide='Guía: mover proyectos de Claude', nav_guide='Guía', faq_guide='Lee la guía completa: cómo mover proyectos de Claude a otra cuenta', guide_url='guias/mover-proyectos-de-claude-a-otra-cuenta/',
@@ -290,13 +294,13 @@ def page(t):
         {h2('pro-h', t['pro_h'])}
         <p>{t['pro_p']}</p>
       </div>
-      <form class="pro-form" id="lista" novalidate>
-        <div class="pro-ias">
-          <label for="pro-desde">{t['pro_from']}</label>
-          <select id="pro-desde" name="desde">{opciones(t, 'ChatGPT')}</select>
-          <label for="pro-hacia">{t['pro_to']}</label>
-          <select id="pro-hacia" name="hacia">{opciones(t, 'Claude')}</select>
-        </div>
+      <div class="pro-compra">
+        <ul class="pro-lista">{"".join("<li>" + svg(OK, "currentColor", "2.2") + x + "</li>" for x in t["pro_items"])}</ul>
+        <p class="pro-precio"><b>{t['pro_price']}</b> <span>{t['pro_price_note']}</span></p>
+        <button class="boton boton-oscuro pro-comprar" id="comprar" type="button" aria-controls="lista" aria-expanded="false">{t['pro_buy']}</button>
+        <p class="pro-nota">{t['pro_free']}</p>
+      <form class="pro-form" id="lista" novalidate hidden>
+        <p class="pro-pronto" tabindex="-1">{t['pro_soon']}</p>
         <label for="pro-email">{t['pro_label']}</label>
         <div class="pro-fila">
           <input id="pro-email" name="email" type="email" autocomplete="email" required placeholder="{t['pro_ph']}">
@@ -305,6 +309,7 @@ def page(t):
         <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="pro-nota" id="pro-estado" role="status" data-ok="{t['pro_ok']}" data-err="{t['pro_err']}">{t['pro_note']}</p>
       </form>
+      </div>
     </div>
   </section>
 
@@ -343,13 +348,24 @@ def page(t):
   if (!form) return;
   var estado = document.getElementById('pro-estado');
   var boton = form.querySelector('button');
+  var comprar = document.getElementById('comprar');
+  function avisar(datos) {{
+    datos.lang = document.documentElement.lang;
+    return fetch('/api/preorder', {{ method: 'POST', headers: {{ 'content-type': 'application/json' }}, body: JSON.stringify(datos) }});
+  }}
+  comprar.addEventListener('click', function () {{
+    comprar.hidden = true;
+    comprar.setAttribute('aria-expanded', 'true');
+    form.hidden = false;
+    form.querySelector('.pro-pronto').focus();
+    avisar({{ paso: 'click' }}).catch(function () {{}});
+  }});
   form.addEventListener('submit', function (ev) {{
     ev.preventDefault();
     var email = form.email.value.trim();
     if (!form.email.checkValidity() || !email) {{ estado.textContent = estado.dataset.err; estado.className = 'pro-nota mal'; form.email.focus(); return; }}
     boton.disabled = true;
-    fetch('/api/waitlist', {{ method: 'POST', headers: {{ 'content-type': 'application/json' }},
-      body: JSON.stringify({{ email: email, desde: form.desde.value, hacia: form.hacia.value, lang: document.documentElement.lang, website: form.website.value }}) }})
+    avisar({{ paso: 'email', email: email, website: form.website.value }})
       .then(function (r) {{ return r.json().then(function (d) {{ if (!r.ok || !d.ok) throw new Error('x'); }}); }})
       .then(function () {{ estado.textContent = estado.dataset.ok; estado.className = 'pro-nota bien'; form.reset(); }})
       .catch(function () {{ estado.textContent = estado.dataset.err; estado.className = 'pro-nota mal'; }})
@@ -546,6 +562,7 @@ F = {
  'welcome_en': dict(
   lang='en', base='../', home='../', tipo='welcome', other='../es/bienvenida/', other_lang='es', other_name='Español', privacy='../privacy.html',
   title='Ferry is installed', h1='Ferry is ready',
+  oferta=('Need to move your whole account at once?', 'Every project, every chat and your memory in one go. Coming soon, $15 one-time.', 'See how it works'),
   lead='Before you start, a few quick questions. Your answers decide what Ferry does next.',
   preguntas=[
    ('que', 'checkbox', 'What do you want to move?', 'pick any', [
@@ -575,6 +592,7 @@ F = {
  'welcome_es': dict(
   lang='es', base='../../', home='../', tipo='welcome', other='../../welcome/', other_lang='en', other_name='English', privacy='../../privacy.html#es',
   title='Ferry está instalado', h1='Ferry ya está listo',
+  oferta=('¿Necesitas mover toda la cuenta de golpe?', 'Todos tus proyectos, todos tus chats y tu memoria de una vez. Muy pronto, 15 € pago único.', 'Ver cómo funciona'),
   lead='Antes de empezar, unas preguntas rápidas. Tus respuestas deciden qué hace Ferry a continuación.',
   preguntas=[
    ('que', 'checkbox', '¿Qué quieres mover?', 'marca las que quieras', [
@@ -699,6 +717,15 @@ def feedback(f):
         <legend>{pregunta}{extra}</legend>
         <div class="fb-ops">{ops}</div>
       </fieldset>'''
+    oferta = ''
+    if f.get('oferta'):
+        oh, op, ob = f['oferta']
+        oferta = f'''
+  <section class="fb-tarjeta fb-oferta" aria-labelledby="fb-oferta">
+    <h2 id="fb-oferta">{oh}</h2>
+    <p class="fb-sub">{op}</p>
+    <a class="boton boton-amarillo" href="{f['home']}#pro">{ob}</a>
+  </section>'''
     otra = ''
     if f['again']:
         otra = f'<p class="fb-otra" id="fb-otra" hidden>{f["again"]} <a href="{STORE}">{f["again_link"]}</a></p>'
@@ -736,7 +763,7 @@ def feedback(f):
       </div>
     </form>
     {otra}
-  </section>{pasos}
+  </section>{oferta}{pasos}
   </main>
 </div>
 <footer class="pie">

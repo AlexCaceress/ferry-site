@@ -44,7 +44,7 @@
         <a class="ancla" href="#how">How it works</a>
         <a class="ancla" href="#privacy">Privacy</a>
         <a class="ancla" href="#faq">FAQ</a>
-        <a class="ancla" href="#pro">Any AI</a>
+        <a class="ancla" href="#pro">Whole account</a>
         <a class="idioma" href="es/" lang="es" hreflang="es">Español</a>
         <a class="boton boton-oscuro boton-pequeno" href="https://chromewebstore.google.com/detail/hflghkalnkgcmkpppfkpddelokimodag">Add to Chrome</a>
       </nav>
@@ -144,17 +144,17 @@
   <section class="seccion" id="pro" aria-labelledby="pro-h">
     <div class="pro" data-aparece>
       <div class="pro-texto">
-        <span class="pro-marca"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1417" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z"/></svg>Coming next</span>
-        <h2 id="pro-h" data-aparece><span class="palabra" style="--i:0">Ferry</span> <span class="palabra" style="--i:1">for</span> <span class="palabra" style="--i:2">every</span> <span class="palabra" style="--i:3">AI</span></h2>
-        <p>Move your chats, projects and memory between ChatGPT, Claude, Gemini and more. Tell us which move you need and we will email you when it is ready, with early access.</p>
+        <span class="pro-marca"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1417" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z"/></svg>Coming soon</span>
+        <h2 id="pro-h" data-aparece><span class="palabra" style="--i:0">Move</span> <span class="palabra" style="--i:1">your</span> <span class="palabra" style="--i:2">whole</span> <span class="palabra" style="--i:3">account</span> <span class="palabra" style="--i:4">at</span> <span class="palabra" style="--i:5">once</span></h2>
+        <p>Every project, every chat and your memory, from one Claude account to another in one go. No more moving things one by one.</p>
       </div>
-      <form class="pro-form" id="lista" novalidate>
-        <div class="pro-ias">
-          <label for="pro-desde">I want to move from</label>
-          <select id="pro-desde" name="desde"><option selected>ChatGPT</option><option>Claude</option><option>Gemini</option><option>Copilot</option><option>Perplexity</option><option>Grok</option><option>DeepSeek</option><option value="Other">Other</option></select>
-          <label for="pro-hacia">to</label>
-          <select id="pro-hacia" name="hacia"><option>ChatGPT</option><option selected>Claude</option><option>Gemini</option><option>Copilot</option><option>Perplexity</option><option>Grok</option><option>DeepSeek</option><option value="Other">Other</option></select>
-        </div>
+      <div class="pro-compra">
+        <ul class="pro-lista"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>All your projects, with their instructions and files</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>All your chats, saved and searchable in the new account</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your memory, if you want it</li></ul>
+        <p class="pro-precio"><b>$15</b> <span>one-time payment</span></p>
+        <button class="boton boton-oscuro pro-comprar" id="comprar" type="button" aria-controls="lista" aria-expanded="false">Get it for $15</button>
+        <p class="pro-nota">Moving one project at a time stays free.</p>
+      <form class="pro-form" id="lista" novalidate hidden>
+        <p class="pro-pronto" tabindex="-1">It is not ready yet. Leave your email and you will be the first to get it, with an early-bird discount.</p>
         <label for="pro-email">Your email</label>
         <div class="pro-fila">
           <input id="pro-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
@@ -163,6 +163,7 @@
         <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="pro-nota" id="pro-estado" role="status" data-ok="You're on the list. Thanks!" data-err="That did not work. Check the email or write to support@getferry.net.">One email when it is ready. Nothing else.</p>
       </form>
+      </div>
     </div>
   </section>
 
@@ -201,13 +202,24 @@
   if (!form) return;
   var estado = document.getElementById('pro-estado');
   var boton = form.querySelector('button');
+  var comprar = document.getElementById('comprar');
+  function avisar(datos) {
+    datos.lang = document.documentElement.lang;
+    return fetch('/api/preorder', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos) });
+  }
+  comprar.addEventListener('click', function () {
+    comprar.hidden = true;
+    comprar.setAttribute('aria-expanded', 'true');
+    form.hidden = false;
+    form.querySelector('.pro-pronto').focus();
+    avisar({ paso: 'click' }).catch(function () {});
+  });
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var email = form.email.value.trim();
     if (!form.email.checkValidity() || !email) { estado.textContent = estado.dataset.err; estado.className = 'pro-nota mal'; form.email.focus(); return; }
     boton.disabled = true;
-    fetch('/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ email: email, desde: form.desde.value, hacia: form.hacia.value, lang: document.documentElement.lang, website: form.website.value }) })
+    avisar({ paso: 'email', email: email, website: form.website.value })
       .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw new Error('x'); }); })
       .then(function () { estado.textContent = estado.dataset.ok; estado.className = 'pro-nota bien'; form.reset(); })
       .catch(function () { estado.textContent = estado.dataset.err; estado.className = 'pro-nota mal'; })
