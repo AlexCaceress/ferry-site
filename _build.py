@@ -641,6 +641,42 @@ F = {
   again='Si vuelves a necesitar Ferry, sigue siendo gratis.', again_link='Añadir Ferry a Chrome',
   foot='Ferry es una herramienta independiente, no afiliada a Anthropic. Claude es una marca de Anthropic.', foot_priv='Política de privacidad',
  ),
+ 'report_en': dict(
+  lang='en', base='../', home='../', tipo='report', other='../es/problema/', other_lang='es', other_name='Español', privacy='../privacy.html',
+  title='Report a problem with Ferry', h1='Something went wrong?',
+  lead='Tell me what happened and I will fix it. If you leave your email, I will reply.',
+  preguntas=[
+   ('motivo', 'radio', 'Where did it fail?', '', [
+     ('export', 'Saving a project or chat'), ('import', 'Bringing a file into an account'),
+     ('chat', 'Continuing a chat'), ('other', 'Something else')]),
+  ],
+  text_label='What happened?', optional='optional',
+  text_ph='What you did, what you expected and what you saw. If there was an error message, paste it here.',
+  email_label='Your email, so I can reply',
+  btn='Send', note='Only what you fill in here is sent, and only when you press Send.',
+  ok='Thanks! I will look into it as soon as I can.', need='Pick an option or write a few words first.',
+  err='That did not work. Try again or write to support@getferry.net.', mail='Check the email address, or leave it empty.',
+  steps_h='', steps=[], open_claude='', again='', again_link='',
+  foot='Ferry is an independent tool, not affiliated with Anthropic. Claude is a trademark of Anthropic.', foot_priv='Privacy policy',
+ ),
+ 'report_es': dict(
+  lang='es', base='../../', home='../', tipo='report', other='../../report/', other_lang='en', other_name='English', privacy='../../privacy.html#es',
+  title='Reportar un problema con Ferry', h1='¿Algo ha fallado?',
+  lead='Cuéntame qué ha pasado y lo arreglo. Si dejas tu correo, te respondo.',
+  preguntas=[
+   ('motivo', 'radio', '¿Dónde ha fallado?', '', [
+     ('export', 'Al guardar un proyecto o un chat'), ('import', 'Al traer un archivo a una cuenta'),
+     ('chat', 'Al continuar un chat'), ('other', 'En otra cosa')]),
+  ],
+  text_label='¿Qué ha pasado?', optional='opcional',
+  text_ph='Qué hiciste, qué esperabas y qué viste. Si salió un mensaje de error, pégalo aquí.',
+  email_label='Tu correo, para poder responderte',
+  btn='Enviar', note='Solo se envía lo que rellenes aquí, y solo cuando pulses Enviar.',
+  ok='¡Gracias! Lo miro lo antes posible.', need='Elige una opción o escribe algo primero.',
+  err='No ha funcionado. Prueba otra vez o escribe a support@getferry.net.', mail='Revisa el correo o déjalo vacío.',
+  steps_h='', steps=[], open_claude='', again='', again_link='',
+  foot='Ferry es una herramienta independiente, no afiliada a Anthropic. Claude es una marca de Anthropic.', foot_priv='Política de privacidad',
+ ),
 }
 
 def feedback(f):
@@ -757,7 +793,7 @@ for ruta, g in [(('guides', 'move-claude-projects-to-another-account'), G['en'])
     d = os.path.join(here, *ruta)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(guide(g))
-for ruta, f in [(('welcome',), F['welcome_en']), (('es', 'bienvenida'), F['welcome_es']), (('bye',), F['bye_en']), (('es', 'adios'), F['bye_es'])]:
+for ruta, f in [(('welcome',), F['welcome_en']), (('es', 'bienvenida'), F['welcome_es']), (('bye',), F['bye_en']), (('es', 'adios'), F['bye_es']), (('report',), F['report_en']), (('es', 'problema'), F['report_es'])]:
     d = os.path.join(here, *ruta)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(feedback(f))
