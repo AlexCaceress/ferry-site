@@ -67,9 +67,9 @@ T = {
    ('Which browsers are supported?', 'Chrome. Other Chromium browsers such as Edge or Brave may work, but they are not tested yet.'),
    ('Will it keep working?', 'Ferry uses the same pages claude.ai uses. If claude.ai changes, a feature may stop working until Ferry is updated.'),
   ],
-  nav_pro='Whole account', pro_tag='Coming soon', pro_h='Move your whole account at once', pro_p='Every project, every chat and your memory, from one Claude account to another in one go. No more moving things one by one.',
-  pro_items=['All your projects, with their instructions and files', 'All your chats, saved and searchable in the new account', 'Your memory, if you want it'],
-  pro_price='$15', pro_price_note='one-time payment', pro_buy='Get it for $15', pro_free='Moving one project at a time stays free.',
+  nav_pro='Whole account', pro_tag='New', pro_h='Move your whole account at once', pro_p='Save your whole Claude account in one file and bring it to another account, even one with a different email. Your projects arrive complete, and you choose which chats to keep using there.',
+  pro_items=['All your projects, with their instructions, files and memory', 'Every chat saved in the file, and the ones you choose ready to continue', 'Your memory, if you want it'],
+  pro_price='Free', pro_price_note='for now', pro_buy="Add to Chrome, it's free", pro_free="Chats arrive as new chats with the old conversation attached: Claude doesn't let anyone recreate old chats exactly as they were.",
   pro_soon='It is not ready yet. Leave your email and you will be the first to get it, with an early-bird discount.',
   pro_label='Your email', pro_ph='you@example.com', pro_btn='Notify me', pro_note='One email when it is ready. Nothing else.',
   pro_ok="You're on the list. Thanks!", pro_err='That did not work. Check the email or write to support@getferry.net.',
@@ -119,9 +119,9 @@ T = {
    ('¿Qué navegadores funcionan?', 'Chrome. Otros navegadores basados en Chromium, como Edge o Brave, pueden funcionar, pero aún no están probados.'),
    ('¿Seguirá funcionando?', 'Ferry usa las mismas páginas que usa claude.ai. Si claude.ai cambia, alguna función puede dejar de ir hasta que Ferry se actualice.'),
   ],
-  nav_pro='Cuenta entera', pro_tag='Muy pronto', pro_h='Mueve toda tu cuenta de golpe', pro_p='Todos tus proyectos, todos tus chats y tu memoria, de una cuenta de Claude a otra de una vez. Sin ir de uno en uno.',
-  pro_items=['Todos tus proyectos, con sus instrucciones y archivos', 'Todos tus chats, guardados y consultables en la cuenta nueva', 'Tu memoria, si la quieres'],
-  pro_price='15 €', pro_price_note='pago único', pro_buy='Lo quiero por 15 €', pro_free='Mover proyectos de uno en uno sigue siendo gratis.',
+  nav_pro='Cuenta entera', pro_tag='Nuevo', pro_h='Mueve toda tu cuenta de golpe', pro_p='Guarda toda tu cuenta de Claude en un archivo y tráela a otra cuenta, aunque tenga otro correo. Los proyectos llegan completos y tú eliges qué chats quieres seguir usando allí.',
+  pro_items=['Todos tus proyectos, con sus instrucciones, archivos y memoria', 'Todos tus chats guardados en el archivo, y los que elijas listos para seguir', 'Tu memoria, si la quieres'],
+  pro_price='Gratis', pro_price_note='por ahora', pro_buy='Añadir a Chrome, es gratis', pro_free='Los chats llegan como chats nuevos con la conversación anterior adjunta: Claude no deja recrear los chats antiguos tal cual.',
   pro_soon='Todavía no está listo. Déjanos tu correo y serás el primero en tenerlo, con descuento de lanzamiento.',
   pro_label='Tu correo', pro_ph='tu@ejemplo.com', pro_btn='Avisarme', pro_note='Un único correo cuando esté listo. Nada más.',
   pro_ok='¡Ya estás en la lista! Gracias.', pro_err='No ha funcionado. Revisa el correo o escribe a support@getferry.net.',
@@ -297,18 +297,8 @@ def page(t):
       <div class="pro-compra">
         <ul class="pro-lista">{"".join("<li>" + svg(OK, "currentColor", "2.2") + x + "</li>" for x in t["pro_items"])}</ul>
         <p class="pro-precio"><b>{t['pro_price']}</b> <span>{t['pro_price_note']}</span></p>
-        <button class="boton boton-oscuro pro-comprar" id="comprar" type="button" aria-controls="lista" aria-expanded="false">{t['pro_buy']}</button>
+        <a class="boton boton-oscuro pro-comprar" href="{STORE}">{t['pro_buy']}</a>
         <p class="pro-nota">{t['pro_free']}</p>
-      <form class="pro-form" id="lista" novalidate hidden>
-        <p class="pro-pronto" tabindex="-1">{t['pro_soon']}</p>
-        <label for="pro-email">{t['pro_label']}</label>
-        <div class="pro-fila">
-          <input id="pro-email" name="email" type="email" autocomplete="email" required placeholder="{t['pro_ph']}">
-          <button class="boton boton-oscuro" type="submit">{t['pro_btn']}</button>
-        </div>
-        <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="pro-nota" id="pro-estado" role="status" data-ok="{t['pro_ok']}" data-err="{t['pro_err']}">{t['pro_note']}</p>
-      </form>
       </div>
     </div>
   </section>
@@ -562,7 +552,7 @@ F = {
  'welcome_en': dict(
   lang='en', base='../', home='../', tipo='welcome', other='../es/bienvenida/', other_lang='es', other_name='Español', privacy='../privacy.html',
   title='Ferry is installed', h1='Ferry is ready',
-  oferta=('Need to move your whole account at once?', 'Every project, every chat and your memory in one go. Coming soon, $15 one-time.', 'See how it works'),
+  oferta=('Need to move your whole account at once?', 'Every project, every chat and your memory in one go: in Ferry, choose "Take from this account" and then "Whole account". Free for now.', 'See how it works'),
   lead='Before you start, a few quick questions. Your answers decide what Ferry does next.',
   preguntas=[
    ('que', 'checkbox', 'What do you want to move?', 'pick any', [
@@ -592,7 +582,7 @@ F = {
  'welcome_es': dict(
   lang='es', base='../../', home='../', tipo='welcome', other='../../welcome/', other_lang='en', other_name='English', privacy='../../privacy.html#es',
   title='Ferry está instalado', h1='Ferry ya está listo',
-  oferta=('¿Necesitas mover toda la cuenta de golpe?', 'Todos tus proyectos, todos tus chats y tu memoria de una vez. Muy pronto, 15 € pago único.', 'Ver cómo funciona'),
+  oferta=('¿Necesitas mover toda la cuenta de golpe?', 'Todos tus proyectos, todos tus chats y tu memoria de una vez: en Ferry, elige «Llevar desde esta cuenta» y luego «Toda la cuenta». Gratis por ahora.', 'Ver cómo funciona'),
   lead='Antes de empezar, unas preguntas rápidas. Tus respuestas deciden qué hace Ferry a continuación.',
   preguntas=[
    ('que', 'checkbox', '¿Qué quieres mover?', 'marca las que quieras', [
