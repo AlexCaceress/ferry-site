@@ -198,6 +198,7 @@ def page(t):
         <a class="ancla" href="#privacy">{t['nav_priv']}</a>
         <a class="ancla" href="#faq">{t['nav_faq']}</a>
         <a class="ancla" href="#pro">{t['nav_pro']}</a>
+        <a class="ancla" href="{t['guides_url']}">{t['nav_guides']}</a>
         <a class="idioma" href="{t['other']}" lang="{t['other_lang']}" hreflang="{t['other_lang']}">{t['other_name']}</a>
         <a class="boton boton-oscuro boton-pequeno" href="{STORE}">{t['add']}</a>
       </nav>
@@ -313,7 +314,7 @@ def page(t):
 <footer class="pie">
   <div class="envoltura">
     <p class="aviso">{t['foot']}</p>
-    <a href="{t['guide_url']}">{t['foot_guide']}</a>
+    <a href="{t['guides_url']}">{t['nav_guides']}</a>
     <a href="{t['privacy']}">{t['foot_priv']}</a>
     <a href="mailto:{EMAIL}">{EMAIL}</a>
     <a href="{t['other']}" lang="{t['other_lang']}" hreflang="{t['other_lang']}">{t['other_name']}</a>
@@ -997,6 +998,46 @@ for en, es, _t1, _t2 in TODAS_GUIAS[2:]:
     G3[en]['en']['related'] = _mas_guias('en', en)
     G3[en]['es']['related'] = _mas_guias('es', es)
     G3_RUTAS += [(('guides', en), G3[en]['en']), (('es', 'guias', es), G3[en]['es'])]
+
+# ---------- Página con todas las guías (16 Dec 2026) ----------
+T['en']['nav_guides'] = 'Guides'; T['en']['guides_url'] = 'guides/'
+T['es']['nav_guides'] = 'Guías'; T['es']['guides_url'] = 'guias/'
+
+RESUMENES = {
+ 'move-claude-chats-to-another-account': ('Yes, you can: save every chat and keep using the ones you need, even with a different email.', 'Sí se puede: guarda todos tus chats y sigue usando los que necesites, aunque tengas otro correo.'),
+ 'move-claude-projects-to-another-account': ('Move a project with its instructions, files, memory and chats.', 'Mueve un proyecto con sus instrucciones, archivos, memoria y chats.'),
+ 'change-claude-email': ("Claude can't change it. Switch to a new email without losing anything.", 'Claude no deja cambiarlo. Pasa a un correo nuevo sin perder nada.'),
+ 'save-claude-chats-before-leaving-company': ('Your work account is closing. Save what you can keep before your last day.', 'Tu cuenta del trabajo se cierra. Guarda lo que puedas llevarte antes de tu último día.'),
+ 'claude-team-to-pro': ("Claude only moves accounts into a team. Here's how to go the other way.", 'Claude solo mueve cuentas hacia un equipo. Así se hace al revés.'),
+ 'export-claude-chat': ('Save any chat as a Markdown file in seconds.', 'Guarda cualquier chat como archivo Markdown en segundos.'),
+}
+def _indice(lang):
+    filas = ''
+    for en, es, t_en, t_es in TODAS_GUIAS:
+        slug, titulo, resumen = (en, t_en, RESUMENES[en][0]) if lang == 'en' else (es, t_es, RESUMENES[en][1])
+        filas += f'<tr><td><a href="{slug}/"><b>{titulo}</b></a><br>{resumen}</td></tr>'
+    return f'<div class="tabla"><table><tbody>{filas}</tbody></table></div>'
+GI = {
+ 'en': dict(lang='en', base='../', home='../', other='../es/guias/', other_lang='es', other_name='Español',
+   canon='https://getferry.net/guides/', alt_en='https://getferry.net/guides/', alt_es='https://getferry.net/es/guias/', date='2026-12-16',
+   title='Guides: move, back up and export your Claude chats and projects · Ferry',
+   desc='Step-by-step guides to move Claude chats and projects to another account, change your Claude email, leave a company account or export a single chat.',
+   add='Add to Chrome', updated='Updated 16 December 2026', h1='Guides',
+   lead='Moving to another Claude account, changing your email, leaving a company account or saving a single chat: what Claude lets you do, and how to do the rest.',
+   body=_indice('en'), related='',
+   cta_h='Move your account with Ferry', cta_p='Free, no sign-up, and it runs in your browser.', cta="Add to Chrome, it's free",
+   foot='Ferry is an independent tool, not affiliated with Anthropic. Claude is a trademark of Anthropic.', foot_priv='Privacy policy', privacy='../privacy.html'),
+ 'es': dict(lang='es', base='../../', home='../', other='../../guides/', other_lang='en', other_name='English',
+   canon='https://getferry.net/es/guias/', alt_en='https://getferry.net/guides/', alt_es='https://getferry.net/es/guias/', date='2026-12-16',
+   title='Guías: mover, guardar y exportar tus chats y proyectos de Claude · Ferry',
+   desc='Guías paso a paso para mover chats y proyectos de Claude a otra cuenta, cambiar el correo de Claude, dejar una cuenta de empresa o exportar un chat.',
+   add='Añadir a Chrome', updated='Actualizadas el 16 de diciembre de 2026', h1='Guías',
+   lead='Pasar a otra cuenta de Claude, cambiar el correo, dejar la cuenta de la empresa o guardar un solo chat: qué te deja hacer Claude y cómo hacer el resto.',
+   body=_indice('es'), related='',
+   cta_h='Mueve tu cuenta con Ferry', cta_p='Gratis, sin registro y funciona en tu navegador.', cta='Añadir a Chrome, es gratis',
+   foot='Ferry es una herramienta independiente, no afiliada a Anthropic. Claude es una marca de Anthropic.', foot_priv='Política de privacidad', privacy='../../privacy.html#es'),
+}
+G3_RUTAS += [(('guides',), GI['en']), (('es', 'guias'), GI['es'])]
 
 def guide(g):
     b = g['base']
