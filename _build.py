@@ -1117,10 +1117,10 @@ F = {
   ],
   text_label='What would Ferry need to do to be really useful to you?', optional='optional',
   text_ph='Anything you are missing, in your own words.',
-  email_label='Your email, if you would like a reply',
+  email_label='Your email', email_req=True, email_hint='So I can reply and help you if something does not work. I will not share it or send you spam.',
   btn='Send', note='Only what you fill in here is sent, and only when you press Send.',
   ok='Thanks! It really helps decide what Ferry does next.', need='Tick something or write a few words first.',
-  err='That did not work. Try again or write to support@getferry.net.', mail='Check the email address, or leave it empty.',
+  err='That did not work. Try again or write to support@getferry.net.', mail='Write a valid email address.',
   steps_h='How to move your first project',
   steps=[
    ('Pin Ferry', 'Click the puzzle icon at the top right of Chrome and pin Ferry, so it is always one click away.'),
@@ -1147,10 +1147,10 @@ F = {
   ],
   text_label='¿Qué tendría que hacer Ferry para que te fuera de verdad útil?', optional='opcional',
   text_ph='Lo que eches en falta, con tus palabras.',
-  email_label='Tu correo, si quieres que te respondamos',
+  email_label='Tu correo', email_req=True, email_hint='Para poder responderte y ayudarte si algo falla. No lo compartimos ni te mandamos spam.',
   btn='Enviar', note='Solo se envía lo que rellenes aquí, y solo cuando pulses Enviar.',
   ok='¡Gracias! Ayuda mucho a decidir qué hace Ferry después.', need='Marca alguna opción o escribe unas palabras primero.',
-  err='No ha funcionado. Prueba otra vez o escribe a support@getferry.net.', mail='Revisa el correo o déjalo vacío.',
+  err='No ha funcionado. Prueba otra vez o escribe a support@getferry.net.', mail='Escribe un correo válido.',
   steps_h='Cómo mover tu primer proyecto',
   steps=[
    ('Fija Ferry', 'Pulsa el icono del puzle, arriba a la derecha de Chrome, y fija Ferry para tenerlo siempre a un clic.'),
@@ -1212,10 +1212,10 @@ F = {
   ],
   text_label='What happened?', optional='optional',
   text_ph='What you did, what you expected and what you saw. If there was an error message, paste it here.',
-  email_label='Your email, so I can reply',
+  email_label='Your email, so I can reply', email_req=True,
   btn='Send', note='Only what you fill in here is sent, and only when you press Send.',
   ok='Thanks! I will look into it as soon as I can.', need='Pick an option or write a few words first.',
-  err='That did not work. Try again or write to support@getferry.net.', mail='Check the email address, or leave it empty.',
+  err='That did not work. Try again or write to support@getferry.net.', mail='Write a valid email address, so I can reply.',
   steps_h='', steps=[], open_claude='', again='', again_link='',
   foot='Ferry is an independent tool, not affiliated with Anthropic. Claude is a trademark of Anthropic.', foot_priv='Privacy policy',
  ),
@@ -1230,10 +1230,10 @@ F = {
   ],
   text_label='¿Qué ha pasado?', optional='opcional',
   text_ph='Qué hiciste, qué esperabas y qué viste. Si salió un mensaje de error, pégalo aquí.',
-  email_label='Tu correo, para poder responderte',
+  email_label='Tu correo, para poder responderte', email_req=True,
   btn='Enviar', note='Solo se envía lo que rellenes aquí, y solo cuando pulses Enviar.',
   ok='¡Gracias! Lo miro lo antes posible.', need='Elige una opción o escribe algo primero.',
-  err='No ha funcionado. Prueba otra vez o escribe a support@getferry.net.', mail='Revisa el correo o déjalo vacío.',
+  err='No ha funcionado. Prueba otra vez o escribe a support@getferry.net.', mail='Escribe un correo válido, para poder responderte.',
   steps_h='', steps=[], open_claude='', again='', again_link='',
   foot='Ferry es una herramienta independiente, no afiliada a Anthropic. Claude es una marca de Anthropic.', foot_priv='Política de privacidad',
  ),
@@ -1293,11 +1293,12 @@ def feedback(f):
   <section class="fb-tarjeta" aria-labelledby="fb-h">
     <h1 id="fb-h">{f['h1']}</h1>
     <p class="fb-entrada">{f['lead']}</p>
-    <form class="fb-form" id="fb" novalidate data-tipo="{f['tipo']}">{grupos}
+    <form class="fb-form" id="fb" novalidate data-tipo="{f['tipo']}" data-mailreq="{'1' if f.get('email_req') else ''}">{grupos}
       <label for="fb-texto">{f['text_label']} <span class="fb-opc">({f['optional']})</span></label>
       <textarea id="fb-texto" name="texto" rows="3" maxlength="2000" placeholder="{f['text_ph']}"></textarea>
-      <label for="fb-email">{f['email_label']} <span class="fb-opc">({f['optional']})</span></label>
-      <input id="fb-email" name="email" type="email" autocomplete="email" maxlength="254">
+      <label for="fb-email">{f['email_label']}{'' if f.get('email_req') else ' <span class="fb-opc">(' + f['optional'] + ')</span>'}</label>
+      {'<p class="fb-opc" id="fb-email-pista" style="margin:-4px 0 10px;font-size:14px">' + f['email_hint'] + '</p>' if f.get('email_hint') else ''}
+      <input id="fb-email" name="email" type="email" autocomplete="email" maxlength="254"{' required aria-required="true"' if f.get('email_req') else ''}{' aria-describedby="fb-email-pista"' if f.get('email_hint') else ''}>
       <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="fb-envio">
         <button class="boton boton-oscuro" type="submit">{f['btn']}</button>
@@ -1321,6 +1322,18 @@ def feedback(f):
   var estado = document.getElementById('fb-estado');
   var boton = form.querySelector('button');
   var v = new URLSearchParams(location.search).get('v') || '';
+  // Anonymous count of installs and removals: only pages opened by Ferry carry ?v=.
+  // Just the event and Ferry's version are sent (no cookies, nothing about the person).
+  if (v && (form.dataset.tipo === 'welcome' || form.dataset.tipo === 'bye')) {{
+    try {{
+      var clave = 'ferry-contado-' + form.dataset.tipo;
+      if (!sessionStorage.getItem(clave)) {{
+        sessionStorage.setItem(clave, '1');
+        var cuerpo = JSON.stringify({{ tipo: form.dataset.tipo === 'welcome' ? 'install' : 'uninstall', version: v }});
+        if (!(navigator.sendBeacon && navigator.sendBeacon('/api/hit', cuerpo))) fetch('/api/hit', {{ method: 'POST', body: cuerpo, keepalive: true }});
+      }}
+    }} catch (e) {{}}
+  }}
   function aviso(texto, clase) {{ estado.textContent = texto; estado.className = 'pro-nota ' + clase; }}
   function marcados(nombre) {{
     return Array.prototype.map.call(form.querySelectorAll('input[name=' + nombre + ']:checked'), function (i) {{ return i.value; }});
@@ -1331,7 +1344,8 @@ def feedback(f):
     var texto = form.texto.value.trim();
     var email = form.email.value.trim();
     if (!datos.motivo && !datos.que.length && !datos.donde.length && !texto) {{ aviso(estado.dataset.need, 'mal'); return; }}
-    if (email && !form.email.checkValidity()) {{ aviso(estado.dataset.mail, 'mal'); form.email.focus(); return; }}
+    var obligatorio = form.dataset.mailreq === '1';
+    if ((email || obligatorio) && !(email && form.email.checkValidity())) {{ aviso(estado.dataset.mail, 'mal'); form.email.focus(); return; }}
     datos.texto = texto; datos.email = email; datos.version = v;
     datos.lang = document.documentElement.lang; datos.website = form.website.value;
     boton.disabled = true;

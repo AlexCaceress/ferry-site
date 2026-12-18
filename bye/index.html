@@ -20,7 +20,7 @@
   <section class="fb-tarjeta" aria-labelledby="fb-h">
     <h1 id="fb-h">Ferry has been removed</h1>
     <p class="fb-entrada">Thanks for trying it. Could you tell us why you are leaving? It takes ten seconds.</p>
-    <form class="fb-form" id="fb" novalidate data-tipo="bye">
+    <form class="fb-form" id="fb" novalidate data-tipo="bye" data-mailreq="">
       <fieldset>
         <legend>Why did you remove Ferry?</legend>
         <div class="fb-ops"><label class="fb-op"><input type="radio" name="motivo" value="done"><span>I already moved what I needed</span></label><label class="fb-op"><input type="radio" name="motivo" value="broken"><span>It did not work or showed an error</span></label><label class="fb-op"><input type="radio" name="motivo" value="missing"><span>It does not move what I need</span></label><label class="fb-op"><input type="radio" name="motivo" value="hard"><span>It was hard to use</span></label><label class="fb-op"><input type="radio" name="motivo" value="trust"><span>I was not comfortable giving it access</span></label><label class="fb-op"><input type="radio" name="motivo" value="trying"><span>I was just trying it</span></label><label class="fb-op"><input type="radio" name="motivo" value="other"><span>Something else</span></label></div>
@@ -28,6 +28,7 @@
       <label for="fb-texto">What should Ferry do differently? <span class="fb-opc">(optional)</span></label>
       <textarea id="fb-texto" name="texto" rows="3" maxlength="2000" placeholder="What happened, or what was missing."></textarea>
       <label for="fb-email">Your email, if you would like a reply <span class="fb-opc">(optional)</span></label>
+      
       <input id="fb-email" name="email" type="email" autocomplete="email" maxlength="254">
       <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="fb-envio">
@@ -52,6 +53,18 @@
   var estado = document.getElementById('fb-estado');
   var boton = form.querySelector('button');
   var v = new URLSearchParams(location.search).get('v') || '';
+  // Anonymous count of installs and removals: only pages opened by Ferry carry ?v=.
+  // Just the event and Ferry's version are sent (no cookies, nothing about the person).
+  if (v && (form.dataset.tipo === 'welcome' || form.dataset.tipo === 'bye')) {
+    try {
+      var clave = 'ferry-contado-' + form.dataset.tipo;
+      if (!sessionStorage.getItem(clave)) {
+        sessionStorage.setItem(clave, '1');
+        var cuerpo = JSON.stringify({ tipo: form.dataset.tipo === 'welcome' ? 'install' : 'uninstall', version: v });
+        if (!(navigator.sendBeacon && navigator.sendBeacon('/api/hit', cuerpo))) fetch('/api/hit', { method: 'POST', body: cuerpo, keepalive: true });
+      }
+    } catch (e) {}
+  }
   function aviso(texto, clase) { estado.textContent = texto; estado.className = 'pro-nota ' + clase; }
   function marcados(nombre) {
     return Array.prototype.map.call(form.querySelectorAll('input[name=' + nombre + ']:checked'), function (i) { return i.value; });
@@ -62,7 +75,8 @@
     var texto = form.texto.value.trim();
     var email = form.email.value.trim();
     if (!datos.motivo && !datos.que.length && !datos.donde.length && !texto) { aviso(estado.dataset.need, 'mal'); return; }
-    if (email && !form.email.checkValidity()) { aviso(estado.dataset.mail, 'mal'); form.email.focus(); return; }
+    var obligatorio = form.dataset.mailreq === '1';
+    if ((email || obligatorio) && !(email && form.email.checkValidity())) { aviso(estado.dataset.mail, 'mal'); form.email.focus(); return; }
     datos.texto = texto; datos.email = email; datos.version = v;
     datos.lang = document.documentElement.lang; datos.website = form.website.value;
     boton.disabled = true;

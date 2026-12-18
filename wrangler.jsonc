@@ -1,5 +1,5 @@
 // Cloudflare Workers config for getferry.net.
-// Static files are served as assets; worker.js only handles /api/waitlist (the Ferry Pro waitlist form).
+// Static files are served as assets; worker.js handles the /api/ routes (forms and anonymous counters).
 {
   "name": "ferry-site",
   "main": "worker.js",
@@ -11,5 +11,9 @@
   },
   "send_email": [
     { "name": "AVISO", "destination_address": "ferry.extension@gmail.com" }
+  ],
+  // Anonymous counters of installs, removals and forms sent (see worker.js)
+  "d1_databases": [
+    { "binding": "STATS", "database_name": "ferry-stats", "database_id": "4e7cbb80-52da-48f2-85f5-1e6d3eef7e61" }
   ]
 }

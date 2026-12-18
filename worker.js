@@ -1,5 +1,5 @@
 // getferry.net: serves the static site, the waitlist form ("Ferry for every AI")
-// and the feedback form on the welcome and goodbye pages.
+// the feedback form on the welcome and goodbye pages, and anonymous install/uninstall counters.
 // Each signup is emailed to the Ferry inbox through Cloudflare Email Routing (send_email binding "AVISO").
 import { EmailMessage } from 'cloudflare:email';
 
@@ -57,6 +57,69 @@ async function waitlist(request, env) {
   return json({ ok: true });
 }
 
+// ---------- Anonymous counters (Cloudflare D1 database "ferry-stats", binding STATS) ----------
+// install / uninstall: the welcome page Ferry opens after it is installed and the goodbye page
+// Chrome opens when it is removed (only those carry ?v=). <form>_answer and <form>_email: forms sent,
+// and sent with an email. Only the day (UTC), the event, Ferry's version and the country are kept:
+// no IP address, no email, no identifier of any kind.
+const EVENTOS = ['install', 'uninstall'];
+const versionValida = (v) => (/^\d{1,4}(\.\d{1,4}){0,3}$/.test(String(v || '')) ? String(v) : '');
+const paisDe = (request) => {
+  const p = request.cf && request.cf.country;
+  return /^[A-Z]{2}$/.test(p || '') ? p : '';
+};
+
+async function contar(env, tipo, version, pais) {
+  if (!env.STATS) return;
+  const dia = new Date().toISOString().slice(0, 10);
+  await env.STATS.prepare(
+    'INSERT INTO eventos (dia, tipo, version, pais, n) VALUES (?1, ?2, ?3, ?4, 1) ' +
+    'ON CONFLICT (dia, tipo, version, pais) DO UPDATE SET n = n + 1'
+  ).bind(dia, tipo, version || '', pais || '').run();
+}
+
+async function hit(request, env, ctx) {
+  if (request.method !== 'POST') return json({ ok: false }, 405);
+  let data;
+  try { data = JSON.parse(await request.text()); } catch { return json({ ok: false }, 400); }
+  const tipo = EVENTOS.includes(data && data.tipo) ? data.tipo : null;
+  const version = versionValida(data && data.version);
+  if (!tipo || !version) return json({ ok: false }, 400);
+  ctx.waitUntil(contar(env, tipo, version, paisDe(request)).catch((e) => console.error('count failed', e && e.message)));
+  return json({ ok: true });
+}
+
+// GET /api/stats: totals only (no personal data), for the daily summary and the weekly review.
+async function stats(request, env) {
+  if (request.method !== 'GET') return json({ ok: false }, 405);
+  if (!env.STATS) return json({ ok: false, error: 'no-db' }, 503);
+  const ahora = new Date();
+  const hace = (d) => new Date(ahora.getTime() - d * 86400000).toISOString().slice(0, 10);
+  const db = env.STATS;
+  const totales = async (desde) => {
+    const r = await db.prepare('SELECT tipo, SUM(n) AS n FROM eventos WHERE dia >= ?1 GROUP BY tipo').bind(desde).all();
+    return Object.fromEntries(r.results.map((x) => [x.tipo, x.n]));
+  };
+  const porDia = await db.prepare('SELECT dia, tipo, SUM(n) AS n FROM eventos WHERE dia >= ?1 GROUP BY dia, tipo ORDER BY dia').bind(hace(29)).all();
+  const dias = {};
+  for (const x of porDia.results) (dias[x.dia] = dias[x.dia] || {})[x.tipo] = x.n;
+  const paises = await db.prepare("SELECT pais, SUM(n) AS n FROM eventos WHERE tipo = 'install' AND dia >= ?1 GROUP BY pais ORDER BY n DESC LIMIT 10").bind(hace(29)).all();
+  const versiones = await db.prepare("SELECT version, SUM(n) AS n FROM eventos WHERE tipo = 'install' AND dia >= ?1 GROUP BY version ORDER BY n DESC").bind(hace(29)).all();
+  const primero = await db.prepare('SELECT MIN(dia) AS d FROM eventos').first();
+  return json({
+    ok: true,
+    generado: ahora.toISOString(),
+    contando_desde: (primero && primero.d) || null,
+    hoy: await totales(hace(0)),
+    ultimos_7_dias: await totales(hace(6)),
+    ultimos_30_dias: await totales(hace(29)),
+    total: await totales('0000-00-00'),
+    por_dia: dias,
+    paises_instalaciones_30_dias: paises.results,
+    versiones_instalaciones_30_dias: versiones.results,
+  });
+}
+
 // Answers from the pages the extension opens: /welcome (after install), /bye (after uninstall)
 // and /report (the "Report a problem" link in the panel).
 // Allowed values must match the options in _build.py.
@@ -72,7 +135,7 @@ function elegidas(valor, permitidas) {
   return permitidas.filter((p) => lista.includes(p));
 }
 
-async function feedback(request, env) {
+async function feedback(request, env, ctx) {
   if (request.method !== 'POST') return json({ ok: false }, 405);
   let data;
   try { data = await request.json(); } catch { return json({ ok: false, error: 'bad-request' }, 400); }
@@ -89,6 +152,8 @@ async function feedback(request, env) {
   const lang = data.lang === 'es' ? 'es' : 'en';
   if (!motivo && !que.length && !donde.length && !texto) return json({ ok: false, error: 'empty' }, 400);
   if (email && (email.length > 254 || !EMAIL_OK.test(email))) return json({ ok: false, error: 'email' }, 400);
+  // The welcome and "report a problem" forms need an email, so every answer can get a reply.
+  if (!email && (tipo === 'welcome' || tipo === 'report')) return json({ ok: false, error: 'email' }, 400);
 
   const resumen = tipo === 'welcome' ? `${que.join(', ') || '-'} / ${donde.join(', ') || '-'}` : (motivo || 'comment');
   const respuestas = tipo === 'welcome'
@@ -124,6 +189,12 @@ async function feedback(request, env) {
     console.error('feedback send failed', e && e.message);
     return json({ ok: false, error: 'send' }, 502);
   }
+  const pais = paisDe(request);
+  const contado = async () => {
+    await contar(env, tipo + '_answer', version === 'unknown' ? '' : version, pais);
+    if (email) await contar(env, tipo + '_email', version === 'unknown' ? '' : version, pais);
+  };
+  ctx.waitUntil(contado().catch((e) => console.error('count failed', e && e.message)));
   return json({ ok: true });
 }
 
@@ -169,10 +240,12 @@ async function preorder(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/waitlist') return waitlist(request, env);
-    if (url.pathname === '/api/feedback') return feedback(request, env);
+    if (url.pathname === '/api/feedback') return feedback(request, env, ctx);
+    if (url.pathname === '/api/hit') return hit(request, env, ctx);
+    if (url.pathname === '/api/stats') return stats(request, env);
     if (url.pathname === '/api/preorder') return preorder(request, env);
     return env.ASSETS.fetch(request);
   },

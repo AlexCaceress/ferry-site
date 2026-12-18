@@ -20,19 +20,20 @@
   <section class="fb-tarjeta" aria-labelledby="fb-h">
     <h1 id="fb-h">Something went wrong?</h1>
     <p class="fb-entrada">Tell me what happened and I will fix it. If you leave your email, I will reply.</p>
-    <form class="fb-form" id="fb" novalidate data-tipo="report">
+    <form class="fb-form" id="fb" novalidate data-tipo="report" data-mailreq="1">
       <fieldset>
         <legend>Where did it fail?</legend>
         <div class="fb-ops"><label class="fb-op"><input type="radio" name="motivo" value="export"><span>Saving a project or chat</span></label><label class="fb-op"><input type="radio" name="motivo" value="import"><span>Bringing a file into an account</span></label><label class="fb-op"><input type="radio" name="motivo" value="chat"><span>Continuing a chat</span></label><label class="fb-op"><input type="radio" name="motivo" value="other"><span>Something else</span></label></div>
       </fieldset>
       <label for="fb-texto">What happened? <span class="fb-opc">(optional)</span></label>
       <textarea id="fb-texto" name="texto" rows="3" maxlength="2000" placeholder="What you did, what you expected and what you saw. If there was an error message, paste it here."></textarea>
-      <label for="fb-email">Your email, so I can reply <span class="fb-opc">(optional)</span></label>
-      <input id="fb-email" name="email" type="email" autocomplete="email" maxlength="254">
+      <label for="fb-email">Your email, so I can reply</label>
+      
+      <input id="fb-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true">
       <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="fb-envio">
         <button class="boton boton-oscuro" type="submit">Send</button>
-        <p class="pro-nota" id="fb-estado" role="status" data-ok="Thanks! I will look into it as soon as I can." data-err="That did not work. Try again or write to support@getferry.net." data-need="Pick an option or write a few words first." data-mail="Check the email address, or leave it empty.">Only what you fill in here is sent, and only when you press Send.</p>
+        <p class="pro-nota" id="fb-estado" role="status" data-ok="Thanks! I will look into it as soon as I can." data-err="That did not work. Try again or write to support@getferry.net." data-need="Pick an option or write a few words first." data-mail="Write a valid email address, so I can reply.">Only what you fill in here is sent, and only when you press Send.</p>
       </div>
     </form>
     
@@ -52,6 +53,18 @@
   var estado = document.getElementById('fb-estado');
   var boton = form.querySelector('button');
   var v = new URLSearchParams(location.search).get('v') || '';
+  // Anonymous count of installs and removals: only pages opened by Ferry carry ?v=.
+  // Just the event and Ferry's version are sent (no cookies, nothing about the person).
+  if (v && (form.dataset.tipo === 'welcome' || form.dataset.tipo === 'bye')) {
+    try {
+      var clave = 'ferry-contado-' + form.dataset.tipo;
+      if (!sessionStorage.getItem(clave)) {
+        sessionStorage.setItem(clave, '1');
+        var cuerpo = JSON.stringify({ tipo: form.dataset.tipo === 'welcome' ? 'install' : 'uninstall', version: v });
+        if (!(navigator.sendBeacon && navigator.sendBeacon('/api/hit', cuerpo))) fetch('/api/hit', { method: 'POST', body: cuerpo, keepalive: true });
+      }
+    } catch (e) {}
+  }
   function aviso(texto, clase) { estado.textContent = texto; estado.className = 'pro-nota ' + clase; }
   function marcados(nombre) {
     return Array.prototype.map.call(form.querySelectorAll('input[name=' + nombre + ']:checked'), function (i) { return i.value; });
@@ -62,7 +75,8 @@
     var texto = form.texto.value.trim();
     var email = form.email.value.trim();
     if (!datos.motivo && !datos.que.length && !datos.donde.length && !texto) { aviso(estado.dataset.need, 'mal'); return; }
-    if (email && !form.email.checkValidity()) { aviso(estado.dataset.mail, 'mal'); form.email.focus(); return; }
+    var obligatorio = form.dataset.mailreq === '1';
+    if ((email || obligatorio) && !(email && form.email.checkValidity())) { aviso(estado.dataset.mail, 'mal'); form.email.focus(); return; }
     datos.texto = texto; datos.email = email; datos.version = v;
     datos.lang = document.documentElement.lang; datos.website = form.website.value;
     boton.disabled = true;

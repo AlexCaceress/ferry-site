@@ -20,7 +20,7 @@
   <section class="fb-tarjeta" aria-labelledby="fb-h">
     <h1 id="fb-h">Ferry ya está listo</h1>
     <p class="fb-entrada">Antes de empezar, unas preguntas rápidas. Tus respuestas deciden qué hace Ferry a continuación.</p>
-    <form class="fb-form" id="fb" novalidate data-tipo="welcome">
+    <form class="fb-form" id="fb" novalidate data-tipo="welcome" data-mailreq="1">
       <fieldset>
         <legend>¿Qué quieres mover? <span class="fb-opc">(marca las que quieras)</span></legend>
         <div class="fb-ops"><label class="fb-op"><input type="checkbox" name="que" value="projects"><span>Proyectos</span></label><label class="fb-op"><input type="checkbox" name="que" value="bulk-chats"><span>Muchos chats a la vez</span></label><label class="fb-op"><input type="checkbox" name="que" value="memory"><span>La memoria de Claude</span></label><label class="fb-op"><input type="checkbox" name="que" value="whole-account"><span>Todo lo de mi cuenta de golpe</span></label></div>
@@ -31,12 +31,13 @@
       </fieldset>
       <label for="fb-texto">¿Qué tendría que hacer Ferry para que te fuera de verdad útil? <span class="fb-opc">(opcional)</span></label>
       <textarea id="fb-texto" name="texto" rows="3" maxlength="2000" placeholder="Lo que eches en falta, con tus palabras."></textarea>
-      <label for="fb-email">Tu correo, si quieres que te respondamos <span class="fb-opc">(opcional)</span></label>
-      <input id="fb-email" name="email" type="email" autocomplete="email" maxlength="254">
+      <label for="fb-email">Tu correo</label>
+      <p class="fb-opc" id="fb-email-pista" style="margin:-4px 0 10px;font-size:14px">Para poder responderte y ayudarte si algo falla. No lo compartimos ni te mandamos spam.</p>
+      <input id="fb-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true" aria-describedby="fb-email-pista">
       <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="fb-envio">
         <button class="boton boton-oscuro" type="submit">Enviar</button>
-        <p class="pro-nota" id="fb-estado" role="status" data-ok="¡Gracias! Ayuda mucho a decidir qué hace Ferry después." data-err="No ha funcionado. Prueba otra vez o escribe a support@getferry.net." data-need="Marca alguna opción o escribe unas palabras primero." data-mail="Revisa el correo o déjalo vacío.">Solo se envía lo que rellenes aquí, y solo cuando pulses Enviar.</p>
+        <p class="pro-nota" id="fb-estado" role="status" data-ok="¡Gracias! Ayuda mucho a decidir qué hace Ferry después." data-err="No ha funcionado. Prueba otra vez o escribe a support@getferry.net." data-need="Marca alguna opción o escribe unas palabras primero." data-mail="Escribe un correo válido.">Solo se envía lo que rellenes aquí, y solo cuando pulses Enviar.</p>
       </div>
     </form>
     
@@ -66,6 +67,18 @@
   var estado = document.getElementById('fb-estado');
   var boton = form.querySelector('button');
   var v = new URLSearchParams(location.search).get('v') || '';
+  // Anonymous count of installs and removals: only pages opened by Ferry carry ?v=.
+  // Just the event and Ferry's version are sent (no cookies, nothing about the person).
+  if (v && (form.dataset.tipo === 'welcome' || form.dataset.tipo === 'bye')) {
+    try {
+      var clave = 'ferry-contado-' + form.dataset.tipo;
+      if (!sessionStorage.getItem(clave)) {
+        sessionStorage.setItem(clave, '1');
+        var cuerpo = JSON.stringify({ tipo: form.dataset.tipo === 'welcome' ? 'install' : 'uninstall', version: v });
+        if (!(navigator.sendBeacon && navigator.sendBeacon('/api/hit', cuerpo))) fetch('/api/hit', { method: 'POST', body: cuerpo, keepalive: true });
+      }
+    } catch (e) {}
+  }
   function aviso(texto, clase) { estado.textContent = texto; estado.className = 'pro-nota ' + clase; }
   function marcados(nombre) {
     return Array.prototype.map.call(form.querySelectorAll('input[name=' + nombre + ']:checked'), function (i) { return i.value; });
@@ -76,7 +89,8 @@
     var texto = form.texto.value.trim();
     var email = form.email.value.trim();
     if (!datos.motivo && !datos.que.length && !datos.donde.length && !texto) { aviso(estado.dataset.need, 'mal'); return; }
-    if (email && !form.email.checkValidity()) { aviso(estado.dataset.mail, 'mal'); form.email.focus(); return; }
+    var obligatorio = form.dataset.mailreq === '1';
+    if ((email || obligatorio) && !(email && form.email.checkValidity())) { aviso(estado.dataset.mail, 'mal'); form.email.focus(); return; }
     datos.texto = texto; datos.email = email; datos.version = v;
     datos.lang = document.documentElement.lang; datos.website = form.website.value;
     boton.disabled = true;
