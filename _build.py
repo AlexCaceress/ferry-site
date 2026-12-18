@@ -21,6 +21,7 @@ NO = '<path d="M7 7l10 10M17 7L7 17"/>'
 FLECHA = '<path d="M5 12h14M13 6l6 6-6 6"/>'
 ESCUDO = '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'
 OJO_NO = '<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-2.6 3.7M6.6 6.6C4.3 8 2.7 10.2 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'
+RELOJ = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
 LLAVE = '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
 
 T = {
@@ -53,7 +54,7 @@ T = {
   w3h='Account memory', w3tag='Optional', w3='What Claude remembers about you. Off by default, so personal details stay out of a work account.',
   priv_h='No servers in the middle', priv_p='Ferry runs in your browser. Your data goes from claude.ai to your computer and back, and nowhere else.',
   p1h='Nothing to sign up for', p1='Ferry uses the claude.ai session you already have. There is no Ferry account.',
-  p2h='No tracking', p2='No analytics and no ads. Your data is never sold or shared.',
+  p2h='No tracking', p2='The extension has no analytics and no ads. Your data is never sold or shared.',
   p3h='Only your projects', p3='Ferry lists the projects you created, never ones other people in your organization shared with you.',
   priv_link='Read the privacy policy',
   faq_h='Questions',
@@ -67,7 +68,10 @@ T = {
    ('Which browsers are supported?', 'Chrome. Other Chromium browsers such as Edge or Brave may work, but they are not tested yet.'),
    ('Will it keep working?', 'Ferry uses the same pages claude.ai uses. If claude.ai changes, a feature may stop working until Ferry is updated.'),
   ],
-  nav_pro='Whole account', pro_tag='New', pro_h='Move your whole account at once', pro_p='Save your whole Claude account in one file and bring it to another account, even one with a different email. Your projects arrive complete, and you choose which chats to keep using there.',
+  nav_pro='Whole account', nav_backup='Auto backup', nav_teams='Teams', nav_menu='Menu',
+  zip_name='ferry-account-alex.zip', zip_size='4.3 MB', zip_proj='projects/', zip_p1d='instructions, files, memory and chats',
+  zip_chatsd='307 chats in Markdown', zip_mem='memory/', zip_memd='what Claude knows about you', zip_leeme='README.md',
+  pro_tag='New', pro_h='Move your whole account at once', pro_p='Save your whole Claude account in one file and bring it to another account, even one with a different email. Your projects arrive complete, and you choose which chats to keep using there.',
   pro_items=['All your projects, with their instructions, files and memory', 'Every chat saved in the file, and the ones you choose ready to continue', 'Your memory, if you want it'],
   pro_price='Free', pro_price_note='for now', pro_buy="Add to Chrome, it's free", pro_free="Chats arrive as new chats with the old conversation attached: Claude doesn't let anyone recreate old chats exactly as they were.",
   pro_soon='It is not ready yet. Leave your email and you will be the first to get it, with an early-bird discount.',
@@ -112,7 +116,7 @@ T = {
   w3h='Memoria de la cuenta', w3tag='Opcional', w3='Lo que Claude recuerda de ti. Viene desmarcada, para que tus datos personales no acaben en la cuenta del trabajo.',
   priv_h='Sin servidores de por medio', priv_p='Ferry funciona en tu navegador. Tus datos van de claude.ai a tu ordenador y de vuelta, y a ningún otro sitio.',
   p1h='Sin registrarte', p1='Ferry usa la sesión de claude.ai que ya tienes. No existe una cuenta de Ferry.',
-  p2h='Sin seguimiento', p2='Sin analíticas ni anuncios. Tus datos nunca se venden ni se comparten.',
+  p2h='Sin seguimiento', p2='La extensión no lleva analíticas ni anuncios. Tus datos nunca se venden ni se comparten.',
   p3h='Solo tus proyectos', p3='Ferry muestra los proyectos que creaste tú, nunca los que otras personas de tu organización comparten contigo.',
   priv_link='Leer la política de privacidad',
   faq_h='Preguntas',
@@ -126,7 +130,10 @@ T = {
    ('¿Qué navegadores funcionan?', 'Chrome. Otros navegadores basados en Chromium, como Edge o Brave, pueden funcionar, pero aún no están probados.'),
    ('¿Seguirá funcionando?', 'Ferry usa las mismas páginas que usa claude.ai. Si claude.ai cambia, alguna función puede dejar de ir hasta que Ferry se actualice.'),
   ],
-  nav_pro='Cuenta entera', pro_tag='Nuevo', pro_h='Mueve toda tu cuenta de golpe', pro_p='Guarda toda tu cuenta de Claude en un archivo y tráela a otra cuenta, aunque tenga otro correo. Los proyectos llegan completos y tú eliges qué chats quieres seguir usando allí.',
+  nav_pro='Toda la cuenta', nav_backup='Copia automática', nav_teams='Equipos', nav_menu='Menú',
+  zip_name='ferry-cuenta-alex.zip', zip_size='4,3 MB', zip_proj='proyectos/', zip_p1d='instrucciones, archivos, memoria y chats',
+  zip_chatsd='307 chats en Markdown', zip_mem='memoria/', zip_memd='lo que Claude sabe de ti', zip_leeme='LEEME.md',
+  pro_tag='Nuevo', pro_h='Mueve toda tu cuenta de golpe', pro_p='Guarda toda tu cuenta de Claude en un archivo y tráela a otra cuenta, aunque tenga otro correo. Los proyectos llegan completos y tú eliges qué chats quieres seguir usando allí.',
   pro_items=['Todos tus proyectos, con sus instrucciones, archivos y memoria', 'Todos tus chats guardados en el archivo, y los que elijas listos para seguir', 'Tu memoria, si la quieres'],
   pro_price='Gratis', pro_price_note='por ahora', pro_buy='Añadir a Chrome, es gratis', pro_free='Los chats llegan como chats nuevos con la conversación anterior adjunta: Claude no deja recrear los chats antiguos tal cual.',
   pro_soon='Todavía no está listo. Déjanos tu correo y serás el primero en tenerlo, con descuento de lanzamiento.',
@@ -157,14 +164,105 @@ def opciones(t, elegida):
 def h2(id_, texto):
     return f'<h2 id="{id_}" data-aparece>{palabras(texto)}</h2>'
 
+def zip_arbol(t):
+    # "Whole account" visual: what is inside the ZIP Ferry saves (folder per project, chats, memory, readme)
+    car = svg(CARPETA, '#F6C90E', '1.9')
+    doc = svg(DOC, '#B9C1C4', '1.9')
+    return f'''<div class="zip" aria-hidden="true">
+          <div class="zip-cabeza"><span class="zip-ico">{svg(ZIP, '#0F1417', '1.9')}</span><b>{t['zip_name']}</b><small>{t['zip_size']}</small></div>
+          <ul class="arbol">
+            <li>{car}<span>{t['zip_proj']}</span>
+              <ul>
+                <li>{car}<span>{t['s1a']}</span><small>{t['zip_p1d']}</small></li>
+                <li>{car}<span>{t['s1c']}</span></li>
+              </ul></li>
+            <li>{car}<span>chats/</span><small>{t['zip_chatsd']}</small></li>
+            <li>{car}<span>{t['zip_mem']}</span><small>{t['zip_memd']}</small></li>
+            <li>{doc}<span>{t['zip_leeme']}</span></li>
+          </ul>
+        </div>'''
+
+def banda_backup(b, titulo_h1=False):
+    # "Automatic backup · Pro" (not built yet): weekly timeline, price and an email form posting to /api/pro.
+    # Used on the landing page (#backup) and on /pro/, the page Ferry's "I'm interested" button opens.
+    semanas = ''.join(
+        f'<li class="{"hecha" if hecha else "proxima"}"><span class="dia">{dia}</span>'
+        f'<span class="estado">{svg(OK, "#16803C", "2.6") if hecha else svg(RELOJ, "#0F1417", "2")}<b>{estado}</b></span><small>{detalle}</small></li>'
+        for dia, estado, detalle, hecha in b['semanas'])
+    items = ''.join(f'<li>{x}</li>' for x in b['items'])
+    cab = f'<h1 id="backup-h">{b["h1"]}</h1>' if titulo_h1 else f'<h2 id="backup-h">{b["h1"]}</h2>'
+    return f'''<section class="banda backup" id="backup" aria-labelledby="backup-h">
+    <div class="backup-texto">
+      <span class="etiqueta etiqueta-oscura">{b['tag']}</span>
+      {cab}
+      <p>{b['lead']}</p>
+    </div>
+    <div class="backup-compra">
+      <p class="precio"><b>{b['price']}</b> <span>{b['per']}, {b['alt']}</span></p>
+      <form class="aviso-pro" id="aviso-pro" novalidate>
+        <p class="aviso-pro-texto">{b['soon']}</p>
+        <label for="pro-email">{b['label']}</label>
+        <div class="pro-fila">
+          <input id="pro-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true">
+          <button class="boton boton-oscuro" type="submit">{b['btn']}</button>
+        </div>
+        <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="pro-nota" id="pro-estado" role="status" data-ok="{b['ok']}" data-err="{b['err']}">{b['note']}</p>
+      </form>
+    </div>
+    <ol class="semanas" aria-hidden="true">{semanas}</ol>
+    <ul class="backup-items">{items}</ul>
+  </section>'''
+
+# Script for the automatic backup form. On /pro/ (opened from Ferry with ?v=&de=) it also counts the visit.
+JS_BACKUP = '''
+(function () {
+  var form = document.getElementById('aviso-pro');
+  if (!form) return;
+  var q = new URLSearchParams(location.search);
+  var v = q.get('v') || '';
+  var de = ['inicio', 'cuenta', 'guardado'].indexOf(q.get('de')) >= 0 ? q.get('de') : '';
+  // Anonymous count of visits from Ferry's "I'm interested" button (only those carry ?v=&de=), once per tab.
+  if (v && de) {
+    try {
+      if (!sessionStorage.getItem('ferry-contado-pro')) {
+        sessionStorage.setItem('ferry-contado-pro', '1');
+        var cuerpo = JSON.stringify({ tipo: 'pro_view_' + de, version: v });
+        if (!(navigator.sendBeacon && navigator.sendBeacon('/api/hit', cuerpo))) fetch('/api/hit', { method: 'POST', body: cuerpo, keepalive: true });
+      }
+    } catch (e) {}
+  }
+  var estado = document.getElementById('pro-estado');
+  var boton = form.querySelector('button');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var email = form.email.value.trim();
+    if (!email || !form.email.checkValidity()) { estado.textContent = estado.dataset.err; estado.className = 'pro-nota mal'; form.email.focus(); return; }
+    boton.disabled = true;
+    var datos = { email: email, de: de || 'web', version: v, lang: document.documentElement.lang, website: form.website.value };
+    fetch('/api/pro', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw new Error('x'); }); })
+      .then(function () { estado.textContent = estado.dataset.ok; estado.className = 'pro-nota bien'; form.email.value = ''; })
+      .catch(function () { estado.textContent = estado.dataset.err; estado.className = 'pro-nota mal'; })
+      .then(function () { boton.disabled = false; });
+  });
+})();
+'''
+
 def page(t):
     b = t['base']
+    bk = P[t['lang']]
     ok_verde = svg(OK, '#16803C', '2.4')
     chips = ''.join(f'<span>{ok_verde}{c}</span>' for c in t['chips'])
     mano = ''.join(f'<li>{svg(NO, "#8A9398", "2")}{x}</li>' for x in t['hand'])
     ferry = ''.join(f'<li>{svg(OK, "#16803C", "2.2")}{x}</li>' for x in t['ferry'])
     check = f'<span class="check">{svg(OK, "#FFFFFF", "3.2")}</span>'
     faq = '\n'.join(f'      <details><summary>{q}</summary><p>{a}</p></details>' for q, a in t['faq'])
+    # Sections in the menu, in page order (the menu marks the one on screen)
+    menu = [('how', t['nav_how']), ('account', t['nav_pro']), ('backup', t['nav_backup']), ('teams', t['nav_teams']),
+            ('privacy', t['nav_priv']), ('faq', t['nav_faq'])]
+    enlaces = ''.join(f'<a href="#{i}" data-seccion="{i}">{x}</a>' for i, x in menu) + f'<a href="{t["guides_url"]}">{t["nav_guides"]}</a>'
+    tamanos = ''.join(f'<label class="fb-op"><input type="radio" name="tamano" value="{v}"><span>{x}</span></label>' for v, x in t['teams_sizes'])
     return f'''<!doctype html>
 <html lang="{t['lang']}">
 <head>
@@ -182,61 +280,57 @@ def page(t):
 <meta property="og:image" content="https://getferry.net/img/og.png">
 <meta property="og:url" content="{t['canon']}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F3F4F5">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="{b}icon.png">
 <link rel="preload" href="{b}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{b}site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body class="landing">
 <a class="saltar" href="#contenido">{t['skip']}</a>
 
-<main>
+<header class="barra">
+  <nav aria-label="{'Principal' if t['lang'] == 'es' else 'Main'}">
+    <a class="marca" href="./"><span>{svg(BARCO, '#F6C90E', '2')}</span>Ferry</a>
+    <div class="enlaces">{enlaces}</div>
+    <a class="idioma" href="{t['other']}" lang="{t['other_lang']}" hreflang="{t['other_lang']}">{t['other_name']}</a>
+    <a class="boton boton-oscuro boton-pequeno" href="{STORE}">{t['add']}</a>
+    <details class="menu">
+      <summary>{t['nav_menu']}</summary>
+      <div class="menu-panel">{enlaces}<a href="{t['other']}" lang="{t['other_lang']}" hreflang="{t['other_lang']}">{t['other_name']}</a></div>
+    </details>
+  </nav>
+</header>
+
+<main class="lienzo">
 <div class="portada">
-  <div class="marco">
-    <div class="anillo anillo-1" aria-hidden="true"></div>
-    <div class="anillo anillo-2" aria-hidden="true"></div>
-    <div class="anillo anillo-3" aria-hidden="true"></div>
-    <div class="brillo" aria-hidden="true"></div>
-    <div class="orbita o1" aria-hidden="true">{svg(CARPETA)}</div>
-    <div class="orbita o2" aria-hidden="true">{svg(CHAT)}</div>
-    <div class="orbita o3" aria-hidden="true">{svg(DOC)}</div>
-    <div class="orbita o4" aria-hidden="true">{svg(ESTRELLA)}</div>
-    <div class="orbita o5" aria-hidden="true">{svg(ZIP)}</div>
-    <div class="orbita o6 acento" aria-hidden="true">{svg(BARCO, '#0F1417', '1.9')}</div>
-
-    <header class="barra">
-      <nav aria-label="{'Principal' if t['lang'] == 'es' else 'Main'}">
-        <a class="marca" href="./"><span>{svg(BARCO, '#F6C90E', '2')}</span>Ferry</a>
-        <a class="ancla" href="#how">{t['nav_how']}</a>
-        <a class="ancla" href="#privacy">{t['nav_priv']}</a>
-        <a class="ancla" href="#faq">{t['nav_faq']}</a>
-        <a class="ancla" href="#pro">{t['nav_pro']}</a>
-        <a class="ancla" href="{t['guides_url']}">{t['nav_guides']}</a>
-        <a class="idioma" href="{t['other']}" lang="{t['other_lang']}" hreflang="{t['other_lang']}">{t['other_name']}</a>
-        <a class="boton boton-oscuro boton-pequeno" href="{STORE}">{t['add']}</a>
-      </nav>
-    </header>
-
-    <div class="centro" id="contenido">
-      <div class="chips">{chips}</div>
-      <h1>{palabras(t['h1'])}</h1>
-      <p class="entrada">{t['lead']}</p>
-      <div class="acciones">
-        <a class="boton boton-oscuro" href="{STORE}">{t['cta']}</a>
-        <a class="boton boton-claro" href="#how">{t['see']}</a>
-      </div>
-      <div class="pila" aria-hidden="true">
-        <div class="aviso-tarjeta t1"><span class="icono">{svg(BARCO, '#0F1417', '1.9')}</span><span><strong>{t['c1']}</strong><small>{t['c1s']}</small></span></div>
-        <div class="aviso-tarjeta t2"><span class="icono">{svg(CHAT)}</span><span><strong>{t['c2']}</strong><small>{t['c2s']}</small></span></div>
-        <div class="aviso-tarjeta t3"><span class="icono">{svg(DOC)}</span><span><strong>{t['c3']}</strong></span></div>
-      </div>
-      <p class="legal">{t['legal']}</p>
+  <div class="anillo anillo-1" aria-hidden="true"></div>
+  <div class="anillo anillo-2" aria-hidden="true"></div>
+  <div class="anillo anillo-3" aria-hidden="true"></div>
+  <div class="brillo" aria-hidden="true"></div>
+  <div class="orbita o1" aria-hidden="true">{svg(CARPETA)}</div>
+  <div class="orbita o2" aria-hidden="true">{svg(CHAT)}</div>
+  <div class="orbita o3" aria-hidden="true">{svg(DOC)}</div>
+  <div class="orbita o4" aria-hidden="true">{svg(ESTRELLA)}</div>
+  <div class="orbita o5" aria-hidden="true">{svg(ZIP)}</div>
+  <div class="orbita o6 acento" aria-hidden="true">{svg(BARCO, '#0F1417', '1.9')}</div>
+  <div class="centro" id="contenido">
+    <div class="chips">{chips}</div>
+    <h1>{palabras(t['h1'])}</h1>
+    <p class="entrada">{t['lead']}</p>
+    <div class="acciones">
+      <a class="boton boton-oscuro" href="{STORE}">{t['cta']}</a>
+      <a class="boton boton-claro" href="#how">{t['see']}</a>
     </div>
+    <div class="pila" aria-hidden="true">
+      <div class="aviso-tarjeta t1"><span class="icono">{svg(BARCO, '#0F1417', '1.9')}</span><span><strong>{t['c1']}</strong><small>{t['c1s']}</small></span></div>
+      <div class="aviso-tarjeta t2"><span class="icono">{svg(CHAT)}</span><span><strong>{t['c2']}</strong><small>{t['c2s']}</small></span></div>
+      <div class="aviso-tarjeta t3"><span class="icono">{svg(DOC)}</span><span><strong>{t['c3']}</strong></span></div>
+    </div>
+    <p class="legal">{t['legal']}</p>
   </div>
 </div>
 
-<div class="envoltura">
   <section class="seccion" aria-labelledby="cmp-h">
     <div class="cabeza">{h2('cmp-h', t['cmp_h'])}<p data-aparece style="--retraso:.2s">{t['cmp_p']}</p></div>
     <div class="comparar">
@@ -245,33 +339,31 @@ def page(t):
     </div>
   </section>
 
-  <section class="seccion" id="how" aria-labelledby="how-h">
-    <div class="pasos-banda">
-      <div class="cabeza">{h2('how-h', t['how_h'])}<p data-aparece style="--retraso:.2s">{t['how_p']}</p></div>
-      <ol class="pasos">
-        <li class="paso" data-aparece><h3>{t['s1h']}</h3><p>{t['s1']}</p>
-          <div class="mini" aria-hidden="true">
-            <div class="mini-fila"><span class="radio"></span><b>{t['s1a']}</b><small>{t['s1b']}</small></div>
-            <div class="mini-fila"><span class="radio" style="border:1.5px solid #9AA3A8"></span>{t['s1c']}<small>{t['s1d']}</small></div>
-            <div class="mini-boton">{t['s1btn']}</div>
-          </div></li>
-        <li class="paso" data-aparece style="--retraso:.12s"><h3>{t['s2h']}</h3><p>{t['s2']}</p>
-          <div class="mini" aria-hidden="true">
-            <div class="cuentas">
-              <div class="cuenta"><b>{t['s2a']}</b><small>{t['s2am']}</small></div>
-              {svg(FLECHA, '#0F1417', '2')}
-              <div class="cuenta destino"><b>{t['s2b']}</b><small>{t['s2bm']}</small></div>
-            </div>
-          </div></li>
-        <li class="paso" data-aparece style="--retraso:.24s"><h3>{t['s3h']}</h3><p>{t['s3']}</p>
-          <div class="mini" aria-hidden="true">
-            <div class="mini-fila">{check}{t['s3a']}</div>
-            <div class="mini-fila">{check}{t['s3b']}<small>{t['s3bn']}</small></div>
-            <div class="mini-fila">{check}{t['s3c']}<small>{t['s3cn']}</small></div>
-            <div class="mini-boton">{t['s3btn']}</div>
-          </div></li>
-      </ol>
-    </div>
+  <section class="banda oscura" id="how" aria-labelledby="how-h">
+    <div class="cabeza">{h2('how-h', t['how_h'])}<p data-aparece style="--retraso:.2s">{t['how_p']}</p></div>
+    <ol class="pasos">
+      <li class="paso" data-aparece><h3>{t['s1h']}</h3><p>{t['s1']}</p>
+        <div class="mini" aria-hidden="true">
+          <div class="mini-fila"><span class="radio"></span><b>{t['s1a']}</b><small>{t['s1b']}</small></div>
+          <div class="mini-fila"><span class="radio" style="border:1.5px solid #9AA3A8"></span>{t['s1c']}<small>{t['s1d']}</small></div>
+          <div class="mini-boton">{t['s1btn']}</div>
+        </div></li>
+      <li class="paso" data-aparece style="--retraso:.12s"><h3>{t['s2h']}</h3><p>{t['s2']}</p>
+        <div class="mini" aria-hidden="true">
+          <div class="cuentas">
+            <div class="cuenta"><b>{t['s2a']}</b><small>{t['s2am']}</small></div>
+            {svg(FLECHA, '#0F1417', '2')}
+            <div class="cuenta destino"><b>{t['s2b']}</b><small>{t['s2bm']}</small></div>
+          </div>
+        </div></li>
+      <li class="paso" data-aparece style="--retraso:.24s"><h3>{t['s3h']}</h3><p>{t['s3']}</p>
+        <div class="mini" aria-hidden="true">
+          <div class="mini-fila">{check}{t['s3a']}</div>
+          <div class="mini-fila">{check}{t['s3b']}<small>{t['s3bn']}</small></div>
+          <div class="mini-fila">{check}{t['s3c']}<small>{t['s3cn']}</small></div>
+          <div class="mini-boton">{t['s3btn']}</div>
+        </div></li>
+    </ol>
   </section>
 
   <section class="seccion" aria-labelledby="what-h">
@@ -281,6 +373,46 @@ def page(t):
       <article data-aparece style="--retraso:.12s"><div class="icono">{svg(CHAT)}</div><h3>{t['w2h']}</h3><p>{t['w2']}</p></article>
       <article data-aparece style="--retraso:.24s"><div class="icono">{svg(PERSONA)}</div><h3>{t['w3h']} <em>{t['w3tag']}</em></h3><p>{t['w3']}</p></article>
     </div>
+  </section>
+
+  <section class="banda blanca cuenta-entera" id="account" aria-labelledby="account-h">
+    <div class="cuenta-texto">
+      <span class="etiqueta">{t['pro_tag']}</span>
+      <h2 id="account-h">{t['pro_h']}</h2>
+      <p>{t['pro_p']}</p>
+      <ul class="pro-lista">{"".join("<li>" + svg(OK, "currentColor", "2.2") + x + "</li>" for x in t["pro_items"])}</ul>
+      <div class="cuenta-accion">
+        <a class="boton boton-oscuro" href="{STORE}">{t['pro_buy']}</a>
+        <p class="precio-libre"><b>{t['pro_price']}</b> {t['pro_price_note']}</p>
+      </div>
+      <p class="pro-nota">{t['pro_free']}</p>
+    </div>
+    {zip_arbol(t)}
+  </section>
+
+  {banda_backup(bk)}
+
+  <section class="banda oscura equipos" id="teams" aria-labelledby="teams-h">
+    <div class="equipos-texto">
+      <span class="etiqueta">{t['teams_tag']}</span>
+      <h2 id="teams-h">{t['teams_h']}</h2>
+      <p>{t['teams_p']}</p>
+    </div>
+    <form class="fb-form equipos-form" id="equipo" novalidate>
+      <fieldset>
+        <legend>{t['teams_size']}</legend>
+        <div class="fb-ops">{tamanos}</div>
+      </fieldset>
+      <label for="eq-email">{t['teams_email']}</label>
+      <input id="eq-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true">
+      <label for="eq-texto">{t['teams_text']} <span class="fb-opc">({t['teams_opt']})</span></label>
+      <textarea id="eq-texto" name="texto" rows="2" maxlength="2000" placeholder="{t['teams_ph']}"></textarea>
+      <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="fb-envio">
+        <button class="boton boton-oscuro" type="submit">{t['teams_btn']}</button>
+        <p class="pro-nota" id="eq-estado" role="status" data-ok="{t['teams_ok']}" data-err="{t['teams_err']}" data-need="{t['teams_need']}" data-mail="{t['teams_mail']}">{t['teams_note']}</p>
+      </div>
+    </form>
   </section>
 
   <section class="seccion" id="privacy" aria-labelledby="priv-h">
@@ -297,61 +429,19 @@ def page(t):
 
   <section class="seccion" id="faq" aria-labelledby="faq-h">
     <div class="cabeza">{h2('faq-h', t['faq_h'])}</div>
-    <div class="preguntas" data-aparece style="--retraso:.1s">
+    <div class="preguntas">
 {faq}
     </div>
   </section>
 
-  <section class="seccion" id="pro" aria-labelledby="pro-h">
-    <div class="pro" data-aparece>
-      <div class="pro-texto">
-        <span class="pro-marca">{svg(ESTRELLA, '#0F1417', '2')}{t['pro_tag']}</span>
-        {h2('pro-h', t['pro_h'])}
-        <p>{t['pro_p']}</p>
-      </div>
-      <div class="pro-compra">
-        <ul class="pro-lista">{"".join("<li>" + svg(OK, "currentColor", "2.2") + x + "</li>" for x in t["pro_items"])}</ul>
-        <p class="pro-precio"><b>{t['pro_price']}</b> <span>{t['pro_price_note']}</span></p>
-        <a class="boton boton-oscuro pro-comprar" href="{STORE}">{t['pro_buy']}</a>
-        <p class="pro-nota">{t['pro_free']}</p>
-      </div>
-    </div>
+  <section class="banda oscura final" aria-labelledby="final-h">
+    <div>{h2('final-h', t['final_h'])}<p>{t['final_p']}</p></div>
+    <a class="boton boton-amarillo" href="{STORE}">{t['cta']}</a>
   </section>
-
-  <section class="seccion" id="teams" aria-labelledby="teams-h">
-    <div class="pro equipos" data-aparece>
-      <div class="pro-texto">
-        <span class="pro-marca">{svg(PERSONA, '#0F1417', '2')}{t['teams_tag']}</span>
-        {h2('teams-h', t['teams_h'])}
-        <p>{t['teams_p']}</p>
-      </div>
-      <form class="fb-form equipos-form" id="equipo" novalidate>
-        <fieldset>
-          <legend>{t['teams_size']}</legend>
-          <div class="fb-ops">{''.join(f'<label class="fb-op"><input type="radio" name="tamano" value="{v}"><span>{x}</span></label>' for v, x in t['teams_sizes'])}</div>
-        </fieldset>
-        <label for="eq-email">{t['teams_email']}</label>
-        <input id="eq-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true">
-        <label for="eq-texto">{t['teams_text']} <span class="fb-opc">({t['teams_opt']})</span></label>
-        <textarea id="eq-texto" name="texto" rows="2" maxlength="2000" placeholder="{t['teams_ph']}"></textarea>
-        <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="fb-envio">
-          <button class="boton boton-oscuro" type="submit">{t['teams_btn']}</button>
-          <p class="pro-nota" id="eq-estado" role="status" data-ok="{t['teams_ok']}" data-err="{t['teams_err']}" data-need="{t['teams_need']}" data-mail="{t['teams_mail']}">{t['teams_note']}</p>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <section class="final" aria-labelledby="final-h">
-    <div>{h2('final-h', t['final_h'])}<p data-aparece style="--retraso:.25s">{t['final_p']}</p></div>
-    <a class="boton boton-amarillo" href="{STORE}" data-aparece style="--retraso:.35s">{t['cta']}</a>
-  </section>
-</div>
 </main>
 
 <footer class="pie">
-  <div class="envoltura">
+  <div class="lienzo">
     <p class="aviso">{t['foot']}</p>
     <a href="{t['guides_url']}">{t['nav_guides']}</a>
     <a href="{t['privacy']}">{t['foot_priv']}</a>
@@ -364,43 +454,30 @@ def page(t):
   var els = document.querySelectorAll('[data-aparece]');
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {{
     els.forEach(function (e) {{ e.classList.add('visible'); }});
-    return;
+  }} else {{
+    var io = new IntersectionObserver(function (entradas) {{
+      entradas.forEach(function (e) {{
+        if (e.isIntersecting) {{ e.target.classList.add('visible'); io.unobserve(e.target); }}
+      }});
+    }}, {{ threshold: 0.15, rootMargin: '0px 0px -40px 0px' }});
+    els.forEach(function (e) {{ io.observe(e); }});
   }}
-  var io = new IntersectionObserver(function (entradas) {{
-    entradas.forEach(function (e) {{
-      if (e.isIntersecting) {{ e.target.classList.add('visible'); io.unobserve(e.target); }}
-    }});
-  }}, {{ threshold: 0.15, rootMargin: '0px 0px -40px 0px' }});
-  els.forEach(function (e) {{ io.observe(e); }});
 }})();
 (function () {{
-  var form = document.getElementById('lista');
-  if (!form) return;
-  var estado = document.getElementById('pro-estado');
-  var boton = form.querySelector('button');
-  var comprar = document.getElementById('comprar');
-  function avisar(datos) {{
-    datos.lang = document.documentElement.lang;
-    return fetch('/api/preorder', {{ method: 'POST', headers: {{ 'content-type': 'application/json' }}, body: JSON.stringify(datos) }});
-  }}
-  comprar.addEventListener('click', function () {{
-    comprar.hidden = true;
-    comprar.setAttribute('aria-expanded', 'true');
-    form.hidden = false;
-    form.querySelector('.pro-pronto').focus();
-    avisar({{ paso: 'click' }}).catch(function () {{}});
-  }});
-  form.addEventListener('submit', function (ev) {{
-    ev.preventDefault();
-    var email = form.email.value.trim();
-    if (!form.email.checkValidity() || !email) {{ estado.textContent = estado.dataset.err; estado.className = 'pro-nota mal'; form.email.focus(); return; }}
-    boton.disabled = true;
-    avisar({{ paso: 'email', email: email, website: form.website.value }})
-      .then(function (r) {{ return r.json().then(function (d) {{ if (!r.ok || !d.ok) throw new Error('x'); }}); }})
-      .then(function () {{ estado.textContent = estado.dataset.ok; estado.className = 'pro-nota bien'; form.reset(); }})
-      .catch(function () {{ estado.textContent = estado.dataset.err; estado.className = 'pro-nota mal'; }})
-      .then(function () {{ boton.disabled = false; }});
-  }});
+  // The menu marks the section on screen, and closes on mobile after choosing one
+  var menu = document.querySelector('.menu');
+  document.querySelectorAll('.menu-panel a').forEach(function (a) {{ a.addEventListener('click', function () {{ menu.open = false; }}); }});
+  if (!('IntersectionObserver' in window)) return;
+  var enlaces = document.querySelectorAll('[data-seccion]');
+  var io = new IntersectionObserver(function (entradas) {{
+    entradas.forEach(function (e) {{
+      if (!e.isIntersecting) return;
+      enlaces.forEach(function (a) {{
+        if (a.dataset.seccion === e.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      }});
+    }});
+  }}, {{ rootMargin: '-45% 0px -50% 0px' }});
+  ['how', 'account', 'backup', 'teams', 'privacy', 'faq'].forEach(function (id) {{ var s = document.getElementById(id); if (s) io.observe(s); }});
 }})();
 (function () {{
   // "Moving several people at your company?" form (#teams). Sent to the Ferry inbox by /api/teams.
@@ -431,11 +508,11 @@ def page(t):
       .catch(function () {{ aviso(estado.dataset.err); boton.disabled = false; }});
   }});
 }})();
+{JS_BACKUP}
 </script>
 </body>
 </html>
 '''
-
 
 # ---------- Guide pages (SEO) ----------
 G = {
@@ -1558,6 +1635,81 @@ def bienvenida(w):
 </html>
 '''
 
+# ---------- "Automatic backup · Pro" page (opened from Ferry's "I'm interested" button) ----------
+# Nothing is sold yet: it measures interest in hypothesis B (automatic backup). Opening it from Ferry
+# (?v=&de=) is counted anonymously as pro_view_<place>; the email form posts to /api/pro.
+P = {
+ 'en': dict(
+  lang='en', base='../', home='../', other='../es/pro/', other_lang='es', other_name='Español', privacy='../privacy.html',
+  title='Ferry automatic backup (Pro)', tag='Coming soon',
+  h1='Your Claude account, saved by itself every week',
+  lead='Ferry makes a copy of your whole account (chats, projects and memory) every week, without you having to remember. If you ever lose access or switch accounts, you have everything.',
+  items=['Every week, or every day if you prefer', 'Everything: chats, projects with their files, and memory',
+         'Saved on your computer: your chats never go through a Ferry server', 'Bring it to any other account with Ferry'],
+  price='$3', per='a month', alt='or $24 a year',
+  semanas=[('Mon 4 Jan', 'Saved', '312 chats', True), ('Mon 11 Jan', 'Saved', '318 chats', True),
+           ('Mon 18 Jan', 'Saved', '325 chats', True), ('Mon 25 Jan', 'Next backup', 'in 3 days', False)],
+  soon='It is not ready yet. Leave your email and I will tell you first, with your first month free.',
+  label='Your email', btn='Notify me', note='One email when it is ready. Nothing else.',
+  ok="You're on the list! I'll let you know as soon as it's ready.", err='That did not work. Check the email or write to support@getferry.net.',
+  free='Meanwhile, saving your whole account by hand is still free: Ferry → <b>Take from this account</b> → <b>Whole account</b>.',
+  foot='Ferry is an independent tool, not affiliated with Anthropic. Claude is a trademark of Anthropic.', foot_priv='Privacy policy',
+ ),
+ 'es': dict(
+  lang='es', base='../../', home='../', other='../../pro/', other_lang='en', other_name='English', privacy='../../privacy.html#es',
+  title='Copia automática de Ferry (Pro)', tag='Próximamente',
+  h1='Tu cuenta de Claude, guardada sola cada semana',
+  lead='Ferry hace una copia de toda tu cuenta (chats, proyectos y memoria) cada semana, sin que tengas que acordarte. Si un día pierdes el acceso o cambias de cuenta, lo tienes todo.',
+  items=['Cada semana, o cada día si lo prefieres', 'Todo: chats, proyectos con sus archivos y la memoria',
+         'Se guarda en tu ordenador: tus chats no pasan por ningún servidor de Ferry', 'La traes a cualquier otra cuenta con Ferry'],
+  price='3 €', per='al mes', alt='o 24 € al año',
+  semanas=[('Lun 4 ene', 'Guardada', '312 chats', True), ('Lun 11 ene', 'Guardada', '318 chats', True),
+           ('Lun 18 ene', 'Guardada', '325 chats', True), ('Lun 25 ene', 'Próxima copia', 'dentro de 3 días', False)],
+  soon='Todavía no está lista. Déjame tu correo y te aviso el primero, con el primer mes gratis.',
+  label='Tu correo', btn='Avisarme', note='Un único correo cuando esté lista. Nada más.',
+  ok='¡Apuntado! Te aviso en cuanto esté lista.', err='No ha funcionado. Revisa el correo o escribe a support@getferry.net.',
+  free='Mientras tanto, guardar toda la cuenta a mano sigue siendo gratis: Ferry → <b>Llevar desde esta cuenta</b> → <b>Toda la cuenta</b>.',
+  foot='Ferry es una herramienta independiente, no afiliada a Anthropic. Claude es una marca de Anthropic.', foot_priv='Política de privacidad',
+ ),
+}
+
+def pro_page(t):
+    b = t['base']
+    return f'''<!doctype html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t['title']}</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6C90E">
+<link rel="icon" href="{b}icon.png">
+<link rel="preload" href="{b}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{b}site.css">
+</head>
+<body class="landing">
+<header class="barra">
+  <nav>
+    <a class="marca" href="{t['home']}"><span>{svg(BARCO, '#F6C90E', '2')}</span>Ferry</a>
+    <a class="idioma solo" href="{t['other']}" lang="{t['other_lang']}" hreflang="{t['other_lang']}">{t['other_name']}</a>
+  </nav>
+</header>
+<main class="lienzo">
+  {banda_backup(t, titulo_h1=True)}
+  <p class="pro-gratis">{t['free']}</p>
+</main>
+<footer class="pie">
+  <div class="lienzo">
+    <p class="aviso">{t['foot']}</p>
+    <a href="{t['privacy']}">{t['foot_priv']}</a>
+    <a href="mailto:{EMAIL}">{EMAIL}</a>
+  </div>
+</footer>
+<script>{JS_BACKUP}</script>
+</body>
+</html>
+'''
+
 here = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(os.path.join(here, 'es'), exist_ok=True)
 open(os.path.join(here, 'index.html'), 'w', encoding='utf-8').write(page(T['en']))
@@ -1566,6 +1718,10 @@ for ruta, g in [(('guides', 'move-claude-projects-to-another-account'), G['en'])
     d = os.path.join(here, *ruta)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(guide(g))
+for ruta, t in [(('pro',), P['en']), (('es', 'pro'), P['es'])]:
+    d = os.path.join(here, *ruta)
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(pro_page(t))
 for ruta, w in [(('welcome',), W['en']), (('es', 'bienvenida'), W['es'])]:
     d = os.path.join(here, *ruta)
     os.makedirs(d, exist_ok=True)

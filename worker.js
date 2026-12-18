@@ -84,7 +84,10 @@ async function hit(request, env, ctx) {
   try { data = JSON.parse(await request.text()); } catch { return json({ ok: false }, 400); }
   // install / uninstall, or why_<option>: the option tapped first on the welcome page.
   const t = data && data.tipo;
-  const tipo = EVENTOS.includes(t) || (typeof t === 'string' && t.startsWith('why_') && OPCIONES.porque.includes(t.slice(4))) ? t : null;
+  // pro_view_<place>: someone opened the automatic backup (Pro) page from Ferry's "I'm interested" button.
+  const tipo = EVENTOS.includes(t) || (typeof t === 'string' && (
+    (t.startsWith('why_') && OPCIONES.porque.includes(t.slice(4))) ||
+    (t.startsWith('pro_view_') && LUGARES_PRO.includes(t.slice(9))))) ? t : null;
   const version = versionValida(data && data.version);
   if (!tipo || !version) return json({ ok: false }, 400);
   ctx.waitUntil(contar(env, tipo, version, paisDe(request)).catch((e) => console.error('count failed', e && e.message)));
@@ -293,6 +296,51 @@ async function teams(request, env, ctx) {
   return json({ ok: true });
 }
 
+// "Automatic backup · Pro" page (/pro/, opened from Ferry). Nothing is sold yet: the email is sent to
+// the Ferry inbox and counted as pro_email, to measure interest in automatic backups.
+const LUGARES_PRO = ['inicio', 'cuenta', 'guardado'];
+
+async function pro(request, env, ctx) {
+  if (request.method !== 'POST') return json({ ok: false }, 405);
+  let data;
+  try { data = await request.json(); } catch { return json({ ok: false, error: 'bad-request' }, 400); }
+  if (data.website) return json({ ok: true });
+  const email = String(data.email || '').trim();
+  if (email.length > 254 || !EMAIL_OK.test(email)) return json({ ok: false, error: 'email' }, 400);
+  const de = LUGARES_PRO.includes(data.de) ? data.de : 'web';
+  const version = versionValida(data.version);
+  const lang = data.lang === 'es' ? 'es' : 'en';
+  const sitio = { inicio: "Ferry's home screen", cuenta: 'the "Whole account" tab', guardado: 'after saving the whole account', web: 'the website' }[de];
+  const now = new Date();
+  const raw = [
+    `From: Ferry pro <${FROM}>`,
+    `To: ${TO}`,
+    `Reply-To: ${email}`,
+    'Subject: Ferry pro: automatic backup',
+    `Date: ${now.toUTCString()}`,
+    `Message-ID: <${crypto.randomUUID()}@getferry.net>`,
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=utf-8',
+    '',
+    'Someone wants "Automatic backup" (Pro, shown at $3 / 3 EUR a month or 24 a year, first month free).',
+    '',
+    `Email: ${email}`,
+    `Came from: ${sitio}`,
+    `Ferry version: ${version || 'unknown'}`,
+    `Language: ${lang}`,
+    `Country: ${request.cf && request.cf.country ? request.cf.country : 'unknown'}`,
+    `Time: ${now.toISOString()}`,
+  ].join('\r\n');
+  try {
+    await env.AVISO.send(new EmailMessage(FROM, TO, raw));
+  } catch (e) {
+    console.error('pro send failed', e && e.message);
+    return json({ ok: false, error: 'send' }, 502);
+  }
+  ctx.waitUntil(contar(env, 'pro_email', version, paisDe(request)).catch((e) => console.error('count failed', e && e.message)));
+  return json({ ok: true });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -302,6 +350,7 @@ export default {
     if (url.pathname === '/api/stats') return stats(request, env);
     if (url.pathname === '/api/preorder') return preorder(request, env);
     if (url.pathname === '/api/teams') return teams(request, env, ctx);
+    if (url.pathname === '/api/pro') return pro(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
 };

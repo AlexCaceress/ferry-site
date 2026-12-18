@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferry automatic backup (Pro)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6C90E">
+<link rel="icon" href="../icon.png">
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="landing">
+<header class="barra">
+  <nav>
+    <a class="marca" href="../"><span><svg viewBox="0 0 24 24" fill="none" stroke="#F6C90E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16l-2.2 4.2a2 2 0 0 1-1.8 1.1H8a2 2 0 0 1-1.8-1.1z"/><path d="M7 14V9.5h8.5L18 14"/><path d="M10 9.5V6.5h3"/></svg></span>Ferry</a>
+    <a class="idioma solo" href="../es/pro/" lang="es" hreflang="es">Español</a>
+  </nav>
+</header>
+<main class="lienzo">
+  <section class="banda backup" id="backup" aria-labelledby="backup-h">
+    <div class="backup-texto">
+      <span class="etiqueta etiqueta-oscura">Coming soon</span>
+      <h1 id="backup-h">Your Claude account, saved by itself every week</h1>
+      <p>Ferry makes a copy of your whole account (chats, projects and memory) every week, without you having to remember. If you ever lose access or switch accounts, you have everything.</p>
+    </div>
+    <div class="backup-compra">
+      <p class="precio"><b>$3</b> <span>a month, or $24 a year</span></p>
+      <form class="aviso-pro" id="aviso-pro" novalidate>
+        <p class="aviso-pro-texto">It is not ready yet. Leave your email and I will tell you first, with your first month free.</p>
+        <label for="pro-email">Your email</label>
+        <div class="pro-fila">
+          <input id="pro-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true">
+          <button class="boton boton-oscuro" type="submit">Notify me</button>
+        </div>
+        <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="pro-nota" id="pro-estado" role="status" data-ok="You're on the list! I'll let you know as soon as it's ready." data-err="That did not work. Check the email or write to support@getferry.net.">One email when it is ready. Nothing else.</p>
+      </form>
+    </div>
+    <ol class="semanas" aria-hidden="true"><li class="hecha"><span class="dia">Mon 4 Jan</span><span class="estado"><svg viewBox="0 0 24 24" fill="none" stroke="#16803C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Saved</b></span><small>312 chats</small></li><li class="hecha"><span class="dia">Mon 11 Jan</span><span class="estado"><svg viewBox="0 0 24 24" fill="none" stroke="#16803C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Saved</b></span><small>318 chats</small></li><li class="hecha"><span class="dia">Mon 18 Jan</span><span class="estado"><svg viewBox="0 0 24 24" fill="none" stroke="#16803C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Saved</b></span><small>325 chats</small></li><li class="proxima"><span class="dia">Mon 25 Jan</span><span class="estado"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1417" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Next backup</b></span><small>in 3 days</small></li></ol>
+    <ul class="backup-items"><li>Every week, or every day if you prefer</li><li>Everything: chats, projects with their files, and memory</li><li>Saved on your computer: your chats never go through a Ferry server</li><li>Bring it to any other account with Ferry</li></ul>
+  </section>
+  <p class="pro-gratis">Meanwhile, saving your whole account by hand is still free: Ferry → <b>Take from this account</b> → <b>Whole account</b>.</p>
+</main>
+<footer class="pie">
+  <div class="lienzo">
+    <p class="aviso">Ferry is an independent tool, not affiliated with Anthropic. Claude is a trademark of Anthropic.</p>
+    <a href="../privacy.html">Privacy policy</a>
+    <a href="mailto:support@getferry.net">support@getferry.net</a>
+  </div>
+</footer>
+<script>
+(function () {
+  var form = document.getElementById('aviso-pro');
+  if (!form) return;
+  var q = new URLSearchParams(location.search);
+  var v = q.get('v') || '';
+  var de = ['inicio', 'cuenta', 'guardado'].indexOf(q.get('de')) >= 0 ? q.get('de') : '';
+  // Anonymous count of visits from Ferry's "I'm interested" button (only those carry ?v=&de=), once per tab.
+  if (v && de) {
+    try {
+      if (!sessionStorage.getItem('ferry-contado-pro')) {
+        sessionStorage.setItem('ferry-contado-pro', '1');
+        var cuerpo = JSON.stringify({ tipo: 'pro_view_' + de, version: v });
+        if (!(navigator.sendBeacon && navigator.sendBeacon('/api/hit', cuerpo))) fetch('/api/hit', { method: 'POST', body: cuerpo, keepalive: true });
+      }
+    } catch (e) {}
+  }
+  var estado = document.getElementById('pro-estado');
+  var boton = form.querySelector('button');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var email = form.email.value.trim();
+    if (!email || !form.email.checkValidity()) { estado.textContent = estado.dataset.err; estado.className = 'pro-nota mal'; form.email.focus(); return; }
+    boton.disabled = true;
+    var datos = { email: email, de: de || 'web', version: v, lang: document.documentElement.lang, website: form.website.value };
+    fetch('/api/pro', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw new Error('x'); }); })
+      .then(function () { estado.textContent = estado.dataset.ok; estado.className = 'pro-nota bien'; form.email.value = ''; })
+      .catch(function () { estado.textContent = estado.dataset.err; estado.className = 'pro-nota mal'; })
+      .then(function () { boton.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

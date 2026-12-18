@@ -15,61 +15,57 @@
 <meta property="og:image" content="https://getferry.net/img/og.png">
 <meta property="og:url" content="https://getferry.net/es/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F3F4F5">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body class="landing">
 <a class="saltar" href="#contenido">Ir al contenido</a>
 
-<main>
+<header class="barra">
+  <nav aria-label="Principal">
+    <a class="marca" href="./"><span><svg viewBox="0 0 24 24" fill="none" stroke="#F6C90E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16l-2.2 4.2a2 2 0 0 1-1.8 1.1H8a2 2 0 0 1-1.8-1.1z"/><path d="M7 14V9.5h8.5L18 14"/><path d="M10 9.5V6.5h3"/></svg></span>Ferry</a>
+    <div class="enlaces"><a href="#how" data-seccion="how">Cómo funciona</a><a href="#account" data-seccion="account">Toda la cuenta</a><a href="#backup" data-seccion="backup">Copia automática</a><a href="#teams" data-seccion="teams">Equipos</a><a href="#privacy" data-seccion="privacy">Privacidad</a><a href="#faq" data-seccion="faq">Preguntas</a><a href="guias/">Guías</a></div>
+    <a class="idioma" href="../" lang="en" hreflang="en">English</a>
+    <a class="boton boton-oscuro boton-pequeno" href="https://chromewebstore.google.com/detail/hflghkalnkgcmkpppfkpddelokimodag">Añadir a Chrome</a>
+    <details class="menu">
+      <summary>Menú</summary>
+      <div class="menu-panel"><a href="#how" data-seccion="how">Cómo funciona</a><a href="#account" data-seccion="account">Toda la cuenta</a><a href="#backup" data-seccion="backup">Copia automática</a><a href="#teams" data-seccion="teams">Equipos</a><a href="#privacy" data-seccion="privacy">Privacidad</a><a href="#faq" data-seccion="faq">Preguntas</a><a href="guias/">Guías</a><a href="../" lang="en" hreflang="en">English</a></div>
+    </details>
+  </nav>
+</header>
+
+<main class="lienzo">
 <div class="portada">
-  <div class="marco">
-    <div class="anillo anillo-1" aria-hidden="true"></div>
-    <div class="anillo anillo-2" aria-hidden="true"></div>
-    <div class="anillo anillo-3" aria-hidden="true"></div>
-    <div class="brillo" aria-hidden="true"></div>
-    <div class="orbita o1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-    <div class="orbita o2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
-    <div class="orbita o3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div>
-    <div class="orbita o4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z"/></svg></div>
-    <div class="orbita o5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v2M12 7v2M12 11v2"/><rect x="10" y="14" width="4" height="4" rx="1"/></svg></div>
-    <div class="orbita o6 acento" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1417" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16l-2.2 4.2a2 2 0 0 1-1.8 1.1H8a2 2 0 0 1-1.8-1.1z"/><path d="M7 14V9.5h8.5L18 14"/><path d="M10 9.5V6.5h3"/></svg></div>
-
-    <header class="barra">
-      <nav aria-label="Principal">
-        <a class="marca" href="./"><span><svg viewBox="0 0 24 24" fill="none" stroke="#F6C90E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16l-2.2 4.2a2 2 0 0 1-1.8 1.1H8a2 2 0 0 1-1.8-1.1z"/><path d="M7 14V9.5h8.5L18 14"/><path d="M10 9.5V6.5h3"/></svg></span>Ferry</a>
-        <a class="ancla" href="#how">Cómo funciona</a>
-        <a class="ancla" href="#privacy">Privacidad</a>
-        <a class="ancla" href="#faq">Preguntas</a>
-        <a class="ancla" href="#pro">Cuenta entera</a>
-        <a class="ancla" href="guias/">Guías</a>
-        <a class="idioma" href="../" lang="en" hreflang="en">English</a>
-        <a class="boton boton-oscuro boton-pequeno" href="https://chromewebstore.google.com/detail/hflghkalnkgcmkpppfkpddelokimodag">Añadir a Chrome</a>
-      </nav>
-    </header>
-
-    <div class="centro" id="contenido">
-      <div class="chips"><span><svg viewBox="0 0 24 24" fill="none" stroke="#16803C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratis</span><span><svg viewBox="0 0 24 24" fill="none" stroke="#16803C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sin registro</span><span><svg viewBox="0 0 24 24" fill="none" stroke="#16803C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Funciona en tu navegador</span></div>
-      <h1><span class="palabra" style="--i:0">Lleva</span> <span class="palabra" style="--i:1">tus</span> <span class="palabra" style="--i:2">proyectos</span> <span class="palabra" style="--i:3">de</span> <span class="palabra" style="--i:4">Claude</span> <span class="palabra" style="--i:5">a</span> <span class="palabra" style="--i:6">otra</span> <span class="palabra" style="--i:7">cuenta</span></h1>
-      <p class="entrada">Proyectos, chats y memoria, entre dos cuentas de claude.ai cualesquiera, aunque tengan correos distintos. Personal, del trabajo o de la universidad. Tú eliges exactamente qué se lleva.</p>
-      <div class="acciones">
-        <a class="boton boton-oscuro" href="https://chromewebstore.google.com/detail/hflghkalnkgcmkpppfkpddelokimodag">Añadir a Chrome, es gratis</a>
-        <a class="boton boton-claro" href="#how">Mira cómo funciona</a>
-      </div>
-      <div class="pila" aria-hidden="true">
-        <div class="aviso-tarjeta t1"><span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1417" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16l-2.2 4.2a2 2 0 0 1-1.8 1.1H8a2 2 0 0 1-1.8-1.1z"/><path d="M7 14V9.5h8.5L18 14"/><path d="M10 9.5V6.5h3"/></svg></span><span><strong>Product launch ya está en tu cuenta del trabajo</strong><small>Ahora mismo</small></span></div>
-        <div class="aviso-tarjeta t2"><span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span><strong>42 chats guardados, 12 traídos</strong><small>El resto se queda en tu ZIP</small></span></div>
-        <div class="aviso-tarjeta t3"><span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span><strong>Memoria del proyecto añadida como CONTEXTO.md</strong></span></div>
-      </div>
-      <p class="legal">Herramienta independiente, no afiliada a Anthropic.</p>
+  <div class="anillo anillo-1" aria-hidden="true"></div>
+  <div class="anillo anillo-2" aria-hidden="true"></div>
+  <div class="anillo anillo-3" aria-hidden="true"></div>
+  <div class="brillo" aria-hidden="true"></div>
+  <div class="orbita o1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+  <div class="orbita o2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+  <div class="orbita o3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div>
+  <div class="orbita o4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z"/></svg></div>
+  <div class="orbita o5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v2M12 7v2M12 11v2"/><rect x="10" y="14" width="4" height="4" rx="1"/></svg></div>
+  <div class="orbita o6 acento" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1417" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16l-2.2 4.2a2 2 0 0 1-1.8 1.1H8a2 2 0 0 1-1.8-1.1z"/><path d="M7 14V9.5h8.5L18 14"/><path d="M10 9.5V6.5h3"/></svg></div>
+  <div class="centro" id="contenido">
+    <div class="chips"><span><svg viewBox="0 0 24 24" fill="none" stroke="#16803C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratis</span><span><svg viewBox="0 0 24 24" fill="none" stroke="#16803C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sin registro</span><span><svg viewBox="0 0 24 24" fill="none" stroke="#16803C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Funciona en tu navegador</span></div>
+    <h1><span class="palabra" style="--i:0">Lleva</span> <span class="palabra" style="--i:1">tus</span> <span class="palabra" style="--i:2">proyectos</span> <span class="palabra" style="--i:3">de</span> <span class="palabra" style="--i:4">Claude</span> <span class="palabra" style="--i:5">a</span> <span class="palabra" style="--i:6">otra</span> <span class="palabra" style="--i:7">cuenta</span></h1>
+    <p class="entrada">Proyectos, chats y memoria, entre dos cuentas de claude.ai cualesquiera, aunque tengan correos distintos. Personal, del trabajo o de la universidad. Tú eliges exactamente qué se lleva.</p>
+    <div class="acciones">
+      <a class="boton boton-oscuro" href="https://chromewebstore.google.com/detail/hflghkalnkgcmkpppfkpddelokimodag">Añadir a Chrome, es gratis</a>
+      <a class="boton boton-claro" href="#how">Mira cómo funciona</a>
     </div>
+    <div class="pila" aria-hidden="true">
+      <div class="aviso-tarjeta t1"><span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1417" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16l-2.2 4.2a2 2 0 0 1-1.8 1.1H8a2 2 0 0 1-1.8-1.1z"/><path d="M7 14V9.5h8.5L18 14"/><path d="M10 9.5V6.5h3"/></svg></span><span><strong>Product launch ya está en tu cuenta del trabajo</strong><small>Ahora mismo</small></span></div>
+      <div class="aviso-tarjeta t2"><span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span><strong>42 chats guardados, 12 traídos</strong><small>El resto se queda en tu ZIP</small></span></div>
+      <div class="aviso-tarjeta t3"><span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span><strong>Memoria del proyecto añadida como CONTEXTO.md</strong></span></div>
+    </div>
+    <p class="legal">Herramienta independiente, no afiliada a Anthropic.</p>
   </div>
 </div>
 
-<div class="envoltura">
   <section class="seccion" aria-labelledby="cmp-h">
     <div class="cabeza"><h2 id="cmp-h" data-aparece><span class="palabra" style="--i:0">Deja</span> <span class="palabra" style="--i:1">de</span> <span class="palabra" style="--i:2">rehacer</span> <span class="palabra" style="--i:3">proyectos</span> <span class="palabra" style="--i:4">a</span> <span class="palabra" style="--i:5">mano</span></h2><p data-aparece style="--retraso:.2s">Claude solo une una cuenta personal a una de empresa si las dos usan el mismo correo, y entonces lo mueve todo. Cualquier otro cambio había que hacerlo pieza a pieza.</p></div>
     <div class="comparar">
@@ -78,33 +74,31 @@
     </div>
   </section>
 
-  <section class="seccion" id="how" aria-labelledby="how-h">
-    <div class="pasos-banda">
-      <div class="cabeza"><h2 id="how-h" data-aparece><span class="palabra" style="--i:0">Tres</span> <span class="palabra" style="--i:1">pasos</span></h2><p data-aparece style="--retraso:.2s">Ferry se abre en un panel lateral junto a claude.ai, así que no sales de la página.</p></div>
-      <ol class="pasos">
-        <li class="paso" data-aparece><h3>Llévatelo de la cuenta antigua</h3><p>Elige un proyecto o cualquier chat y guárdalo. Obtienes un único ZIP con todo dentro.</p>
-          <div class="mini" aria-hidden="true">
-            <div class="mini-fila"><span class="radio"></span><b>Product launch</b><small>Ayer</small></div>
-            <div class="mini-fila"><span class="radio" style="border:1.5px solid #9AA3A8"></span>Thesis research<small>Hace 3 días</small></div>
-            <div class="mini-boton">Guardar "Product launch"</div>
-          </div></li>
-        <li class="paso" data-aparece style="--retraso:.12s"><h3>Cambia de cuenta</h3><p>Entra en claude.ai con la cuenta a la que quieres moverlo.</p>
-          <div class="mini" aria-hidden="true">
-            <div class="cuentas">
-              <div class="cuenta"><b>Personal</b><small>tu@gmail.com</small></div>
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0F1417" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              <div class="cuenta destino"><b>Trabajo</b><small>tu@empresa.com</small></div>
-            </div>
-          </div></li>
-        <li class="paso" data-aparece style="--retraso:.24s"><h3>Tráelo</h3><p>Abre Ferry otra vez, elige el archivo y marca qué incluir. Luego, un clic.</p>
-          <div class="mini" aria-hidden="true">
-            <div class="mini-fila"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Instrucciones</div>
-            <div class="mini-fila"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Archivos<small>6</small></div>
-            <div class="mini-fila"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Chats<small>12 de 42</small></div>
-            <div class="mini-boton">Traer proyecto</div>
-          </div></li>
-      </ol>
-    </div>
+  <section class="banda oscura" id="how" aria-labelledby="how-h">
+    <div class="cabeza"><h2 id="how-h" data-aparece><span class="palabra" style="--i:0">Tres</span> <span class="palabra" style="--i:1">pasos</span></h2><p data-aparece style="--retraso:.2s">Ferry se abre en un panel lateral junto a claude.ai, así que no sales de la página.</p></div>
+    <ol class="pasos">
+      <li class="paso" data-aparece><h3>Llévatelo de la cuenta antigua</h3><p>Elige un proyecto o cualquier chat y guárdalo. Obtienes un único ZIP con todo dentro.</p>
+        <div class="mini" aria-hidden="true">
+          <div class="mini-fila"><span class="radio"></span><b>Product launch</b><small>Ayer</small></div>
+          <div class="mini-fila"><span class="radio" style="border:1.5px solid #9AA3A8"></span>Thesis research<small>Hace 3 días</small></div>
+          <div class="mini-boton">Guardar "Product launch"</div>
+        </div></li>
+      <li class="paso" data-aparece style="--retraso:.12s"><h3>Cambia de cuenta</h3><p>Entra en claude.ai con la cuenta a la que quieres moverlo.</p>
+        <div class="mini" aria-hidden="true">
+          <div class="cuentas">
+            <div class="cuenta"><b>Personal</b><small>tu@gmail.com</small></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0F1417" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div class="cuenta destino"><b>Trabajo</b><small>tu@empresa.com</small></div>
+          </div>
+        </div></li>
+      <li class="paso" data-aparece style="--retraso:.24s"><h3>Tráelo</h3><p>Abre Ferry otra vez, elige el archivo y marca qué incluir. Luego, un clic.</p>
+        <div class="mini" aria-hidden="true">
+          <div class="mini-fila"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Instrucciones</div>
+          <div class="mini-fila"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Archivos<small>6</small></div>
+          <div class="mini-fila"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Chats<small>12 de 42</small></div>
+          <div class="mini-boton">Traer proyecto</div>
+        </div></li>
+    </ol>
   </section>
 
   <section class="seccion" aria-labelledby="what-h">
@@ -116,12 +110,85 @@
     </div>
   </section>
 
+  <section class="banda blanca cuenta-entera" id="account" aria-labelledby="account-h">
+    <div class="cuenta-texto">
+      <span class="etiqueta">Nuevo</span>
+      <h2 id="account-h">Mueve toda tu cuenta de golpe</h2>
+      <p>Guarda toda tu cuenta de Claude en un archivo y tráela a otra cuenta, aunque tenga otro correo. Los proyectos llegan completos y tú eliges qué chats quieres seguir usando allí.</p>
+      <ul class="pro-lista"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Todos tus proyectos, con sus instrucciones, archivos y memoria</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Todos tus chats guardados en el archivo, y los que elijas listos para seguir</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tu memoria, si la quieres</li></ul>
+      <div class="cuenta-accion">
+        <a class="boton boton-oscuro" href="https://chromewebstore.google.com/detail/hflghkalnkgcmkpppfkpddelokimodag">Añadir a Chrome, es gratis</a>
+        <p class="precio-libre"><b>Gratis</b> por ahora</p>
+      </div>
+      <p class="pro-nota">Los chats llegan como chats nuevos con la conversación anterior adjunta: Claude no deja recrear los chats antiguos tal cual.</p>
+    </div>
+    <div class="zip" aria-hidden="true">
+          <div class="zip-cabeza"><span class="zip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1417" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v2M12 7v2M12 11v2"/><rect x="10" y="14" width="4" height="4" rx="1"/></svg></span><b>ferry-cuenta-alex.zip</b><small>4,3 MB</small></div>
+          <ul class="arbol">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#F6C90E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>proyectos/</span>
+              <ul>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="#F6C90E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Product launch</span><small>instrucciones, archivos, memoria y chats</small></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="#F6C90E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Thesis research</span></li>
+              </ul></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#F6C90E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>chats/</span><small>307 chats en Markdown</small></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#F6C90E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>memoria/</span><small>lo que Claude sabe de ti</small></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#B9C1C4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span>LEEME.md</span></li>
+          </ul>
+        </div>
+  </section>
+
+  <section class="banda backup" id="backup" aria-labelledby="backup-h">
+    <div class="backup-texto">
+      <span class="etiqueta etiqueta-oscura">Próximamente</span>
+      <h2 id="backup-h">Tu cuenta de Claude, guardada sola cada semana</h2>
+      <p>Ferry hace una copia de toda tu cuenta (chats, proyectos y memoria) cada semana, sin que tengas que acordarte. Si un día pierdes el acceso o cambias de cuenta, lo tienes todo.</p>
+    </div>
+    <div class="backup-compra">
+      <p class="precio"><b>3 €</b> <span>al mes, o 24 € al año</span></p>
+      <form class="aviso-pro" id="aviso-pro" novalidate>
+        <p class="aviso-pro-texto">Todavía no está lista. Déjame tu correo y te aviso el primero, con el primer mes gratis.</p>
+        <label for="pro-email">Tu correo</label>
+        <div class="pro-fila">
+          <input id="pro-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true">
+          <button class="boton boton-oscuro" type="submit">Avisarme</button>
+        </div>
+        <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="pro-nota" id="pro-estado" role="status" data-ok="¡Apuntado! Te aviso en cuanto esté lista." data-err="No ha funcionado. Revisa el correo o escribe a support@getferry.net.">Un único correo cuando esté lista. Nada más.</p>
+      </form>
+    </div>
+    <ol class="semanas" aria-hidden="true"><li class="hecha"><span class="dia">Lun 4 ene</span><span class="estado"><svg viewBox="0 0 24 24" fill="none" stroke="#16803C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Guardada</b></span><small>312 chats</small></li><li class="hecha"><span class="dia">Lun 11 ene</span><span class="estado"><svg viewBox="0 0 24 24" fill="none" stroke="#16803C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Guardada</b></span><small>318 chats</small></li><li class="hecha"><span class="dia">Lun 18 ene</span><span class="estado"><svg viewBox="0 0 24 24" fill="none" stroke="#16803C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Guardada</b></span><small>325 chats</small></li><li class="proxima"><span class="dia">Lun 25 ene</span><span class="estado"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1417" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Próxima copia</b></span><small>dentro de 3 días</small></li></ol>
+    <ul class="backup-items"><li>Cada semana, o cada día si lo prefieres</li><li>Todo: chats, proyectos con sus archivos y la memoria</li><li>Se guarda en tu ordenador: tus chats no pasan por ningún servidor de Ferry</li><li>La traes a cualquier otra cuenta con Ferry</li></ul>
+  </section>
+
+  <section class="banda oscura equipos" id="teams" aria-labelledby="teams-h">
+    <div class="equipos-texto">
+      <span class="etiqueta">Para equipos</span>
+      <h2 id="teams-h">¿Cambiáis de cuenta varias personas en tu empresa?</h2>
+      <p>Cuando un equipo cambia de cuenta de Claude (un plan Team o Enterprise nuevo, una fusión, gente que se va), cada persona tiene proyectos y chats que no quiere perder. Cuéntame vuestro caso y te ayudo a mover a todos.</p>
+    </div>
+    <form class="fb-form equipos-form" id="equipo" novalidate>
+      <fieldset>
+        <legend>¿Cuántas personas sois?</legend>
+        <div class="fb-ops"><label class="fb-op"><input type="radio" name="tamano" value="2-5"><span>De 2 a 5</span></label><label class="fb-op"><input type="radio" name="tamano" value="6-20"><span>De 6 a 20</span></label><label class="fb-op"><input type="radio" name="tamano" value="21-100"><span>De 21 a 100</span></label><label class="fb-op"><input type="radio" name="tamano" value="100+"><span>Más de 100</span></label></div>
+      </fieldset>
+      <label for="eq-email">Tu correo</label>
+      <input id="eq-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true">
+      <label for="eq-texto">¿Algo más? <span class="fb-opc">(opcional)</span></label>
+      <textarea id="eq-texto" name="texto" rows="2" maxlength="2000" placeholder="De qué plan a qué plan os movéis y cuándo."></textarea>
+      <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="fb-envio">
+        <button class="boton boton-oscuro" type="submit">Enviar</button>
+        <p class="pro-nota" id="eq-estado" role="status" data-ok="¡Gracias! Te escribo pronto." data-err="No ha funcionado. Prueba otra vez o escribe a support@getferry.net." data-need="Elige cuántas personas sois." data-mail="Escribe un correo válido.">Te respondo yo personalmente. Tu correo solo se usa para eso.</p>
+      </div>
+    </form>
+  </section>
+
   <section class="seccion" id="privacy" aria-labelledby="priv-h">
     <div class="privada">
       <div class="cabeza"><h2 id="priv-h" data-aparece><span class="palabra" style="--i:0">Sin</span> <span class="palabra" style="--i:1">servidores</span> <span class="palabra" style="--i:2">de</span> <span class="palabra" style="--i:3">por</span> <span class="palabra" style="--i:4">medio</span></h2><p data-aparece style="--retraso:.2s">Ferry funciona en tu navegador. Tus datos van de claude.ai a tu ordenador y de vuelta, y a ningún otro sitio.</p></div>
       <div class="privada-grid">
         <div data-aparece><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Sin registrarte</h3><p>Ferry usa la sesión de claude.ai que ya tienes. No existe una cuenta de Ferry.</p></div>
-        <div data-aparece style="--retraso:.12s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-2.6 3.7M6.6 6.6C4.3 8 2.7 10.2 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><h3>Sin seguimiento</h3><p>Sin analíticas ni anuncios. Tus datos nunca se venden ni se comparten.</p></div>
+        <div data-aparece style="--retraso:.12s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-2.6 3.7M6.6 6.6C4.3 8 2.7 10.2 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><h3>Sin seguimiento</h3><p>La extensión no lleva analíticas ni anuncios. Tus datos nunca se venden ni se comparten.</p></div>
         <div data-aparece style="--retraso:.24s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Solo tus proyectos</h3><p>Ferry muestra los proyectos que creaste tú, nunca los que otras personas de tu organización comparten contigo.</p></div>
       </div>
       <a class="enlace" href="../privacy.html#es">Leer la política de privacidad</a>
@@ -130,7 +197,7 @@
 
   <section class="seccion" id="faq" aria-labelledby="faq-h">
     <div class="cabeza"><h2 id="faq-h" data-aparece><span class="palabra" style="--i:0">Preguntas</span></h2></div>
-    <div class="preguntas" data-aparece style="--retraso:.1s">
+    <div class="preguntas">
       <details><summary>¿Ferry es de Anthropic?</summary><p>No. Ferry es una herramienta independiente. No está hecha, respaldada ni soportada por Anthropic. Claude es una marca de Anthropic.</p></details>
       <details><summary>¿Es gratis?</summary><p>Sí. Ferry es gratis de instalar y de usar.</p></details>
       <details><summary>¿Claude no hace ya esto?</summary><p>Solo en un caso: si te unes a un plan Team o Enterprise con el mismo correo que tu cuenta personal, Claude puede mover esa cuenta entera allí. No puede mover entre correos distintos, de una cuenta del trabajo a una personal ni entre dos cuentas personales, y no te deja elegir qué se mueve. Ferry hace todo eso.</p></details>
@@ -142,56 +209,14 @@
     </div>
   </section>
 
-  <section class="seccion" id="pro" aria-labelledby="pro-h">
-    <div class="pro" data-aparece>
-      <div class="pro-texto">
-        <span class="pro-marca"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1417" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z"/></svg>Nuevo</span>
-        <h2 id="pro-h" data-aparece><span class="palabra" style="--i:0">Mueve</span> <span class="palabra" style="--i:1">toda</span> <span class="palabra" style="--i:2">tu</span> <span class="palabra" style="--i:3">cuenta</span> <span class="palabra" style="--i:4">de</span> <span class="palabra" style="--i:5">golpe</span></h2>
-        <p>Guarda toda tu cuenta de Claude en un archivo y tráela a otra cuenta, aunque tenga otro correo. Los proyectos llegan completos y tú eliges qué chats quieres seguir usando allí.</p>
-      </div>
-      <div class="pro-compra">
-        <ul class="pro-lista"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Todos tus proyectos, con sus instrucciones, archivos y memoria</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Todos tus chats guardados en el archivo, y los que elijas listos para seguir</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tu memoria, si la quieres</li></ul>
-        <p class="pro-precio"><b>Gratis</b> <span>por ahora</span></p>
-        <a class="boton boton-oscuro pro-comprar" href="https://chromewebstore.google.com/detail/hflghkalnkgcmkpppfkpddelokimodag">Añadir a Chrome, es gratis</a>
-        <p class="pro-nota">Los chats llegan como chats nuevos con la conversación anterior adjunta: Claude no deja recrear los chats antiguos tal cual.</p>
-      </div>
-    </div>
+  <section class="banda oscura final" aria-labelledby="final-h">
+    <div><h2 id="final-h" data-aparece><span class="palabra" style="--i:0">¿Listo</span> <span class="palabra" style="--i:1">para</span> <span class="palabra" style="--i:2">mover</span> <span class="palabra" style="--i:3">tus</span> <span class="palabra" style="--i:4">proyectos?</span></h2><p>Instala Ferry y trae tu primer proyecto en un par de minutos.</p></div>
+    <a class="boton boton-amarillo" href="https://chromewebstore.google.com/detail/hflghkalnkgcmkpppfkpddelokimodag">Añadir a Chrome, es gratis</a>
   </section>
-
-  <section class="seccion" id="teams" aria-labelledby="teams-h">
-    <div class="pro equipos" data-aparece>
-      <div class="pro-texto">
-        <span class="pro-marca"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1417" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Para equipos</span>
-        <h2 id="teams-h" data-aparece><span class="palabra" style="--i:0">¿Cambiáis</span> <span class="palabra" style="--i:1">de</span> <span class="palabra" style="--i:2">cuenta</span> <span class="palabra" style="--i:3">varias</span> <span class="palabra" style="--i:4">personas</span> <span class="palabra" style="--i:5">en</span> <span class="palabra" style="--i:6">tu</span> <span class="palabra" style="--i:7">empresa?</span></h2>
-        <p>Cuando un equipo cambia de cuenta de Claude (un plan Team o Enterprise nuevo, una fusión, gente que se va), cada persona tiene proyectos y chats que no quiere perder. Cuéntame vuestro caso y te ayudo a mover a todos.</p>
-      </div>
-      <form class="fb-form equipos-form" id="equipo" novalidate>
-        <fieldset>
-          <legend>¿Cuántas personas sois?</legend>
-          <div class="fb-ops"><label class="fb-op"><input type="radio" name="tamano" value="2-5"><span>De 2 a 5</span></label><label class="fb-op"><input type="radio" name="tamano" value="6-20"><span>De 6 a 20</span></label><label class="fb-op"><input type="radio" name="tamano" value="21-100"><span>De 21 a 100</span></label><label class="fb-op"><input type="radio" name="tamano" value="100+"><span>Más de 100</span></label></div>
-        </fieldset>
-        <label for="eq-email">Tu correo</label>
-        <input id="eq-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true">
-        <label for="eq-texto">¿Algo más? <span class="fb-opc">(opcional)</span></label>
-        <textarea id="eq-texto" name="texto" rows="2" maxlength="2000" placeholder="De qué plan a qué plan os movéis y cuándo."></textarea>
-        <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="fb-envio">
-          <button class="boton boton-oscuro" type="submit">Enviar</button>
-          <p class="pro-nota" id="eq-estado" role="status" data-ok="¡Gracias! Te escribo pronto." data-err="No ha funcionado. Prueba otra vez o escribe a support@getferry.net." data-need="Elige cuántas personas sois." data-mail="Escribe un correo válido.">Te respondo yo personalmente. Tu correo solo se usa para eso.</p>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <section class="final" aria-labelledby="final-h">
-    <div><h2 id="final-h" data-aparece><span class="palabra" style="--i:0">¿Listo</span> <span class="palabra" style="--i:1">para</span> <span class="palabra" style="--i:2">mover</span> <span class="palabra" style="--i:3">tus</span> <span class="palabra" style="--i:4">proyectos?</span></h2><p data-aparece style="--retraso:.25s">Instala Ferry y trae tu primer proyecto en un par de minutos.</p></div>
-    <a class="boton boton-amarillo" href="https://chromewebstore.google.com/detail/hflghkalnkgcmkpppfkpddelokimodag" data-aparece style="--retraso:.35s">Añadir a Chrome, es gratis</a>
-  </section>
-</div>
 </main>
 
 <footer class="pie">
-  <div class="envoltura">
+  <div class="lienzo">
     <p class="aviso">Ferry es una herramienta independiente, no afiliada a Anthropic. Claude es una marca de Anthropic.</p>
     <a href="guias/">Guías</a>
     <a href="../privacy.html#es">Política de privacidad</a>
@@ -204,43 +229,30 @@
   var els = document.querySelectorAll('[data-aparece]');
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     els.forEach(function (e) { e.classList.add('visible'); });
-    return;
+  } else {
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (e) { io.observe(e); });
   }
-  var io = new IntersectionObserver(function (entradas) {
-    entradas.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-  els.forEach(function (e) { io.observe(e); });
 })();
 (function () {
-  var form = document.getElementById('lista');
-  if (!form) return;
-  var estado = document.getElementById('pro-estado');
-  var boton = form.querySelector('button');
-  var comprar = document.getElementById('comprar');
-  function avisar(datos) {
-    datos.lang = document.documentElement.lang;
-    return fetch('/api/preorder', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos) });
-  }
-  comprar.addEventListener('click', function () {
-    comprar.hidden = true;
-    comprar.setAttribute('aria-expanded', 'true');
-    form.hidden = false;
-    form.querySelector('.pro-pronto').focus();
-    avisar({ paso: 'click' }).catch(function () {});
-  });
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var email = form.email.value.trim();
-    if (!form.email.checkValidity() || !email) { estado.textContent = estado.dataset.err; estado.className = 'pro-nota mal'; form.email.focus(); return; }
-    boton.disabled = true;
-    avisar({ paso: 'email', email: email, website: form.website.value })
-      .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw new Error('x'); }); })
-      .then(function () { estado.textContent = estado.dataset.ok; estado.className = 'pro-nota bien'; form.reset(); })
-      .catch(function () { estado.textContent = estado.dataset.err; estado.className = 'pro-nota mal'; })
-      .then(function () { boton.disabled = false; });
-  });
+  // The menu marks the section on screen, and closes on mobile after choosing one
+  var menu = document.querySelector('.menu');
+  document.querySelectorAll('.menu-panel a').forEach(function (a) { a.addEventListener('click', function () { menu.open = false; }); });
+  if (!('IntersectionObserver' in window)) return;
+  var enlaces = document.querySelectorAll('[data-seccion]');
+  var io = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      enlaces.forEach(function (a) {
+        if (a.dataset.seccion === e.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['how', 'account', 'backup', 'teams', 'privacy', 'faq'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
 })();
 (function () {
   // "Moving several people at your company?" form (#teams). Sent to the Ferry inbox by /api/teams.
@@ -271,6 +283,39 @@
       .catch(function () { aviso(estado.dataset.err); boton.disabled = false; });
   });
 })();
+
+(function () {
+  var form = document.getElementById('aviso-pro');
+  if (!form) return;
+  var q = new URLSearchParams(location.search);
+  var v = q.get('v') || '';
+  var de = ['inicio', 'cuenta', 'guardado'].indexOf(q.get('de')) >= 0 ? q.get('de') : '';
+  // Anonymous count of visits from Ferry's "I'm interested" button (only those carry ?v=&de=), once per tab.
+  if (v && de) {
+    try {
+      if (!sessionStorage.getItem('ferry-contado-pro')) {
+        sessionStorage.setItem('ferry-contado-pro', '1');
+        var cuerpo = JSON.stringify({ tipo: 'pro_view_' + de, version: v });
+        if (!(navigator.sendBeacon && navigator.sendBeacon('/api/hit', cuerpo))) fetch('/api/hit', { method: 'POST', body: cuerpo, keepalive: true });
+      }
+    } catch (e) {}
+  }
+  var estado = document.getElementById('pro-estado');
+  var boton = form.querySelector('button');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var email = form.email.value.trim();
+    if (!email || !form.email.checkValidity()) { estado.textContent = estado.dataset.err; estado.className = 'pro-nota mal'; form.email.focus(); return; }
+    boton.disabled = true;
+    var datos = { email: email, de: de || 'web', version: v, lang: document.documentElement.lang, website: form.website.value };
+    fetch('/api/pro', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw new Error('x'); }); })
+      .then(function () { estado.textContent = estado.dataset.ok; estado.className = 'pro-nota bien'; form.email.value = ''; })
+      .catch(function () { estado.textContent = estado.dataset.err; estado.className = 'pro-nota mal'; })
+      .then(function () { boton.disabled = false; });
+  });
+})();
+
 </script>
 </body>
 </html>
