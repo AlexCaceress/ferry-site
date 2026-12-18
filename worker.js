@@ -82,7 +82,9 @@ async function hit(request, env, ctx) {
   if (request.method !== 'POST') return json({ ok: false }, 405);
   let data;
   try { data = JSON.parse(await request.text()); } catch { return json({ ok: false }, 400); }
-  const tipo = EVENTOS.includes(data && data.tipo) ? data.tipo : null;
+  // install / uninstall, or why_<option>: the option tapped first on the welcome page.
+  const t = data && data.tipo;
+  const tipo = EVENTOS.includes(t) || (typeof t === 'string' && t.startsWith('why_') && OPCIONES.porque.includes(t.slice(4))) ? t : null;
   const version = versionValida(data && data.version);
   if (!tipo || !version) return json({ ok: false }, 400);
   ctx.waitUntil(contar(env, tipo, version, paisDe(request)).catch((e) => console.error('count failed', e && e.message)));
@@ -124,6 +126,7 @@ async function stats(request, env) {
 // and /report (the "Report a problem" link in the panel).
 // Allowed values must match the options in _build.py.
 const OPCIONES = {
+  porque: ['move', 'backup', 'other-ai', 'team', 'other'],
   que: ['projects', 'bulk-chats', 'memory', 'whole-account'],
   donde: ['claude-account', 'claude-chatgpt', 'claude-gemini', 'other-ai-claude', 'other'],
   motivo: ['done', 'broken', 'missing', 'hard', 'trust', 'trying', 'other'],
@@ -144,20 +147,23 @@ async function feedback(request, env, ctx) {
   if (!tipo) return json({ ok: false, error: 'bad-request' }, 400);
   const lista = tipo === 'bye' ? OPCIONES.motivo : tipo === 'report' ? OPCIONES.problema : [];
   const motivo = lista.includes(data.motivo) ? data.motivo : '';
+  // What they want to do with Ferry (welcome page only): tells which kind of person Ferry is for.
+  // The tap itself is counted by /api/hit; this form only arrives when they leave an email.
+  const porque = tipo === 'welcome' && OPCIONES.porque.includes(data.porque) ? data.porque : '';
   const que = tipo === 'welcome' ? elegidas(data.que, OPCIONES.que) : [];
   const donde = tipo === 'welcome' ? elegidas(data.donde, OPCIONES.donde) : [];
   const texto = String(data.texto || '').trim().slice(0, 2000);
   const email = String(data.email || '').trim();
   const version = /^\d{1,4}(\.\d{1,4}){0,3}$/.test(String(data.version || '')) ? String(data.version) : 'unknown';
   const lang = data.lang === 'es' ? 'es' : 'en';
-  if (!motivo && !que.length && !donde.length && !texto) return json({ ok: false, error: 'empty' }, 400);
+  if (!motivo && !porque && !que.length && !donde.length && !texto) return json({ ok: false, error: 'empty' }, 400);
   if (email && (email.length > 254 || !EMAIL_OK.test(email))) return json({ ok: false, error: 'email' }, 400);
   // The welcome and "report a problem" forms need an email, so every answer can get a reply.
   if (!email && (tipo === 'welcome' || tipo === 'report')) return json({ ok: false, error: 'email' }, 400);
 
-  const resumen = tipo === 'welcome' ? `${que.join(', ') || '-'} / ${donde.join(', ') || '-'}` : (motivo || 'comment');
+  const resumen = tipo === 'welcome' ? ([porque, que.join(', '), donde.join(', ')].filter(Boolean).join(' / ') || 'comment') : (motivo || 'comment');
   const respuestas = tipo === 'welcome'
-    ? [`What to move: ${que.join(', ') || '(none)'}`, `Where to: ${donde.join(', ') || '(none)'}`]
+    ? [`What they want to do: ${porque || '(none)'}`, ...(que.length ? [`What to move: ${que.join(', ')}`] : []), ...(donde.length ? [`Where to: ${donde.join(', ')}`] : [])]
     : [`${tipo === 'bye' ? 'Why they left' : 'Where it failed'}: ${motivo || '(none)'}`];
   const now = new Date();
   const raw = [
@@ -239,6 +245,54 @@ async function preorder(request, env) {
   return json({ ok: true });
 }
 
+// "Moving several people at your company?" form (#teams on the landing page, linked from the
+// welcome page). Emailed to the Ferry inbox and counted as teams_contact, to measure interest from companies.
+const TAMANOS = ['2-5', '6-20', '21-100', '100+'];
+
+async function teams(request, env, ctx) {
+  if (request.method !== 'POST') return json({ ok: false }, 405);
+  let data;
+  try { data = await request.json(); } catch { return json({ ok: false, error: 'bad-request' }, 400); }
+  if (data.website) return json({ ok: true });
+  const tamano = TAMANOS.includes(data.tamano) ? data.tamano : null;
+  const email = String(data.email || '').trim();
+  const texto = String(data.texto || '').trim().slice(0, 2000);
+  const origen = data.origen === 'welcome' ? 'welcome page' : 'website';
+  const lang = data.lang === 'es' ? 'es' : 'en';
+  if (!tamano) return json({ ok: false, error: 'size' }, 400);
+  if (email.length > 254 || !EMAIL_OK.test(email)) return json({ ok: false, error: 'email' }, 400);
+
+  const now = new Date();
+  const raw = [
+    `From: Ferry teams <${FROM}>`,
+    `To: ${TO}`,
+    `Reply-To: ${email}`,
+    `Subject: Ferry teams: ${tamano} people`,
+    `Date: ${now.toUTCString()}`,
+    `Message-ID: <${crypto.randomUUID()}@getferry.net>`,
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=utf-8',
+    '',
+    'Someone wants help moving several people at their company.',
+    '',
+    `People: ${tamano}`,
+    `Comment: ${texto ? texto.replace(/\r?\n/g, '\r\n  ') : '(none)'}`,
+    `Email: ${email}`,
+    `Came from: ${origen}`,
+    `Language: ${lang}`,
+    `Country: ${request.cf && request.cf.country ? request.cf.country : 'unknown'}`,
+    `Time: ${now.toISOString()}`,
+  ].join('\r\n');
+  try {
+    await env.AVISO.send(new EmailMessage(FROM, TO, raw));
+  } catch (e) {
+    console.error('teams send failed', e && e.message);
+    return json({ ok: false, error: 'send' }, 502);
+  }
+  ctx.waitUntil(contar(env, 'teams_contact', '', paisDe(request)).catch((e) => console.error('count failed', e && e.message)));
+  return json({ ok: true });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -247,6 +301,7 @@ export default {
     if (url.pathname === '/api/hit') return hit(request, env, ctx);
     if (url.pathname === '/api/stats') return stats(request, env);
     if (url.pathname === '/api/preorder') return preorder(request, env);
+    if (url.pathname === '/api/teams') return teams(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
 };

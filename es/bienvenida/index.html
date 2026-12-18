@@ -19,38 +19,53 @@
   <main>
   <section class="fb-tarjeta" aria-labelledby="fb-h">
     <h1 id="fb-h">Ferry ya está listo</h1>
-    <p class="fb-entrada">Antes de empezar, unas preguntas rápidas. Tus respuestas deciden qué hace Ferry a continuación.</p>
-    <form class="fb-form" id="fb" novalidate data-tipo="welcome" data-mailreq="1">
+    <p class="fb-entrada">Una sola pregunta y te enseño cómo hacerlo.</p>
+    <form class="fb-form" id="fb" novalidate>
       <fieldset>
-        <legend>¿Qué quieres mover? <span class="fb-opc">(marca las que quieras)</span></legend>
-        <div class="fb-ops"><label class="fb-op"><input type="checkbox" name="que" value="projects"><span>Proyectos</span></label><label class="fb-op"><input type="checkbox" name="que" value="bulk-chats"><span>Muchos chats a la vez</span></label><label class="fb-op"><input type="checkbox" name="que" value="memory"><span>La memoria de Claude</span></label><label class="fb-op"><input type="checkbox" name="que" value="whole-account"><span>Todo lo de mi cuenta de golpe</span></label></div>
+        <legend>¿Para qué vas a usar Ferry?</legend>
+        <div class="fb-ops bv-ops"><label class="fb-op"><input type="radio" name="porque" value="move"><span>Pasar mis cosas a otra cuenta de Claude</span></label><label class="fb-op"><input type="radio" name="porque" value="backup"><span>Guardar o descargar mis chats</span></label><label class="fb-op"><input type="radio" name="porque" value="other-ai"><span>Llevar chats a otra IA (ChatGPT, Gemini…)</span></label><label class="fb-op"><input type="radio" name="porque" value="team"><span>Mi equipo o empresa cambia de cuenta</span></label><label class="fb-op"><input type="radio" name="porque" value="other"><span>Otra cosa</span></label></div>
       </fieldset>
-      <fieldset>
-        <legend>¿A dónde lo quieres llevar? <span class="fb-opc">(marca las que quieras)</span></legend>
-        <div class="fb-ops"><label class="fb-op"><input type="checkbox" name="donde" value="claude-account"><span>A otra cuenta de Claude</span></label><label class="fb-op"><input type="checkbox" name="donde" value="claude-chatgpt"><span>De Claude a ChatGPT</span></label><label class="fb-op"><input type="checkbox" name="donde" value="claude-gemini"><span>De Claude a Gemini</span></label><label class="fb-op"><input type="checkbox" name="donde" value="other-ai-claude"><span>De ChatGPT o Gemini a Claude</span></label><label class="fb-op"><input type="checkbox" name="donde" value="other"><span>A otro sitio</span></label></div>
-      </fieldset>
-      <label for="fb-texto">¿Qué tendría que hacer Ferry para que te fuera de verdad útil? <span class="fb-opc">(opcional)</span></label>
-      <textarea id="fb-texto" name="texto" rows="3" maxlength="2000" placeholder="Lo que eches en falta, con tus palabras."></textarea>
-      <label for="fb-email">Tu correo</label>
-      <p class="fb-opc" id="fb-email-pista" style="margin:-4px 0 10px;font-size:14px">Para poder responderte y ayudarte si algo falla. No lo compartimos ni te mandamos spam.</p>
-      <input id="fb-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true" aria-describedby="fb-email-pista">
-      <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="fb-envio">
-        <button class="boton boton-oscuro" type="submit">Enviar</button>
-        <p class="pro-nota" id="fb-estado" role="status" data-ok="¡Gracias! Ayuda mucho a decidir qué hace Ferry después." data-err="No ha funcionado. Prueba otra vez o escribe a support@getferry.net." data-need="Marca alguna opción o escribe unas palabras primero." data-mail="Escribe un correo válido.">Solo se envía lo que rellenes aquí, y solo cuando pulses Enviar.</p>
+      <div id="bv-sigue" hidden>
+        <div class="bv-pista" data-para="move" hidden>
+          <h2>Pásalo todo a otra cuenta de Claude</h2>
+          <ol><li>Abre claude.ai con la cuenta antigua, pulsa el icono de Ferry y elige <b>Llevar desde esta cuenta</b> → <b>Toda la cuenta</b>.</li><li>Entra con la cuenta nueva, abre Ferry, elige <b>Traer a esta cuenta</b> y abre el archivo.</li></ol>
+          <a class="boton boton-oscuro" href="../guias/mover-chats-de-claude-a-otra-cuenta/">Guía paso a paso</a>
+        </div>
+        <div class="bv-pista" data-para="backup" hidden>
+          <h2>Guarda tus chats</h2>
+          <p>Abre cualquier chat en claude.ai y pulsa <b>Descargar</b> (el botón con el barco de Ferry, al lado de Compartir): te lo llevas en un archivo Markdown. Para guardar toda la cuenta de una vez: Ferry → <b>Llevar desde esta cuenta</b> → <b>Toda la cuenta</b>.</p>
+          <a class="boton boton-oscuro" href="../guias/exportar-un-chat-de-claude/">Cómo exportar un chat</a>
+        </div>
+        <div class="bv-pista" data-para="other-ai" hidden>
+          <h2>Lleva un chat a ChatGPT, Gemini u otra IA</h2>
+          <p>Pulsa <b>Descargar</b> en el chat (al lado de Compartir) y adjunta el archivo en ChatGPT, Gemini o cualquier otra IA: leerá toda la conversación. Ferry todavía no trae chats de otras IAs a Claude. Si lo necesitas, dímelo aquí abajo.</p>
+          <a class="boton boton-oscuro" href="https://claude.ai">Abrir claude.ai</a>
+        </div>
+        <div class="bv-pista" data-para="team" hidden>
+          <h2>Si sois varias personas</h2>
+          <p>Cada persona puede usar Ferry gratis con su cuenta. Si queréis ayuda para mover a todo el equipo, cuéntame cuántas personas sois.</p>
+          <a class="boton boton-oscuro" href="../?de=welcome#teams">Cuéntame lo de tu equipo</a>
+        </div>
+        <div class="bv-pista" data-para="other" hidden>
+          <h2>Cuéntame qué necesitas</h2>
+          <p>Escríbelo aquí abajo y te respondo.</p>
+          
+        </div>
+        <div class="bv-ayuda">
+          <h2>¿Te ayudo?</h2>
+          <label for="fb-texto">Si algo no te funciona o echas algo en falta, cuéntamelo <span class="fb-opc">(opcional)</span></label>
+          <textarea id="fb-texto" name="texto" rows="2" maxlength="2000" placeholder="Lo que quieres hacer, con tus palabras."></textarea>
+          <label for="fb-email">Tu correo, para poder responderte</label>
+          <input id="fb-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true">
+          <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="fb-envio">
+            <button class="boton boton-oscuro" type="submit">Enviar</button>
+            <p class="pro-nota" id="fb-estado" role="status" data-ok="¡Gracias! Te respondo pronto." data-err="No ha funcionado. Prueba otra vez o escribe a support@getferry.net." data-need="Elige una opción primero." data-mail="Escribe un correo válido, para poder responderte.">Solo se envía si pulsas Enviar. No compartimos tu correo ni te mandamos spam.</p>
+          </div>
+        </div>
       </div>
     </form>
-    
-  </section>
-  <section class="fb-tarjeta fb-oferta" aria-labelledby="fb-oferta">
-    <h2 id="fb-oferta">¿Necesitas mover toda la cuenta de golpe?</h2>
-    <p class="fb-sub">Todos tus proyectos, todos tus chats y tu memoria de una vez: en Ferry, elige «Llevar desde esta cuenta» y luego «Toda la cuenta». Gratis por ahora.</p>
-    <a class="boton boton-amarillo" href="../#pro">Ver cómo funciona</a>
-  </section>
-  <section class="fb-tarjeta" aria-labelledby="fb-pasos">
-    <h2 id="fb-pasos">Cómo mover tu primer proyecto</h2>
-    <ol class="fb-pasos"><li><h3>Fija Ferry</h3><p>Pulsa el icono del puzle, arriba a la derecha de Chrome, y fija Ferry para tenerlo siempre a un clic.</p></li><li><h3>Llévatelo de la cuenta antigua</h3><p>Abre claude.ai con esa cuenta y pulsa el icono de Ferry. Elige <b>Llevar desde esta cuenta</b> y guarda el proyecto o el chat.</p></li><li><h3>Cambia de cuenta</h3><p>Entra en claude.ai con la cuenta a la que lo quieres mover.</p></li><li><h3>Tráelo</h3><p>Abre Ferry otra vez, elige <b>Traer a esta cuenta</b>, escoge el archivo y marca qué incluir.</p></li></ol>
-    <a class="boton boton-oscuro" href="https://claude.ai">Abrir claude.ai</a>
+    <p class="bv-fija">Consejo: fija Ferry (icono del puzle, arriba a la derecha de Chrome) para tenerlo siempre a un clic.</p>
   </section>
   </main>
 </div>
@@ -64,48 +79,52 @@
 <script>
 (function () {
   var form = document.getElementById('fb');
+  var sigue = document.getElementById('bv-sigue');
+  var ayuda = sigue.querySelector('.bv-ayuda');
   var estado = document.getElementById('fb-estado');
   var boton = form.querySelector('button');
   var v = new URLSearchParams(location.search).get('v') || '';
-  // Anonymous count of installs and removals: only pages opened by Ferry carry ?v=.
-  // Just the event and Ferry's version are sent (no cookies, nothing about the person).
-  if (v && (form.dataset.tipo === 'welcome' || form.dataset.tipo === 'bye')) {
+  // Anonymous counts, only on the page Ferry opens after install (it carries ?v=): the install itself,
+  // and the first option tapped. Just the event and Ferry's version are sent (no cookies, nothing about the person).
+  function contar(tipo) {
+    if (!v) return;
     try {
-      var clave = 'ferry-contado-' + form.dataset.tipo;
-      if (!sessionStorage.getItem(clave)) {
-        sessionStorage.setItem(clave, '1');
-        var cuerpo = JSON.stringify({ tipo: form.dataset.tipo === 'welcome' ? 'install' : 'uninstall', version: v });
-        if (!(navigator.sendBeacon && navigator.sendBeacon('/api/hit', cuerpo))) fetch('/api/hit', { method: 'POST', body: cuerpo, keepalive: true });
-      }
+      var clave = 'ferry-contado-' + (tipo === 'install' ? 'welcome' : 'why');
+      if (sessionStorage.getItem(clave)) return;
+      sessionStorage.setItem(clave, '1');
+      var cuerpo = JSON.stringify({ tipo: tipo, version: v });
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/api/hit', cuerpo))) fetch('/api/hit', { method: 'POST', body: cuerpo, keepalive: true });
     } catch (e) {}
   }
-  function aviso(texto, clase) { estado.textContent = texto; estado.className = 'pro-nota ' + clase; }
-  function marcados(nombre) {
-    return Array.prototype.map.call(form.querySelectorAll('input[name=' + nombre + ']:checked'), function (i) { return i.value; });
-  }
+  contar('install');
+  function elegida() { var i = form.querySelector('input[name=porque]:checked'); return i ? i.value : ''; }
+  form.addEventListener('change', function (ev) {
+    if (ev.target.name !== 'porque') return;
+    var valor = ev.target.value;
+    sigue.hidden = false;
+    Array.prototype.forEach.call(sigue.querySelectorAll('.bv-pista'), function (d) { d.hidden = d.dataset.para !== valor; });
+    contar('why_' + valor);
+  });
+  function aviso(texto) { estado.textContent = texto; estado.className = 'pro-nota mal'; }
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var datos = { tipo: form.dataset.tipo, motivo: marcados('motivo')[0] || '', que: marcados('que'), donde: marcados('donde') };
-    var texto = form.texto.value.trim();
+    var porque = elegida();
     var email = form.email.value.trim();
-    if (!datos.motivo && !datos.que.length && !datos.donde.length && !texto) { aviso(estado.dataset.need, 'mal'); return; }
-    var obligatorio = form.dataset.mailreq === '1';
-    if ((email || obligatorio) && !(email && form.email.checkValidity())) { aviso(estado.dataset.mail, 'mal'); form.email.focus(); return; }
-    datos.texto = texto; datos.email = email; datos.version = v;
-    datos.lang = document.documentElement.lang; datos.website = form.website.value;
+    if (!porque) { aviso(estado.dataset.need); return; }
+    if (!email || !form.email.checkValidity()) { aviso(estado.dataset.mail); form.email.focus(); return; }
     boton.disabled = true;
+    var datos = { tipo: 'welcome', porque: porque, texto: form.texto.value.trim(), email: email, version: v, lang: document.documentElement.lang, website: form.website.value };
     fetch('/api/feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos) })
       .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw new Error('x'); }); })
       .then(function () {
-        form.hidden = true;
+        ayuda.innerHTML = '';
         var gracias = document.createElement('p');
         gracias.className = 'fb-gracias'; gracias.setAttribute('role', 'status'); gracias.tabIndex = -1;
         gracias.textContent = estado.dataset.ok;
-        form.parentNode.insertBefore(gracias, form);
+        ayuda.appendChild(gracias);
         gracias.focus();
-        var otra = document.getElementById('fb-otra'); if (otra) otra.hidden = false;
       })
-      .catch(function () { aviso(estado.dataset.err, 'mal'); boton.disabled = false; });
+      .catch(function () { aviso(estado.dataset.err); boton.disabled = false; });
   });
 })();
 </script>

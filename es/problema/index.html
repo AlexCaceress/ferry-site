@@ -71,10 +71,10 @@
   }
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var datos = { tipo: form.dataset.tipo, motivo: marcados('motivo')[0] || '', que: marcados('que'), donde: marcados('donde') };
+    var datos = { tipo: form.dataset.tipo, motivo: marcados('motivo')[0] || '', porque: marcados('porque')[0] || '', que: marcados('que'), donde: marcados('donde') };
     var texto = form.texto.value.trim();
     var email = form.email.value.trim();
-    if (!datos.motivo && !datos.que.length && !datos.donde.length && !texto) { aviso(estado.dataset.need, 'mal'); return; }
+    if (!datos.motivo && !datos.porque && !datos.que.length && !datos.donde.length && !texto) { aviso(estado.dataset.need, 'mal'); return; }
     var obligatorio = form.dataset.mailreq === '1';
     if ((email || obligatorio) && !(email && form.email.checkValidity())) { aviso(estado.dataset.mail, 'mal'); form.email.focus(); return; }
     datos.texto = texto; datos.email = email; datos.version = v;

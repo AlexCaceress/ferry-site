@@ -333,3 +333,17 @@ h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.08; margin: 0; }
 .fb-oferta .fb-sub { color: #B9C1C4; margin: 8px 0 20px; }
 .pro-comprar[hidden], .pro-form[hidden] { display: none; }
 .pro-compra .pro-form { margin-top: 18px; }
+/* "Moving several people at your company?" (#teams on the landing page) */
+.equipos .fb-form { margin-top: 0; position: relative; z-index: 1; }
+.equipos .fb-gracias { position: relative; z-index: 1; margin: 0; }
+.fb-empresa h2 { font-size: 24px; }
+.fb-empresa .fb-sub { margin: 8px 0 20px; }
+/* Welcome page: one question, then a tip for the option chosen and an optional "Need a hand?" form */
+.bv-ops { grid-template-columns: minmax(0, 1fr); }
+.bv-pista { background: #FFFBEA; border-radius: 16px; padding: 22px 24px; margin: 0 0 28px; box-shadow: inset 0 0 0 1px #F6E7A8; }
+.bv-pista h2 { font-size: 20px; letter-spacing: -0.01em; margin: 0 0 8px; }
+.bv-pista p, .bv-pista ol { margin: 0 0 16px; color: var(--texto); }
+.bv-pista ol { padding-left: 20px; display: grid; gap: 6px; }
+.bv-pista .boton { margin-top: 2px; }
+.bv-ayuda h2 { font-size: 20px; letter-spacing: -0.01em; margin: 0 0 14px; }
+.bv-fija { margin: 22px 0 0; font-size: 14px; color: var(--suave); }

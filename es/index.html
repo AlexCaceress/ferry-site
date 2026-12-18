@@ -158,6 +158,31 @@
     </div>
   </section>
 
+  <section class="seccion" id="teams" aria-labelledby="teams-h">
+    <div class="pro equipos" data-aparece>
+      <div class="pro-texto">
+        <span class="pro-marca"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1417" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Para equipos</span>
+        <h2 id="teams-h" data-aparece><span class="palabra" style="--i:0">¿Cambiáis</span> <span class="palabra" style="--i:1">de</span> <span class="palabra" style="--i:2">cuenta</span> <span class="palabra" style="--i:3">varias</span> <span class="palabra" style="--i:4">personas</span> <span class="palabra" style="--i:5">en</span> <span class="palabra" style="--i:6">tu</span> <span class="palabra" style="--i:7">empresa?</span></h2>
+        <p>Cuando un equipo cambia de cuenta de Claude (un plan Team o Enterprise nuevo, una fusión, gente que se va), cada persona tiene proyectos y chats que no quiere perder. Cuéntame vuestro caso y te ayudo a mover a todos.</p>
+      </div>
+      <form class="fb-form equipos-form" id="equipo" novalidate>
+        <fieldset>
+          <legend>¿Cuántas personas sois?</legend>
+          <div class="fb-ops"><label class="fb-op"><input type="radio" name="tamano" value="2-5"><span>De 2 a 5</span></label><label class="fb-op"><input type="radio" name="tamano" value="6-20"><span>De 6 a 20</span></label><label class="fb-op"><input type="radio" name="tamano" value="21-100"><span>De 21 a 100</span></label><label class="fb-op"><input type="radio" name="tamano" value="100+"><span>Más de 100</span></label></div>
+        </fieldset>
+        <label for="eq-email">Tu correo</label>
+        <input id="eq-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true">
+        <label for="eq-texto">¿Algo más? <span class="fb-opc">(opcional)</span></label>
+        <textarea id="eq-texto" name="texto" rows="2" maxlength="2000" placeholder="De qué plan a qué plan os movéis y cuándo."></textarea>
+        <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="fb-envio">
+          <button class="boton boton-oscuro" type="submit">Enviar</button>
+          <p class="pro-nota" id="eq-estado" role="status" data-ok="¡Gracias! Te escribo pronto." data-err="No ha funcionado. Prueba otra vez o escribe a support@getferry.net." data-need="Elige cuántas personas sois." data-mail="Escribe un correo válido.">Te respondo yo personalmente. Tu correo solo se usa para eso.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <section class="final" aria-labelledby="final-h">
     <div><h2 id="final-h" data-aparece><span class="palabra" style="--i:0">¿Listo</span> <span class="palabra" style="--i:1">para</span> <span class="palabra" style="--i:2">mover</span> <span class="palabra" style="--i:3">tus</span> <span class="palabra" style="--i:4">proyectos?</span></h2><p data-aparece style="--retraso:.25s">Instala Ferry y trae tu primer proyecto en un par de minutos.</p></div>
     <a class="boton boton-amarillo" href="https://chromewebstore.google.com/detail/hflghkalnkgcmkpppfkpddelokimodag" data-aparece style="--retraso:.35s">Añadir a Chrome, es gratis</a>
@@ -215,6 +240,35 @@
       .then(function () { estado.textContent = estado.dataset.ok; estado.className = 'pro-nota bien'; form.reset(); })
       .catch(function () { estado.textContent = estado.dataset.err; estado.className = 'pro-nota mal'; })
       .then(function () { boton.disabled = false; });
+  });
+})();
+(function () {
+  // "Moving several people at your company?" form (#teams). Sent to the Ferry inbox by /api/teams.
+  var form = document.getElementById('equipo');
+  if (!form) return;
+  var estado = document.getElementById('eq-estado');
+  var boton = form.querySelector('button');
+  var de = new URLSearchParams(location.search).get('de') === 'welcome' ? 'welcome' : 'site';
+  function aviso(texto) { estado.textContent = texto; estado.className = 'pro-nota mal'; }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var tamano = form.querySelector('input[name=tamano]:checked');
+    var email = form.email.value.trim();
+    if (!tamano) { aviso(estado.dataset.need); return; }
+    if (!email || !form.email.checkValidity()) { aviso(estado.dataset.mail); form.email.focus(); return; }
+    boton.disabled = true;
+    var datos = { tamano: tamano.value, email: email, texto: form.texto.value.trim(), origen: de, lang: document.documentElement.lang, website: form.website.value };
+    fetch('/api/teams', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw new Error('x'); }); })
+      .then(function () {
+        form.hidden = true;
+        var gracias = document.createElement('p');
+        gracias.className = 'fb-gracias'; gracias.setAttribute('role', 'status'); gracias.tabIndex = -1;
+        gracias.textContent = estado.dataset.ok;
+        form.parentNode.appendChild(gracias);
+        gracias.focus();
+      })
+      .catch(function () { aviso(estado.dataset.err); boton.disabled = false; });
   });
 })();
 </script>

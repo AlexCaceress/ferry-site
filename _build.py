@@ -73,6 +73,13 @@ T = {
   pro_soon='It is not ready yet. Leave your email and you will be the first to get it, with an early-bird discount.',
   pro_label='Your email', pro_ph='you@example.com', pro_btn='Notify me', pro_note='One email when it is ready. Nothing else.',
   pro_ok="You're on the list. Thanks!", pro_err='That did not work. Check the email or write to support@getferry.net.',
+  teams_tag='For teams', teams_h='Moving several people at your company?',
+  teams_p='When a team changes Claude accounts (a new Team or Enterprise plan, a merger, people leaving), every person has projects and chats they do not want to lose. Tell me about your case and I will help you move everyone.',
+  teams_size='How many people?', teams_sizes=[('2-5', '2 to 5'), ('6-20', '6 to 20'), ('21-100', '21 to 100'), ('100+', 'More than 100')],
+  teams_email='Your email', teams_text='Anything else?', teams_opt='optional', teams_ph='Which plan you are moving from and to, and when.',
+  teams_btn='Send', teams_note='I reply personally. Your email is only used for that.',
+  teams_ok='Thanks! I will write to you soon.', teams_need='Choose how many people you are.', teams_mail='Write a valid email address.',
+  teams_err='That did not work. Try again or write to support@getferry.net.',
   final_h='Ready to move your projects?', final_p='Install Ferry and bring your first project over in a couple of minutes.',
   foot='Ferry is an independent tool, not affiliated with Anthropic. Claude is a trademark of Anthropic.', foot_priv='Privacy policy', foot_guide='Guide: move Claude projects', nav_guide='Guide', faq_guide='Read the full guide: how to move Claude projects to another account', guide_url='guides/move-claude-projects-to-another-account/',
  ),
@@ -125,6 +132,13 @@ T = {
   pro_soon='Todavía no está listo. Déjanos tu correo y serás el primero en tenerlo, con descuento de lanzamiento.',
   pro_label='Tu correo', pro_ph='tu@ejemplo.com', pro_btn='Avisarme', pro_note='Un único correo cuando esté listo. Nada más.',
   pro_ok='¡Ya estás en la lista! Gracias.', pro_err='No ha funcionado. Revisa el correo o escribe a support@getferry.net.',
+  teams_tag='Para equipos', teams_h='¿Cambiáis de cuenta varias personas en tu empresa?',
+  teams_p='Cuando un equipo cambia de cuenta de Claude (un plan Team o Enterprise nuevo, una fusión, gente que se va), cada persona tiene proyectos y chats que no quiere perder. Cuéntame vuestro caso y te ayudo a mover a todos.',
+  teams_size='¿Cuántas personas sois?', teams_sizes=[('2-5', 'De 2 a 5'), ('6-20', 'De 6 a 20'), ('21-100', 'De 21 a 100'), ('100+', 'Más de 100')],
+  teams_email='Tu correo', teams_text='¿Algo más?', teams_opt='opcional', teams_ph='De qué plan a qué plan os movéis y cuándo.',
+  teams_btn='Enviar', teams_note='Te respondo yo personalmente. Tu correo solo se usa para eso.',
+  teams_ok='¡Gracias! Te escribo pronto.', teams_need='Elige cuántas personas sois.', teams_mail='Escribe un correo válido.',
+  teams_err='No ha funcionado. Prueba otra vez o escribe a support@getferry.net.',
   final_h='¿Listo para mover tus proyectos?', final_p='Instala Ferry y trae tu primer proyecto en un par de minutos.',
   foot='Ferry es una herramienta independiente, no afiliada a Anthropic. Claude es una marca de Anthropic.', foot_priv='Política de privacidad', foot_guide='Guía: mover proyectos de Claude', nav_guide='Guía', faq_guide='Lee la guía completa: cómo mover proyectos de Claude a otra cuenta', guide_url='guias/mover-proyectos-de-claude-a-otra-cuenta/',
  ),
@@ -304,6 +318,31 @@ def page(t):
     </div>
   </section>
 
+  <section class="seccion" id="teams" aria-labelledby="teams-h">
+    <div class="pro equipos" data-aparece>
+      <div class="pro-texto">
+        <span class="pro-marca">{svg(PERSONA, '#0F1417', '2')}{t['teams_tag']}</span>
+        {h2('teams-h', t['teams_h'])}
+        <p>{t['teams_p']}</p>
+      </div>
+      <form class="fb-form equipos-form" id="equipo" novalidate>
+        <fieldset>
+          <legend>{t['teams_size']}</legend>
+          <div class="fb-ops">{''.join(f'<label class="fb-op"><input type="radio" name="tamano" value="{v}"><span>{x}</span></label>' for v, x in t['teams_sizes'])}</div>
+        </fieldset>
+        <label for="eq-email">{t['teams_email']}</label>
+        <input id="eq-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true">
+        <label for="eq-texto">{t['teams_text']} <span class="fb-opc">({t['teams_opt']})</span></label>
+        <textarea id="eq-texto" name="texto" rows="2" maxlength="2000" placeholder="{t['teams_ph']}"></textarea>
+        <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="fb-envio">
+          <button class="boton boton-oscuro" type="submit">{t['teams_btn']}</button>
+          <p class="pro-nota" id="eq-estado" role="status" data-ok="{t['teams_ok']}" data-err="{t['teams_err']}" data-need="{t['teams_need']}" data-mail="{t['teams_mail']}">{t['teams_note']}</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <section class="final" aria-labelledby="final-h">
     <div>{h2('final-h', t['final_h'])}<p data-aparece style="--retraso:.25s">{t['final_p']}</p></div>
     <a class="boton boton-amarillo" href="{STORE}" data-aparece style="--retraso:.35s">{t['cta']}</a>
@@ -361,6 +400,35 @@ def page(t):
       .then(function () {{ estado.textContent = estado.dataset.ok; estado.className = 'pro-nota bien'; form.reset(); }})
       .catch(function () {{ estado.textContent = estado.dataset.err; estado.className = 'pro-nota mal'; }})
       .then(function () {{ boton.disabled = false; }});
+  }});
+}})();
+(function () {{
+  // "Moving several people at your company?" form (#teams). Sent to the Ferry inbox by /api/teams.
+  var form = document.getElementById('equipo');
+  if (!form) return;
+  var estado = document.getElementById('eq-estado');
+  var boton = form.querySelector('button');
+  var de = new URLSearchParams(location.search).get('de') === 'welcome' ? 'welcome' : 'site';
+  function aviso(texto) {{ estado.textContent = texto; estado.className = 'pro-nota mal'; }}
+  form.addEventListener('submit', function (ev) {{
+    ev.preventDefault();
+    var tamano = form.querySelector('input[name=tamano]:checked');
+    var email = form.email.value.trim();
+    if (!tamano) {{ aviso(estado.dataset.need); return; }}
+    if (!email || !form.email.checkValidity()) {{ aviso(estado.dataset.mail); form.email.focus(); return; }}
+    boton.disabled = true;
+    var datos = {{ tamano: tamano.value, email: email, texto: form.texto.value.trim(), origen: de, lang: document.documentElement.lang, website: form.website.value }};
+    fetch('/api/teams', {{ method: 'POST', headers: {{ 'content-type': 'application/json' }}, body: JSON.stringify(datos) }})
+      .then(function (r) {{ return r.json().then(function (d) {{ if (!r.ok || !d.ok) throw new Error('x'); }}); }})
+      .then(function () {{
+        form.hidden = true;
+        var gracias = document.createElement('p');
+        gracias.className = 'fb-gracias'; gracias.setAttribute('role', 'status'); gracias.tabIndex = -1;
+        gracias.textContent = estado.dataset.ok;
+        form.parentNode.appendChild(gracias);
+        gracias.focus();
+      }})
+      .catch(function () {{ aviso(estado.dataset.err); boton.disabled = false; }});
   }});
 }})();
 </script>
@@ -1101,66 +1169,6 @@ def guide(g):
 # Each question is (name, input type, question, hint, options). Option values must match MOTIVOS in worker.js.
 
 F = {
- 'welcome_en': dict(
-  lang='en', base='../', home='../', tipo='welcome', other='../es/bienvenida/', other_lang='es', other_name='Español', privacy='../privacy.html',
-  title='Ferry is installed', h1='Ferry is ready',
-  oferta=('Need to move your whole account at once?', 'Every project, every chat and your memory in one go: in Ferry, choose "Take from this account" and then "Whole account". Free for now.', 'See how it works'),
-  lead='Before you start, a few quick questions. Your answers decide what Ferry does next.',
-  preguntas=[
-   ('que', 'checkbox', 'What do you want to move?', 'pick any', [
-     ('projects', 'Projects'), ('bulk-chats', 'Lots of chats at once'),
-     ('memory', "Claude's memory"), ('whole-account', 'Everything in my account at once')]),
-   ('donde', 'checkbox', 'Where do you want to take it?', 'pick any', [
-     ('claude-account', 'To another Claude account'), ('claude-chatgpt', 'From Claude to ChatGPT'),
-     ('claude-gemini', 'From Claude to Gemini'), ('other-ai-claude', 'From ChatGPT or Gemini to Claude'),
-     ('other', 'Somewhere else')]),
-  ],
-  text_label='What would Ferry need to do to be really useful to you?', optional='optional',
-  text_ph='Anything you are missing, in your own words.',
-  email_label='Your email', email_req=True, email_hint='So I can reply and help you if something does not work. I will not share it or send you spam.',
-  btn='Send', note='Only what you fill in here is sent, and only when you press Send.',
-  ok='Thanks! It really helps decide what Ferry does next.', need='Tick something or write a few words first.',
-  err='That did not work. Try again or write to support@getferry.net.', mail='Write a valid email address.',
-  steps_h='How to move your first project',
-  steps=[
-   ('Pin Ferry', 'Click the puzzle icon at the top right of Chrome and pin Ferry, so it is always one click away.'),
-   ('Take it from the old account', 'Open claude.ai with that account and click the Ferry icon. Choose <b>Take from this account</b> and save the project or chat.'),
-   ('Switch accounts', 'Log in to claude.ai with the account you want to move to.'),
-   ('Bring it in', 'Open Ferry again, choose <b>Bring to this account</b>, pick the file and tick what to include.'),
-  ],
-  open_claude='Open claude.ai', again='', again_link='',
-  foot='Ferry is an independent tool, not affiliated with Anthropic. Claude is a trademark of Anthropic.', foot_priv='Privacy policy',
- ),
- 'welcome_es': dict(
-  lang='es', base='../../', home='../', tipo='welcome', other='../../welcome/', other_lang='en', other_name='English', privacy='../../privacy.html#es',
-  title='Ferry está instalado', h1='Ferry ya está listo',
-  oferta=('¿Necesitas mover toda la cuenta de golpe?', 'Todos tus proyectos, todos tus chats y tu memoria de una vez: en Ferry, elige «Llevar desde esta cuenta» y luego «Toda la cuenta». Gratis por ahora.', 'Ver cómo funciona'),
-  lead='Antes de empezar, unas preguntas rápidas. Tus respuestas deciden qué hace Ferry a continuación.',
-  preguntas=[
-   ('que', 'checkbox', '¿Qué quieres mover?', 'marca las que quieras', [
-     ('projects', 'Proyectos'), ('bulk-chats', 'Muchos chats a la vez'),
-     ('memory', 'La memoria de Claude'), ('whole-account', 'Todo lo de mi cuenta de golpe')]),
-   ('donde', 'checkbox', '¿A dónde lo quieres llevar?', 'marca las que quieras', [
-     ('claude-account', 'A otra cuenta de Claude'), ('claude-chatgpt', 'De Claude a ChatGPT'),
-     ('claude-gemini', 'De Claude a Gemini'), ('other-ai-claude', 'De ChatGPT o Gemini a Claude'),
-     ('other', 'A otro sitio')]),
-  ],
-  text_label='¿Qué tendría que hacer Ferry para que te fuera de verdad útil?', optional='opcional',
-  text_ph='Lo que eches en falta, con tus palabras.',
-  email_label='Tu correo', email_req=True, email_hint='Para poder responderte y ayudarte si algo falla. No lo compartimos ni te mandamos spam.',
-  btn='Enviar', note='Solo se envía lo que rellenes aquí, y solo cuando pulses Enviar.',
-  ok='¡Gracias! Ayuda mucho a decidir qué hace Ferry después.', need='Marca alguna opción o escribe unas palabras primero.',
-  err='No ha funcionado. Prueba otra vez o escribe a support@getferry.net.', mail='Escribe un correo válido.',
-  steps_h='Cómo mover tu primer proyecto',
-  steps=[
-   ('Fija Ferry', 'Pulsa el icono del puzle, arriba a la derecha de Chrome, y fija Ferry para tenerlo siempre a un clic.'),
-   ('Llévatelo de la cuenta antigua', 'Abre claude.ai con esa cuenta y pulsa el icono de Ferry. Elige <b>Llevar desde esta cuenta</b> y guarda el proyecto o el chat.'),
-   ('Cambia de cuenta', 'Entra en claude.ai con la cuenta a la que lo quieres mover.'),
-   ('Tráelo', 'Abre Ferry otra vez, elige <b>Traer a esta cuenta</b>, escoge el archivo y marca qué incluir.'),
-  ],
-  open_claude='Abrir claude.ai', again='', again_link='',
-  foot='Ferry es una herramienta independiente, no afiliada a Anthropic. Claude es una marca de Anthropic.', foot_priv='Política de privacidad',
- ),
  'bye_en': dict(
   lang='en', base='../', home='../', tipo='bye', other='../es/adios/', other_lang='es', other_name='Español', privacy='../privacy.html',
   title='Ferry has been removed', h1='Ferry has been removed',
@@ -1340,10 +1348,10 @@ def feedback(f):
   }}
   form.addEventListener('submit', function (ev) {{
     ev.preventDefault();
-    var datos = {{ tipo: form.dataset.tipo, motivo: marcados('motivo')[0] || '', que: marcados('que'), donde: marcados('donde') }};
+    var datos = {{ tipo: form.dataset.tipo, motivo: marcados('motivo')[0] || '', porque: marcados('porque')[0] || '', que: marcados('que'), donde: marcados('donde') }};
     var texto = form.texto.value.trim();
     var email = form.email.value.trim();
-    if (!datos.motivo && !datos.que.length && !datos.donde.length && !texto) {{ aviso(estado.dataset.need, 'mal'); return; }}
+    if (!datos.motivo && !datos.porque && !datos.que.length && !datos.donde.length && !texto) {{ aviso(estado.dataset.need, 'mal'); return; }}
     var obligatorio = form.dataset.mailreq === '1';
     if ((email || obligatorio) && !(email && form.email.checkValidity())) {{ aviso(estado.dataset.mail, 'mal'); form.email.focus(); return; }}
     datos.texto = texto; datos.email = email; datos.version = v;
@@ -1368,6 +1376,188 @@ def feedback(f):
 </html>
 '''
 
+# ---------- Welcome page (opened by Ferry right after it is installed) ----------
+# One question, answered with one tap. The tap is counted anonymously (/api/hit, why_<option>) and shows
+# how to do that with Ferry; an optional "Need a hand?" form (email required) then emails the inbox.
+# Option values must match OPCIONES.porque in worker.js.
+W = {
+ 'en': dict(
+  lang='en', base='../', home='../', other='../es/bienvenida/', other_lang='es', other_name='Español', privacy='../privacy.html',
+  title='Ferry is installed', h1='Ferry is ready', lead='One question and I will show you how to do it.',
+  pregunta='What do you want to do with Ferry?',
+  opciones=[
+   ('move', 'Move my stuff to another Claude account', 'Move everything to another Claude account',
+    '<ol><li>Open claude.ai with your old account, click the Ferry icon and choose <b>Take from this account</b> → <b>Whole account</b>.</li><li>Log in with the new account, open Ferry, choose <b>Bring to this account</b> and open the file.</li></ol>',
+    ('Step-by-step guide', '../guides/move-claude-chats-to-another-account/')),
+   ('backup', 'Save or download my chats', 'Save your chats',
+    '<p>Open any chat on claude.ai and press <b>Download</b> (the button with the Ferry boat, next to Share): you get it as a Markdown file. To save your whole account in one go: Ferry → <b>Take from this account</b> → <b>Whole account</b>.</p>',
+    ('How to export a chat', '../guides/export-claude-chat/')),
+   ('other-ai', 'Take chats to another AI (ChatGPT, Gemini…)', 'Take a chat to ChatGPT, Gemini or another AI',
+    '<p>Press <b>Download</b> in the chat (next to Share) and attach the file in ChatGPT, Gemini or any other AI: it will read the whole conversation. Ferry cannot bring chats from other AIs into Claude yet. If you need that, tell me below.</p>',
+    ('Open claude.ai', 'https://claude.ai')),
+   ('team', 'My team or company is changing accounts', 'Moving several people',
+    '<p>Everyone can use Ferry for free, each with their own account. If you want help moving the whole team, tell me how many people you are.</p>',
+    ('Tell me about your team', '../?de=welcome#teams')),
+   ('other', 'Something else', 'Tell me what you need', '<p>Write it below and I will reply.</p>', None),
+  ],
+  ayuda_h='Need a hand?', text_label='If something does not work or you are missing something, tell me', optional='optional',
+  text_ph='What you want to do, in your own words.', email_label='Your email, so I can reply',
+  btn='Send', note='Only sent when you press Send. I will not share your email or send you spam.',
+  ok='Thanks! I will reply soon.', need='Choose an option first.', mail='Write a valid email address, so I can reply.',
+  err='That did not work. Try again or write to support@getferry.net.',
+  fija='Tip: pin Ferry (puzzle icon at the top right of Chrome) so it is always one click away.',
+  foot='Ferry is an independent tool, not affiliated with Anthropic. Claude is a trademark of Anthropic.', foot_priv='Privacy policy',
+ ),
+ 'es': dict(
+  lang='es', base='../../', home='../', other='../../welcome/', other_lang='en', other_name='English', privacy='../../privacy.html#es',
+  title='Ferry está instalado', h1='Ferry ya está listo', lead='Una sola pregunta y te enseño cómo hacerlo.',
+  pregunta='¿Para qué vas a usar Ferry?',
+  opciones=[
+   ('move', 'Pasar mis cosas a otra cuenta de Claude', 'Pásalo todo a otra cuenta de Claude',
+    '<ol><li>Abre claude.ai con la cuenta antigua, pulsa el icono de Ferry y elige <b>Llevar desde esta cuenta</b> → <b>Toda la cuenta</b>.</li><li>Entra con la cuenta nueva, abre Ferry, elige <b>Traer a esta cuenta</b> y abre el archivo.</li></ol>',
+    ('Guía paso a paso', '../guias/mover-chats-de-claude-a-otra-cuenta/')),
+   ('backup', 'Guardar o descargar mis chats', 'Guarda tus chats',
+    '<p>Abre cualquier chat en claude.ai y pulsa <b>Descargar</b> (el botón con el barco de Ferry, al lado de Compartir): te lo llevas en un archivo Markdown. Para guardar toda la cuenta de una vez: Ferry → <b>Llevar desde esta cuenta</b> → <b>Toda la cuenta</b>.</p>',
+    ('Cómo exportar un chat', '../guias/exportar-un-chat-de-claude/')),
+   ('other-ai', 'Llevar chats a otra IA (ChatGPT, Gemini…)', 'Lleva un chat a ChatGPT, Gemini u otra IA',
+    '<p>Pulsa <b>Descargar</b> en el chat (al lado de Compartir) y adjunta el archivo en ChatGPT, Gemini o cualquier otra IA: leerá toda la conversación. Ferry todavía no trae chats de otras IAs a Claude. Si lo necesitas, dímelo aquí abajo.</p>',
+    ('Abrir claude.ai', 'https://claude.ai')),
+   ('team', 'Mi equipo o empresa cambia de cuenta', 'Si sois varias personas',
+    '<p>Cada persona puede usar Ferry gratis con su cuenta. Si queréis ayuda para mover a todo el equipo, cuéntame cuántas personas sois.</p>',
+    ('Cuéntame lo de tu equipo', '../?de=welcome#teams')),
+   ('other', 'Otra cosa', 'Cuéntame qué necesitas', '<p>Escríbelo aquí abajo y te respondo.</p>', None),
+  ],
+  ayuda_h='¿Te ayudo?', text_label='Si algo no te funciona o echas algo en falta, cuéntamelo', optional='opcional',
+  text_ph='Lo que quieres hacer, con tus palabras.', email_label='Tu correo, para poder responderte',
+  btn='Enviar', note='Solo se envía si pulsas Enviar. No compartimos tu correo ni te mandamos spam.',
+  ok='¡Gracias! Te respondo pronto.', need='Elige una opción primero.', mail='Escribe un correo válido, para poder responderte.',
+  err='No ha funcionado. Prueba otra vez o escribe a support@getferry.net.',
+  fija='Consejo: fija Ferry (icono del puzle, arriba a la derecha de Chrome) para tenerlo siempre a un clic.',
+  foot='Ferry es una herramienta independiente, no afiliada a Anthropic. Claude es una marca de Anthropic.', foot_priv='Política de privacidad',
+ ),
+}
+
+def bienvenida(w):
+    b = w['base']
+    ops = ''.join(f'<label class="fb-op"><input type="radio" name="porque" value="{v}"><span>{t}</span></label>' for v, t, *_ in w['opciones'])
+    pistas = ''
+    for v, _t, h, cuerpo, enlace in w['opciones']:
+        boton = f'<a class="boton boton-oscuro" href="{enlace[1]}">{enlace[0]}</a>' if enlace else ''
+        pistas += f'''
+        <div class="bv-pista" data-para="{v}" hidden>
+          <h2>{h}</h2>
+          {cuerpo}
+          {boton}
+        </div>'''
+    return f'''<!doctype html>
+<html lang="{w['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{w['title']}</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3F4F5">
+<link rel="icon" href="{b}icon.png">
+<link rel="preload" href="{b}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{b}site.css">
+</head>
+<body>
+<div class="envoltura fb">
+  <header class="guia-cabecera">
+    <a class="marca" href="{w['home']}"><span>{svg(BARCO, '#F6C90E', '2')}</span>Ferry</a>
+    <a class="idioma" href="{w['other']}" lang="{w['other_lang']}" hreflang="{w['other_lang']}">{w['other_name']}</a>
+  </header>
+  <main>
+  <section class="fb-tarjeta" aria-labelledby="fb-h">
+    <h1 id="fb-h">{w['h1']}</h1>
+    <p class="fb-entrada">{w['lead']}</p>
+    <form class="fb-form" id="fb" novalidate>
+      <fieldset>
+        <legend>{w['pregunta']}</legend>
+        <div class="fb-ops bv-ops">{ops}</div>
+      </fieldset>
+      <div id="bv-sigue" hidden>{pistas}
+        <div class="bv-ayuda">
+          <h2>{w['ayuda_h']}</h2>
+          <label for="fb-texto">{w['text_label']} <span class="fb-opc">({w['optional']})</span></label>
+          <textarea id="fb-texto" name="texto" rows="2" maxlength="2000" placeholder="{w['text_ph']}"></textarea>
+          <label for="fb-email">{w['email_label']}</label>
+          <input id="fb-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true">
+          <input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="fb-envio">
+            <button class="boton boton-oscuro" type="submit">{w['btn']}</button>
+            <p class="pro-nota" id="fb-estado" role="status" data-ok="{w['ok']}" data-err="{w['err']}" data-need="{w['need']}" data-mail="{w['mail']}">{w['note']}</p>
+          </div>
+        </div>
+      </div>
+    </form>
+    <p class="bv-fija">{w['fija']}</p>
+  </section>
+  </main>
+</div>
+<footer class="pie">
+  <div class="envoltura fb">
+    <p class="aviso">{w['foot']}</p>
+    <a href="{w['privacy']}">{w['foot_priv']}</a>
+    <a href="mailto:{EMAIL}">{EMAIL}</a>
+  </div>
+</footer>
+<script>
+(function () {{
+  var form = document.getElementById('fb');
+  var sigue = document.getElementById('bv-sigue');
+  var ayuda = sigue.querySelector('.bv-ayuda');
+  var estado = document.getElementById('fb-estado');
+  var boton = form.querySelector('button');
+  var v = new URLSearchParams(location.search).get('v') || '';
+  // Anonymous counts, only on the page Ferry opens after install (it carries ?v=): the install itself,
+  // and the first option tapped. Just the event and Ferry's version are sent (no cookies, nothing about the person).
+  function contar(tipo) {{
+    if (!v) return;
+    try {{
+      var clave = 'ferry-contado-' + (tipo === 'install' ? 'welcome' : 'why');
+      if (sessionStorage.getItem(clave)) return;
+      sessionStorage.setItem(clave, '1');
+      var cuerpo = JSON.stringify({{ tipo: tipo, version: v }});
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/api/hit', cuerpo))) fetch('/api/hit', {{ method: 'POST', body: cuerpo, keepalive: true }});
+    }} catch (e) {{}}
+  }}
+  contar('install');
+  function elegida() {{ var i = form.querySelector('input[name=porque]:checked'); return i ? i.value : ''; }}
+  form.addEventListener('change', function (ev) {{
+    if (ev.target.name !== 'porque') return;
+    var valor = ev.target.value;
+    sigue.hidden = false;
+    Array.prototype.forEach.call(sigue.querySelectorAll('.bv-pista'), function (d) {{ d.hidden = d.dataset.para !== valor; }});
+    contar('why_' + valor);
+  }});
+  function aviso(texto) {{ estado.textContent = texto; estado.className = 'pro-nota mal'; }}
+  form.addEventListener('submit', function (ev) {{
+    ev.preventDefault();
+    var porque = elegida();
+    var email = form.email.value.trim();
+    if (!porque) {{ aviso(estado.dataset.need); return; }}
+    if (!email || !form.email.checkValidity()) {{ aviso(estado.dataset.mail); form.email.focus(); return; }}
+    boton.disabled = true;
+    var datos = {{ tipo: 'welcome', porque: porque, texto: form.texto.value.trim(), email: email, version: v, lang: document.documentElement.lang, website: form.website.value }};
+    fetch('/api/feedback', {{ method: 'POST', headers: {{ 'content-type': 'application/json' }}, body: JSON.stringify(datos) }})
+      .then(function (r) {{ return r.json().then(function (d) {{ if (!r.ok || !d.ok) throw new Error('x'); }}); }})
+      .then(function () {{
+        ayuda.innerHTML = '';
+        var gracias = document.createElement('p');
+        gracias.className = 'fb-gracias'; gracias.setAttribute('role', 'status'); gracias.tabIndex = -1;
+        gracias.textContent = estado.dataset.ok;
+        ayuda.appendChild(gracias);
+        gracias.focus();
+      }})
+      .catch(function () {{ aviso(estado.dataset.err); boton.disabled = false; }});
+  }});
+}})();
+</script>
+</body>
+</html>
+'''
+
 here = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(os.path.join(here, 'es'), exist_ok=True)
 open(os.path.join(here, 'index.html'), 'w', encoding='utf-8').write(page(T['en']))
@@ -1376,7 +1566,11 @@ for ruta, g in [(('guides', 'move-claude-projects-to-another-account'), G['en'])
     d = os.path.join(here, *ruta)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(guide(g))
-for ruta, f in [(('welcome',), F['welcome_en']), (('es', 'bienvenida'), F['welcome_es']), (('bye',), F['bye_en']), (('es', 'adios'), F['bye_es']), (('report',), F['report_en']), (('es', 'problema'), F['report_es'])]:
+for ruta, w in [(('welcome',), W['en']), (('es', 'bienvenida'), W['es'])]:
+    d = os.path.join(here, *ruta)
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(bienvenida(w))
+for ruta, f in [(('bye',), F['bye_en']), (('es', 'adios'), F['bye_es']), (('report',), F['report_en']), (('es', 'problema'), F['report_es'])]:
     d = os.path.join(here, *ruta)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(feedback(f))
