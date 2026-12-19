@@ -1117,10 +1117,257 @@ G3['export-claude-chat'] = {
 """),
 }
 
+
+# 5. Migrate a Claude account (19 Dec 2026). Targets "migrate / transfer Claude account".
+# Facts from Claude's help center (checked 19 Dec 2026): migration only into a Team or Enterprise organization with the
+# same email, can't be undone, the personal account closes; exports can't be imported into another personal account.
+G3['migrate-claude-account'] = {
+ 'en': _mk('en', 'migrate-claude-account', 'migrar-cuenta-de-claude',
+  updated='Updated 19 December 2026 · By Alex, who made Ferry', date='2026-12-19',
+  title='How to migrate your Claude account to another account (2026)',
+  desc="Claude only migrates a personal account into a Team or Enterprise plan with the same email. Here's how to migrate or transfer your Claude account in every other case: chats, projects and memory.",
+  h1='How to migrate your Claude account (even to a different email)',
+  lead='New job, new email, leaving a company, or just a second account: you want your chats, projects and memory in the new one. Claude only does this in one case. Here is how to do it in all the others.',
+  cta_h='Migrate your account with Ferry',
+  body="""
+<h2>Short answer</h2>
+<p>Claude has one official migration: a personal account (Free, Pro or Max) moving into a company's Team or Enterprise organization, and only when both use the same email. It can't be undone, and the personal account closes afterwards. For any other move, Claude offers nothing: Anthropic says its data export can't be imported into another personal account and that it doesn't support migrating data between personal accounts. In those cases you save the old account with Ferry and bring it into the new one.</p>
+
+<h2>Which case are you?</h2>
+<div class="tabla"><table>
+<thead><tr><th>Your move</th><th>Claude's migration</th><th>With Ferry</th></tr></thead>
+<tbody>
+<tr><td>Personal account into your company's Team or Enterprise, <b>same email</b></td><td>Yes</td><td>Not needed, but save a copy first</td></tr>
+<tr><td>Personal account into your company's plan, <b>different email</b></td><td>No</td><td>Yes</td></tr>
+<tr><td>One personal account to another (new email)</td><td>No</td><td>Yes</td></tr>
+<tr><td>Work account to a personal one (leaving a company)</td><td>No</td><td>Yes, if your company allows it</td></tr>
+<tr><td>Claude Team to a personal Pro account</td><td>No</td><td>Yes</td></tr>
+</tbody></table></div>
+
+<h2>Option 1: Claude's own migration (same email, into a company plan)</h2>
+<p>If your company has a Team or Enterprise plan and your personal account uses your work email, Claude can move it into the organization. You start it from the web or Claude Desktop, not from the mobile apps. According to Claude's help center:</p>
+<ul>
+<li><b>What moves:</b> most chats, projects with their instructions and files, most uploaded files, and Claude's memory (unless your organization has memory turned off).</li>
+<li><b>What doesn't:</b> custom skills, app connections, files over 11 MB inside projects, chats that are too large, and public links to chats and artifacts, among other things.</li>
+<li><b>No way back:</b> once you click "Move now" it can't be reversed. Your personal account closes, and anything that didn't move is deleted.</li>
+<li><b>Your company can see it:</b> the organization can access what you move.</li>
+</ul>
+<p>Because whatever doesn't move is deleted, save a full copy first: Ferry → <b>Take from this account</b> → <b>Whole account</b> → <b>Save the whole account</b>.</p>
+
+<h2>Option 2: Migrate to any account with Ferry</h2>
+<ol>
+<li><b>Save the old account.</b> Open claude.ai with the old account, open Ferry and choose <b>Take from this account</b> → <b>Whole account</b> → <b>Save the whole account</b>. You get one ZIP: a folder for each of your projects (instructions, files, memory and chats), every other chat as a Markdown file, and your memory.</li>
+<li><b>Log in to the new account.</b> It can use any email.</li>
+<li><b>Bring it in.</b> Open Ferry, choose <b>Bring to this account</b> and select the ZIP. Tick the projects you want and the chats you want to keep working on.</li>
+<li><b>Check, then decide.</b> Your old account isn't touched. Close it only when you're happy, and keep the ZIP somewhere safe as a backup.</li>
+</ol>
+<p>A real run: on 6 December 2026 I saved my own account, with 307 chats, in about 4 to 5 minutes, and the ZIP weighed 4.3 MB. Ferry reads chats one at a time so it doesn't overload claude.ai.</p>
+
+<h2>What arrives in the new account</h2>
+<ul>
+<li><b>Projects</b> are created again with their instructions and files.</li>
+<li><b>Chats you pick</b> open as new chats with the old conversation attached and their original title, so Claude reads them and you carry on where you left off. Up to 30 per run, and each one uses one message.</li>
+<li><b>The rest of your chats</b> stay in the ZIP as Markdown files you can open, search or bring in later.</li>
+<li><b>Your memory</b> can come along as a file Claude reads in each project, if you tick it.</li>
+</ul>
+<p>Claude doesn't let any tool recreate old chats exactly as they were, so they arrive as new chats that carry the old conversation. Images and PDFs you uploaded inside chats aren't copied, only their names.</p>
+
+<h2>Questions</h2>
+<h3>Can Claude Support migrate my account for me?</h3>
+<p>Not between personal accounts: Anthropic says it doesn't support it.</p>
+<h3>What happens to my Pro subscription?</h3>
+<p>The plan belongs to the account. With Claude's migration into a company plan, Claude's help center says direct purchases are cancelled with a prorated refund (App Store subscriptions you cancel yourself). With Ferry, cancel the plan in the old account and subscribe again in the new one if you need it.</p>
+<h3>Does my data go through Ferry's servers?</h3>
+<p>No. Ferry runs in your browser and saves the ZIP straight to your computer.</p>
+<h3>Can I migrate from my phone?</h3>
+<p>No. Ferry is a Chrome extension, so use a computer. Claude's own migration can't be started from the mobile apps either.</p>
+"""),
+ 'es': _mk('es', 'migrate-claude-account', 'migrar-cuenta-de-claude',
+  updated='Actualizada el 19 de diciembre de 2026 · Por Alex, el creador de Ferry', date='2026-12-19',
+  title='Cómo migrar tu cuenta de Claude a otra cuenta (2026)',
+  desc='Claude solo migra una cuenta personal a un plan Team o Enterprise con el mismo correo. Así puedes migrar o transferir tu cuenta de Claude en todos los demás casos: chats, proyectos y memoria.',
+  h1='Cómo migrar tu cuenta de Claude (aunque tenga otro correo)',
+  lead='Trabajo nuevo, correo nuevo, dejas una empresa o simplemente tienes una segunda cuenta: quieres tus chats, proyectos y memoria en la nueva. Claude solo lo hace en un caso. Así se hace en todos los demás.',
+  cta_h='Migra tu cuenta con Ferry',
+  body="""
+<h2>Respuesta corta</h2>
+<p>Claude tiene una sola migración oficial: pasar una cuenta personal (Free, Pro o Max) a la organización Team o Enterprise de una empresa, y solo si las dos usan el mismo correo. No se puede deshacer y la cuenta personal se cierra después. Para cualquier otro cambio, Claude no ofrece nada: Anthropic dice que su exportación de datos no se puede importar en otra cuenta personal y que no permite migrar datos entre cuentas personales. En esos casos guardas la cuenta antigua con Ferry y la traes a la nueva.</p>
+
+<h2>¿Cuál es tu caso?</h2>
+<div class="tabla"><table>
+<thead><tr><th>Tu cambio</th><th>Migración de Claude</th><th>Con Ferry</th></tr></thead>
+<tbody>
+<tr><td>Cuenta personal al Team o Enterprise de tu empresa, <b>mismo correo</b></td><td>Sí</td><td>No hace falta, pero guarda antes una copia</td></tr>
+<tr><td>Cuenta personal al plan de tu empresa, <b>otro correo</b></td><td>No</td><td>Sí</td></tr>
+<tr><td>De una cuenta personal a otra (correo nuevo)</td><td>No</td><td>Sí</td></tr>
+<tr><td>De la cuenta del trabajo a una personal (dejas la empresa)</td><td>No</td><td>Sí, si tu empresa lo permite</td></tr>
+<tr><td>De Claude Team a una cuenta Pro personal</td><td>No</td><td>Sí</td></tr>
+</tbody></table></div>
+
+<h2>Opción 1: La migración de Claude (mismo correo, a un plan de empresa)</h2>
+<p>Si tu empresa tiene un plan Team o Enterprise y tu cuenta personal usa el correo del trabajo, Claude puede pasarla a la organización. Se empieza desde la web o desde Claude Desktop, no desde las apps del móvil. Según la ayuda de Claude:</p>
+<ul>
+<li><b>Qué pasa:</b> la mayoría de los chats, los proyectos con sus instrucciones y archivos, la mayoría de los archivos subidos y la memoria de Claude (salvo que tu organización tenga la memoria desactivada).</li>
+<li><b>Qué no pasa:</b> las habilidades personalizadas, las conexiones con otras apps, los archivos de más de 11 MB dentro de proyectos, los chats demasiado grandes y los enlaces públicos a chats y artefactos, entre otras cosas.</li>
+<li><b>No hay vuelta atrás:</b> en cuanto pulsas "Move now" no se puede deshacer. Tu cuenta personal se cierra y lo que no se haya pasado se borra.</li>
+<li><b>Tu empresa lo puede ver:</b> la organización tiene acceso a lo que pasas.</li>
+</ul>
+<p>Como lo que no pasa se borra, guarda antes una copia completa: Ferry → <b>Llevar desde esta cuenta</b> → <b>Toda la cuenta</b> → <b>Guardar toda la cuenta</b>.</p>
+
+<h2>Opción 2: Migrar a cualquier cuenta con Ferry</h2>
+<ol>
+<li><b>Guarda la cuenta antigua.</b> Abre claude.ai con la cuenta antigua, abre Ferry y elige <b>Llevar desde esta cuenta</b> → <b>Toda la cuenta</b> → <b>Guardar toda la cuenta</b>. Te queda un ZIP: una carpeta por cada uno de tus proyectos (instrucciones, archivos, memoria y chats), el resto de chats como archivos Markdown y tu memoria.</li>
+<li><b>Entra en la cuenta nueva.</b> Puede tener cualquier correo.</li>
+<li><b>Tráelo.</b> Abre Ferry, elige <b>Traer a esta cuenta</b> y selecciona el ZIP. Marca los proyectos que quieras y los chats con los que quieres seguir trabajando.</li>
+<li><b>Comprueba y decide.</b> Tu cuenta antigua no se toca. Ciérrala solo cuando lo tengas todo, y guarda el ZIP en un sitio seguro como copia.</li>
+</ol>
+<p>Una prueba real: el 6 de diciembre de 2026 guardé mi propia cuenta, con 307 chats, en unos 4 o 5 minutos, y el ZIP ocupaba 4,3 MB. Ferry lee los chats de uno en uno para no saturar claude.ai.</p>
+
+<h2>Qué llega a la cuenta nueva</h2>
+<ul>
+<li><b>Los proyectos</b> se crean de nuevo con sus instrucciones y archivos.</li>
+<li><b>Los chats que elijas</b> se abren como chats nuevos con la conversación antigua adjunta y su título original, para que Claude la lea y sigas donde lo dejaste. Hasta 30 cada vez, y cada uno gasta un mensaje.</li>
+<li><b>El resto de chats</b> se quedan en el ZIP como archivos Markdown que puedes abrir, buscar o traer más adelante.</li>
+<li><b>Tu memoria</b> puede venir como un archivo que Claude lee en cada proyecto, si la marcas.</li>
+</ul>
+<p>Claude no deja a ninguna herramienta recrear los chats antiguos tal cual, así que llegan como chats nuevos que llevan la conversación antigua. Las imágenes y los PDF que subiste dentro de los chats no se copian, solo su nombre.</p>
+
+<h2>Preguntas</h2>
+<h3>¿Soporte de Claude puede migrar mi cuenta?</h3>
+<p>Entre cuentas personales, no: Anthropic dice que no lo permite.</p>
+<h3>¿Qué pasa con mi suscripción Pro?</h3>
+<p>El plan va con la cuenta. Con la migración de Claude a un plan de empresa, la ayuda de Claude dice que las compras directas se cancelan con un reembolso proporcional (las suscripciones de la App Store las cancelas tú). Con Ferry, cancela el plan en la cuenta antigua y vuelve a suscribirte en la nueva si lo necesitas.</p>
+<h3>¿Mis datos pasan por los servidores de Ferry?</h3>
+<p>No. Ferry funciona en tu navegador y guarda el ZIP directamente en tu ordenador.</p>
+<h3>¿Puedo migrar desde el móvil?</h3>
+<p>No. Ferry es una extensión de Chrome, así que usa un ordenador. La migración de Claude tampoco se puede empezar desde las apps del móvil.</p>
+"""),
+}
+
+# 6. Export all chats (19 Dec 2026). Targets "export all Claude chats / backup Claude chats / download chat history".
+# Facts from Claude's help center (checked 19 Dec 2026): Settings > Privacy > Export data, web or Desktop only; emailed link
+# that expires after 24 hours and may work only once; ZIP files (large exports split); no original uploaded files; not importable.
+G3['export-all-claude-chats'] = {
+ 'en': _mk('en', 'export-all-claude-chats', 'exportar-todos-los-chats-de-claude',
+  updated='Updated 19 December 2026 · By Alex, who made Ferry', date='2026-12-19',
+  title='How to export all your Claude chats at once (2026)',
+  desc="Two ways to export every Claude chat: Claude's data export (a ZIP by email, for your records) or Ferry, which saves all your chats and projects as readable Markdown files in minutes.",
+  h1='How to export all your Claude chats (and keep a backup)',
+  lead='You want a copy of every conversation: as a backup, before you close an account, or to read and search them outside Claude. There are two ways, and they give you very different files.',
+  cta_h='Back up your whole account now',
+  body="""
+<h2>Short answer</h2>
+<p>Claude's own export (Settings → Privacy → Export data) emails you a download link with your whole account's data. It's fine to keep for your records, but it's made for programs rather than for reading, it leaves out the files you uploaded, and it can't be imported into another account. If you want every chat as a readable file, organised by project and ready to bring into another account, save the whole account with Ferry.</p>
+
+<h2>Option 1: Claude's data export (free)</h2>
+<ol>
+<li>On the web or in Claude Desktop, go to <b>Settings → Privacy</b> and click <b>Export data</b>. It can't be done from the iOS or Android apps.</li>
+<li>Wait for the email. Claude sends a download link to your account's address.</li>
+<li>Download it the same day: the link expires after 24 hours, may only work once, and you need to be signed in.</li>
+</ol>
+<p>What you get, according to Claude's help center: ZIP files (a large export can be split into several) with your conversations and account data. The original files you uploaded aren't included, and artifacts appear only as a list of links. Anthropic says the export can't be imported into another personal Claude account.</p>
+<p><b>On a Team or Enterprise plan</b>, members can only export their own data if an owner has turned it on; otherwise ask the Primary Owner.</p>
+
+<h2>Option 2: Every chat as Markdown with Ferry (free)</h2>
+<ol>
+<li>Install Ferry and open claude.ai.</li>
+<li>Open Ferry and choose <b>Take from this account</b> → <b>Whole account</b> → <b>Save the whole account</b>.</li>
+<li>Keep the tab open while it works. When it finishes, the ZIP is in your Downloads.</li>
+</ol>
+<p>Inside the ZIP there's a folder for each of your projects, with its instructions, files, memory and chats, then every other chat as a Markdown file and your account's memory. Markdown opens in any text editor and in note apps like Obsidian or Notion, so you can read and search your chats straight away.</p>
+<p>A real run: on 6 December 2026 my own account, with 307 chats, took about 4 to 5 minutes and the ZIP weighed 4.3 MB.</p>
+<p>Two limits: images and PDFs you uploaded inside chats aren't included, only their names, and Ferry only saves projects you own, not ones shared with you by your organisation.</p>
+
+<h2>Which one should you use?</h2>
+<div class="tabla"><table>
+<thead><tr><th></th><th>Claude's export</th><th>Ferry</th></tr></thead>
+<tbody>
+<tr><td>How it arrives</td><td>Link by email, valid 24 hours</td><td>Straight to your Downloads</td></tr>
+<tr><td>Easy to read</td><td>No, it's a data file for programs</td><td>Yes, one Markdown file per chat</td></tr>
+<tr><td>Grouped by project</td><td>Anthropic doesn't say</td><td>Yes, with instructions and files</td></tr>
+<tr><td>Files you uploaded in chats</td><td>No</td><td>No, only their names</td></tr>
+<tr><td>Bring into another Claude account</td><td>No</td><td>Yes</td></tr>
+</tbody></table></div>
+<p>For a complete record, do both: they don't get in each other's way.</p>
+
+<h2>Just one chat?</h2>
+<p>Open the chat on claude.ai and press <b>Download</b> (the button with the Ferry boat, next to Share). More in <a href="../export-claude-chat/">how to export a single Claude chat</a>.</p>
+
+<h2>Keep your backup up to date</h2>
+<p>A backup only helps if it's recent. Save your account again every few weeks, or before any change of plan or account. I'm also building an <a href="../../#backup">automatic weekly backup</a>, so it happens without you thinking about it.</p>
+
+<h2>Questions</h2>
+<h3>Does Claude's export include my projects?</h3>
+<p>Claude's help center doesn't say. Ferry saves each of your projects with its instructions, files and chats.</p>
+<h3>Can I export all my chats from my phone?</h3>
+<p>No. Claude's export can't be run from the mobile apps, and Ferry is a Chrome extension.</p>
+<h3>Where do my chats go?</h3>
+<p>To your computer. Ferry runs in your browser, and your chats don't go through any Ferry server.</p>
+"""),
+ 'es': _mk('es', 'export-all-claude-chats', 'exportar-todos-los-chats-de-claude',
+  updated='Actualizada el 19 de diciembre de 2026 · Por Alex, el creador de Ferry', date='2026-12-19',
+  title='Cómo exportar todos tus chats de Claude de una vez (2026)',
+  desc='Dos formas de exportar todos tus chats de Claude: la exportación de Claude (un ZIP por correo, para guardar) o Ferry, que guarda todos tus chats y proyectos en archivos Markdown legibles en minutos.',
+  h1='Cómo exportar todos tus chats de Claude (y tener una copia)',
+  lead='Quieres una copia de todas tus conversaciones: por seguridad, antes de cerrar una cuenta o para leerlas y buscarlas fuera de Claude. Hay dos formas, y te dan archivos muy distintos.',
+  cta_h='Guarda toda tu cuenta ahora',
+  body="""
+<h2>Respuesta corta</h2>
+<p>La exportación de Claude (Configuración → Privacidad → Exportar datos) te manda por correo un enlace con los datos de toda tu cuenta. Sirve para guardarla, pero está pensada para programas y no para leerla, no incluye los archivos que subiste y no se puede importar en otra cuenta. Si quieres cada chat en un archivo legible, ordenado por proyectos y listo para llevarlo a otra cuenta, guarda toda la cuenta con Ferry.</p>
+
+<h2>Opción 1: La exportación de Claude (gratis)</h2>
+<ol>
+<li>En la web o en Claude Desktop, ve a <b>Configuración → Privacidad</b> y pulsa <b>Exportar datos</b>. No se puede hacer desde las apps de iOS o Android.</li>
+<li>Espera el correo. Claude manda un enlace de descarga al correo de tu cuenta.</li>
+<li>Descárgalo el mismo día: el enlace caduca a las 24 horas, puede que solo funcione una vez y tienes que tener la sesión iniciada.</li>
+</ol>
+<p>Qué recibes, según la ayuda de Claude: archivos ZIP (una exportación grande puede venir en varios) con tus conversaciones y los datos de tu cuenta. Los archivos originales que subiste no se incluyen, y los artefactos solo aparecen como una lista de enlaces. Anthropic dice que la exportación no se puede importar en otra cuenta personal de Claude.</p>
+<p><b>En un plan Team o Enterprise</b>, los miembros solo pueden exportar sus datos si un propietario lo ha activado; si no, pídeselo al propietario principal.</p>
+
+<h2>Opción 2: Todos los chats en Markdown con Ferry (gratis)</h2>
+<ol>
+<li>Instala Ferry y abre claude.ai.</li>
+<li>Abre Ferry y elige <b>Llevar desde esta cuenta</b> → <b>Toda la cuenta</b> → <b>Guardar toda la cuenta</b>.</li>
+<li>Deja la pestaña abierta mientras trabaja. Cuando acabe, el ZIP está en Descargas.</li>
+</ol>
+<p>Dentro del ZIP hay una carpeta por cada uno de tus proyectos, con sus instrucciones, archivos, memoria y chats, luego el resto de chats como archivos Markdown y la memoria de tu cuenta. Markdown se abre con cualquier editor de texto y en apps de notas como Obsidian o Notion, así que puedes leer y buscar tus chats al momento.</p>
+<p>Una prueba real: el 6 de diciembre de 2026 mi propia cuenta, con 307 chats, tardó unos 4 o 5 minutos y el ZIP ocupaba 4,3 MB.</p>
+<p>Dos límites: las imágenes y los PDF que subiste dentro de los chats no se incluyen, solo su nombre, y Ferry solo guarda los proyectos que son tuyos, no los que te comparte tu organización.</p>
+
+<h2>¿Cuál te conviene?</h2>
+<div class="tabla"><table>
+<thead><tr><th></th><th>Exportación de Claude</th><th>Ferry</th></tr></thead>
+<tbody>
+<tr><td>Cómo llega</td><td>Enlace por correo, válido 24 horas</td><td>Directo a tus Descargas</td></tr>
+<tr><td>Fácil de leer</td><td>No, es un archivo de datos para programas</td><td>Sí, un archivo Markdown por chat</td></tr>
+<tr><td>Ordenado por proyectos</td><td>Anthropic no lo dice</td><td>Sí, con instrucciones y archivos</td></tr>
+<tr><td>Archivos subidos en los chats</td><td>No</td><td>No, solo su nombre</td></tr>
+<tr><td>Llevarlo a otra cuenta de Claude</td><td>No</td><td>Sí</td></tr>
+</tbody></table></div>
+<p>Para tener una copia completa, haz las dos: no se molestan entre sí.</p>
+
+<h2>¿Solo un chat?</h2>
+<p>Abre el chat en claude.ai y pulsa <b>Descargar</b> (el botón con el barco de Ferry, al lado de Compartir). Más en <a href="../exportar-un-chat-de-claude/">cómo exportar un solo chat de Claude</a>.</p>
+
+<h2>Mantén tu copia al día</h2>
+<p>Una copia solo sirve si es reciente. Vuelve a guardar tu cuenta cada pocas semanas, o antes de cualquier cambio de plan o de cuenta. También estoy preparando una <a href="../../#backup">copia automática semanal</a>, para que se haga sola sin que tengas que pensar en ello.</p>
+
+<h2>Preguntas</h2>
+<h3>¿La exportación de Claude incluye mis proyectos?</h3>
+<p>La ayuda de Claude no lo dice. Ferry guarda cada uno de tus proyectos con sus instrucciones, archivos y chats.</p>
+<h3>¿Puedo exportar todos mis chats desde el móvil?</h3>
+<p>No. La exportación de Claude no se puede hacer desde las apps del móvil, y Ferry es una extensión de Chrome.</p>
+<h3>¿Adónde van mis chats?</h3>
+<p>A tu ordenador. Ferry funciona en tu navegador, y tus chats no pasan por ningún servidor de Ferry.</p>
+"""),
+}
+
 # Links between all guides
 TODAS_GUIAS = [
  ('move-claude-projects-to-another-account', 'mover-proyectos-de-claude-a-otra-cuenta', 'How to move Claude projects to another account', 'Cómo mover proyectos de Claude a otra cuenta'),
  ('move-claude-chats-to-another-account', 'mover-chats-de-claude-a-otra-cuenta', 'How to move your Claude chats to another account', 'Cómo mover tus chats de Claude a otra cuenta'),
+ ('migrate-claude-account', 'migrar-cuenta-de-claude', 'How to migrate your Claude account, even to a different email', 'Cómo migrar tu cuenta de Claude, aunque tenga otro correo'),
+ ('export-all-claude-chats', 'exportar-todos-los-chats-de-claude', 'How to export all your Claude chats at once', 'Cómo exportar todos tus chats de Claude de una vez'),
  ('change-claude-email', 'cambiar-el-correo-de-claude', 'How to change your Claude email and keep your chats', 'Cómo cambiar el correo de Claude sin perder tus chats'),
  ('save-claude-chats-before-leaving-company', 'guardar-chats-de-claude-antes-de-dejar-la-empresa', 'Leaving your company: save your Claude chats and projects', 'Dejas la empresa: guarda tus chats y proyectos de Claude'),
  ('claude-team-to-pro', 'pasar-de-claude-team-a-pro', 'How to move from Claude Team to a personal Pro account', 'Cómo pasar de Claude Team a una cuenta Pro personal'),
@@ -1155,6 +1402,8 @@ RESUMENES = {
  'save-claude-chats-before-leaving-company': ('Your work account is closing. Save what you can keep before your last day.', 'Tu cuenta del trabajo se cierra. Guarda lo que puedas llevarte antes de tu último día.'),
  'claude-team-to-pro': ("Claude only moves accounts into a team. Here's how to go the other way.", 'Claude solo mueve cuentas hacia un equipo. Así se hace al revés.'),
  'export-claude-chat': ('Save any chat as a Markdown file in seconds.', 'Guarda cualquier chat como archivo Markdown en segundos.'),
+ 'migrate-claude-account': ("Claude only migrates into a company plan with the same email. How to do it in every other case.", 'Claude solo migra a un plan de empresa con el mismo correo. Así se hace en todos los demás casos.'),
+ 'export-all-claude-chats': ('Every chat and project as readable files, in minutes. Compared with Claude\'s own export.', 'Todos tus chats y proyectos en archivos legibles, en minutos. Comparado con la exportación de Claude.'),
 }
 def _indice(lang):
     filas = ''
@@ -1166,7 +1415,7 @@ GI = {
  'en': dict(lang='en', base='../', home='../', other='../es/guias/', other_lang='es', other_name='Español',
    canon='https://getferry.net/guides/', alt_en='https://getferry.net/guides/', alt_es='https://getferry.net/es/guias/', date='2026-12-16',
    title='Guides: move, back up and export your Claude chats and projects · Ferry',
-   desc='Step-by-step guides to move Claude chats and projects to another account, change your Claude email, leave a company account or export a single chat.',
+   desc='Step-by-step guides to migrate your Claude account, move chats and projects to another account, export all your chats, change your Claude email or leave a company account.',
    add='Add to Chrome', updated='Updated 16 December 2026', h1='Guides',
    lead='Moving to another Claude account, changing your email, leaving a company account or saving a single chat: what Claude lets you do, and how to do the rest.',
    body=_indice('en'), related='',
@@ -1175,7 +1424,7 @@ GI = {
  'es': dict(lang='es', base='../../', home='../', other='../../guides/', other_lang='en', other_name='English',
    canon='https://getferry.net/es/guias/', alt_en='https://getferry.net/guides/', alt_es='https://getferry.net/es/guias/', date='2026-12-16',
    title='Guías: mover, guardar y exportar tus chats y proyectos de Claude · Ferry',
-   desc='Guías paso a paso para mover chats y proyectos de Claude a otra cuenta, cambiar el correo de Claude, dejar una cuenta de empresa o exportar un chat.',
+   desc='Guías paso a paso para migrar tu cuenta de Claude, mover chats y proyectos a otra cuenta, exportar todos tus chats, cambiar el correo de Claude o dejar una cuenta de empresa.',
    add='Añadir a Chrome', updated='Actualizadas el 16 de diciembre de 2026', h1='Guías',
    lead='Pasar a otra cuenta de Claude, cambiar el correo, dejar la cuenta de la empresa o guardar un solo chat: qué te deja hacer Claude y cómo hacer el resto.',
    body=_indice('es'), related='',
