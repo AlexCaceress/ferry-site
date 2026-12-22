@@ -316,13 +316,13 @@ async function pro(request, env, ctx) {
     `From: Ferry pro <${FROM}>`,
     `To: ${TO}`,
     `Reply-To: ${email}`,
-    'Subject: Ferry pro: automatic backup',
+    'Subject: Ferry pro: interested',
     `Date: ${now.toUTCString()}`,
     `Message-ID: <${crypto.randomUUID()}@getferry.net>`,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=utf-8',
     '',
-    'Someone wants "Automatic backup" (Pro, shown at $3 / 3 EUR a month or 24 a year, first month free).',
+    'Someone wants Ferry Pro (unlimited chats and projects, automatic backup; shown at $3 / 3 EUR a month or 24 a year, 7-day refund).',
     '',
     `Email: ${email}`,
     `Came from: ${sitio}`,
@@ -341,6 +341,73 @@ async function pro(request, env, ctx) {
   return json({ ok: true });
 }
 
+// ---------- Early access to Pro, from inside the extension (POST /api/acceso) ----------
+// Ferry's free plan is 10 chats and 2 projects. Pro can't be paid for yet: when someone reaches the
+// limit, the panel offers Pro for free until it launches in exchange for their email. The panel sends
+// it here only when the person asks; it arrives in the Ferry inbox and is counted as pro_acceso
+// (plus pro_acceso_<reason>). The extension has no permission for getferry.net, so this answers the
+// cross-origin request from Ferry's own pages (chrome-extension://…) and nothing else.
+const MOTIVOS_ACCESO = ['chats', 'proyectos', 'cuenta'];
+const ORIGEN_EXTENSION = /^chrome-extension:\/\/[a-p]{32}$/;
+
+function cors(request, response) {
+  const origen = request.headers.get('Origin') || '';
+  if (!ORIGEN_EXTENSION.test(origen)) return response;
+  const r = new Response(response.body, response);
+  r.headers.set('Access-Control-Allow-Origin', origen);
+  r.headers.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  r.headers.set('Access-Control-Allow-Headers', 'Content-Type');
+  r.headers.set('Access-Control-Max-Age', '86400');
+  r.headers.set('Vary', 'Origin');
+  return r;
+}
+
+async function acceso(request, env, ctx) {
+  if (request.method === 'OPTIONS') return cors(request, new Response(null, { status: 204 }));
+  if (request.method !== 'POST') return cors(request, json({ ok: false }, 405));
+  let data;
+  try { data = JSON.parse(await request.text()); } catch { return cors(request, json({ ok: false, error: 'bad-request' }, 400)); }
+  const email = String((data && data.email) || '').trim();
+  if (email.length > 254 || !EMAIL_OK.test(email)) return cors(request, json({ ok: false, error: 'email' }, 400));
+  const motivo = MOTIVOS_ACCESO.includes(data.motivo) ? data.motivo : 'chats';
+  const version = versionValida(data.version);
+  const lang = data.lang === 'es' ? 'es' : 'en';
+  const porque = { chats: 'used the 10 free chats', proyectos: 'used the 2 free projects', cuenta: 'whole account bigger than the free plan' }[motivo];
+  const now = new Date();
+  const raw = [
+    `From: Ferry pro <${FROM}>`,
+    `To: ${TO}`,
+    `Reply-To: ${email}`,
+    'Subject: Ferry pro: early access',
+    `Date: ${now.toUTCString()}`,
+    `Message-ID: <${crypto.randomUUID()}@getferry.net>`,
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=utf-8',
+    '',
+    'Someone reached the free plan limit and unlocked Pro early access (free until Pro launches).',
+    'Write to them before charging anything.',
+    '',
+    `Email: ${email}`,
+    `Why: ${porque}`,
+    `Ferry version: ${version || 'unknown'}`,
+    `Language: ${lang}`,
+    `Country: ${request.cf && request.cf.country ? request.cf.country : 'unknown'}`,
+    `Time: ${now.toISOString()}`,
+  ].join('\r\n');
+  try {
+    await env.AVISO.send(new EmailMessage(FROM, TO, raw));
+  } catch (e) {
+    console.error('acceso send failed', e && e.message);
+    return cors(request, json({ ok: false, error: 'send' }, 502));
+  }
+  const pais = paisDe(request);
+  ctx.waitUntil(Promise.all([
+    contar(env, 'pro_acceso', version, pais),
+    contar(env, 'pro_acceso_' + motivo, version, pais),
+  ]).catch((e) => console.error('count failed', e && e.message)));
+  return cors(request, json({ ok: true }));
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -351,6 +418,7 @@ export default {
     if (url.pathname === '/api/preorder') return preorder(request, env);
     if (url.pathname === '/api/teams') return teams(request, env, ctx);
     if (url.pathname === '/api/pro') return pro(request, env, ctx);
+    if (url.pathname === '/api/acceso') return acceso(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
 };
