@@ -28,12 +28,12 @@ T = {
  'en': dict(
   lang='en', base='', other='es/', other_lang='es', other_name='Español', privacy='privacy.html', canon='https://getferry.net/',
   title='Ferry: move Claude projects, chats and memory to another account',
-  desc='Ferry is a free Chrome extension that moves your Claude projects, chats and memory from one claude.ai account to another. Not affiliated with Anthropic.',
+  desc='Ferry is a Chrome extension with a free plan that moves your Claude projects, chats and memory from one claude.ai account to another. Not affiliated with Anthropic.',
   skip='Skip to content', nav_how='How it works', nav_priv='Privacy', nav_faq='FAQ', add='Add to Chrome',
-  chips=['Free', 'No sign-up', 'Runs in your browser'],
+  chips=['Free plan', 'No sign-up', 'Runs in your browser'],
   h1='Move your Claude projects to another account',
   lead='Projects, chats and memory, between any two claude.ai accounts, even with different emails. Personal, work or school. You pick exactly what comes along.',
-  cta="Add to Chrome, it's free", see='See how it works',
+  cta='Add to Chrome for free', see='See how it works',
   c1='Product launch is now in your work account', c1s='Just now',
   c2='42 chats saved, 12 brought in', c2s='The rest stay in your ZIP',
   c3='Project memory added as CONTEXT.md',
@@ -60,7 +60,7 @@ T = {
   faq_h='Questions',
   faq=[
    ('Is Ferry made by Anthropic?', 'No. Ferry is an independent tool. It is not made, endorsed or supported by Anthropic. Claude is a trademark of Anthropic.'),
-   ('Is it free?', 'Yes. Ferry is free to install and use.'),
+   ('Is it free?', 'There is a free plan: 10 chats and 2 projects in total, plus your memory, with no sign-up. Pro removes the limits and adds automatic backup for $3 a month or $24 a year, with a 7-day refund. Pro is not on sale yet: if you reach the free limit, leave your email in Ferry and use Pro for free until it launches.'),
    ("Doesn't Claude already do this?", 'Only in one case: when you join a Team or Enterprise plan with the same email as your personal account, Claude can move that whole account into it. It cannot move between different emails, from a work account to a personal one, or between two personal accounts, and you cannot choose what moves. Ferry handles all of those.'),
    ('Which accounts does it work with?', 'Any claude.ai account you can log in to in Chrome. Ferry works on the claude.ai website, not inside the desktop or mobile apps.'),
    ('Does it move what Claude remembers?', 'Project memory comes as a CONTEXT.md file in the new project, so Claude can read it from the first chat. Account memory is optional and comes as an ABOUT-ME.md file.'),
@@ -68,12 +68,12 @@ T = {
    ('Which browsers are supported?', 'Chrome. Other Chromium browsers such as Edge or Brave may work, but they are not tested yet.'),
    ('Will it keep working?', 'Ferry uses the same pages claude.ai uses. If claude.ai changes, a feature may stop working until Ferry is updated.'),
   ],
-  nav_pro='Whole account', nav_backup='Auto backup', nav_teams='Teams', nav_menu='Menu',
+  nav_pro='Whole account', nav_backup='Pro', nav_teams='Teams', nav_menu='Menu',
   zip_name='ferry-account-alex.zip', zip_size='4.3 MB', zip_proj='projects/', zip_p1d='instructions, files, memory and chats',
   zip_chatsd='307 chats in Markdown', zip_mem='memory/', zip_memd='what Claude knows about you', zip_leeme='README.md',
   pro_tag='New', pro_h='Move your whole account at once', pro_p='Save your whole Claude account in one file and bring it to another account, even one with a different email. Your projects arrive complete, and you choose which chats to keep using there.',
   pro_items=['All your projects, with their instructions, files and memory', 'Every chat saved in the file, and the ones you choose ready to continue', 'Your memory, if you want it'],
-  pro_price='Free', pro_price_note='for now', pro_buy="Add to Chrome, it's free", pro_free="Chats arrive as new chats with the old conversation attached: Claude doesn't let anyone recreate old chats exactly as they were.",
+  pro_price='Free', pro_price_note='up to 10 chats and 2 projects. No limits with Pro.', pro_buy='Add to Chrome for free', pro_free="Chats arrive as new chats with the old conversation attached: Claude doesn't let anyone recreate old chats exactly as they were.",
   pro_soon='It is not ready yet. Leave your email and you will be the first to get it, with an early-bird discount.',
   pro_label='Your email', pro_ph='you@example.com', pro_btn='Notify me', pro_note='One email when it is ready. Nothing else.',
   pro_ok="You're on the list. Thanks!", pro_err='That did not work. Check the email or write to support@getferry.net.',
@@ -90,12 +90,12 @@ T = {
  'es': dict(
   lang='es', base='../', other='../', other_lang='en', other_name='English', privacy='../privacy.html#es', canon='https://getferry.net/es/',
   title='Ferry: mueve proyectos, chats y memoria de Claude a otra cuenta',
-  desc='Ferry es una extensión gratuita de Chrome que mueve tus proyectos, chats y memoria de Claude de una cuenta de claude.ai a otra. No afiliada a Anthropic.',
+  desc='Ferry es una extensión de Chrome con plan gratis que mueve tus proyectos, chats y memoria de Claude de una cuenta de claude.ai a otra. No afiliada a Anthropic.',
   skip='Ir al contenido', nav_how='Cómo funciona', nav_priv='Privacidad', nav_faq='Preguntas', add='Añadir a Chrome',
-  chips=['Gratis', 'Sin registro', 'Funciona en tu navegador'],
+  chips=['Plan gratis', 'Sin registro', 'Funciona en tu navegador'],
   h1='Lleva tus proyectos de Claude a otra cuenta',
   lead='Proyectos, chats y memoria, entre dos cuentas de claude.ai cualesquiera, aunque tengan correos distintos. Personal, del trabajo o de la universidad. Tú eliges exactamente qué se lleva.',
-  cta='Añadir a Chrome, es gratis', see='Mira cómo funciona',
+  cta='Añadir a Chrome gratis', see='Mira cómo funciona',
   c1='Product launch ya está en tu cuenta del trabajo', c1s='Ahora mismo',
   c2='42 chats guardados, 12 traídos', c2s='El resto se queda en tu ZIP',
   c3='Memoria del proyecto añadida como CONTEXTO.md',
@@ -122,7 +122,7 @@ T = {
   faq_h='Preguntas',
   faq=[
    ('¿Ferry es de Anthropic?', 'No. Ferry es una herramienta independiente. No está hecha, respaldada ni soportada por Anthropic. Claude es una marca de Anthropic.'),
-   ('¿Es gratis?', 'Sí. Ferry es gratis de instalar y de usar.'),
+   ('¿Es gratis?', 'Hay un plan gratis: 10 chats y 2 proyectos en total, más tu memoria, sin registrarte. Pro quita los límites y añade la copia automática por 3 € al mes o 24 € al año, con devolución en 7 días. Pro todavía no está a la venta: si llegas al límite gratis, deja tu correo en Ferry y usa Pro gratis hasta que salga.'),
    ('¿Claude no hace ya esto?', 'Solo en un caso: si te unes a un plan Team o Enterprise con el mismo correo que tu cuenta personal, Claude puede mover esa cuenta entera allí. No puede mover entre correos distintos, de una cuenta del trabajo a una personal ni entre dos cuentas personales, y no te deja elegir qué se mueve. Ferry hace todo eso.'),
    ('¿Con qué cuentas funciona?', 'Con cualquier cuenta de claude.ai en la que puedas entrar desde Chrome. Ferry funciona en la web de claude.ai, no dentro de las apps de escritorio o móvil.'),
    ('¿Se lleva lo que Claude recuerda?', 'La memoria del proyecto llega como un archivo CONTEXTO.md en el proyecto nuevo, así Claude la puede leer desde el primer chat. La memoria de la cuenta es opcional y llega como un archivo SOBRE-MI.md.'),
@@ -130,12 +130,12 @@ T = {
    ('¿Qué navegadores funcionan?', 'Chrome. Otros navegadores basados en Chromium, como Edge o Brave, pueden funcionar, pero aún no están probados.'),
    ('¿Seguirá funcionando?', 'Ferry usa las mismas páginas que usa claude.ai. Si claude.ai cambia, alguna función puede dejar de ir hasta que Ferry se actualice.'),
   ],
-  nav_pro='Toda la cuenta', nav_backup='Copia automática', nav_teams='Equipos', nav_menu='Menú',
+  nav_pro='Toda la cuenta', nav_backup='Pro', nav_teams='Equipos', nav_menu='Menú',
   zip_name='ferry-cuenta-alex.zip', zip_size='4,3 MB', zip_proj='proyectos/', zip_p1d='instrucciones, archivos, memoria y chats',
   zip_chatsd='307 chats en Markdown', zip_mem='memoria/', zip_memd='lo que Claude sabe de ti', zip_leeme='LEEME.md',
   pro_tag='Nuevo', pro_h='Mueve toda tu cuenta de golpe', pro_p='Guarda toda tu cuenta de Claude en un archivo y tráela a otra cuenta, aunque tenga otro correo. Los proyectos llegan completos y tú eliges qué chats quieres seguir usando allí.',
   pro_items=['Todos tus proyectos, con sus instrucciones, archivos y memoria', 'Todos tus chats guardados en el archivo, y los que elijas listos para seguir', 'Tu memoria, si la quieres'],
-  pro_price='Gratis', pro_price_note='por ahora', pro_buy='Añadir a Chrome, es gratis', pro_free='Los chats llegan como chats nuevos con la conversación anterior adjunta: Claude no deja recrear los chats antiguos tal cual.',
+  pro_price='Gratis', pro_price_note='hasta 10 chats y 2 proyectos. Sin límites con Pro.', pro_buy='Añadir a Chrome gratis', pro_free='Los chats llegan como chats nuevos con la conversación anterior adjunta: Claude no deja recrear los chats antiguos tal cual.',
   pro_soon='Todavía no está listo. Déjanos tu correo y serás el primero en tenerlo, con descuento de lanzamiento.',
   pro_label='Tu correo', pro_ph='tu@ejemplo.com', pro_btn='Avisarme', pro_note='Un único correo cuando esté listo. Nada más.',
   pro_ok='¡Ya estás en la lista! Gracias.', pro_err='No ha funcionado. Revisa el correo o escribe a support@getferry.net.',
@@ -182,6 +182,18 @@ def zip_arbol(t):
           </ul>
         </div>'''
 
+def tabla_planes(b):
+    # Free plan vs Pro, inside the white card of the Pro band
+    def celda(v):
+        if v is True:
+            return f'<td>{svg(OK, "#16803C", "2.6")}<span class="oculto">✓</span></td>'
+        if v is False:
+            return '<td class="no">–</td>'
+        return f'<td>{v}</td>'
+    filas = ''.join(f'<tr><th scope="row">{nombre}</th>{celda(gratis)}{celda(pro)}</tr>' for nombre, gratis, pro in b['plan'])
+    return (f'<table class="planes"><thead><tr><td></td><th scope="col">{b["plan_free"]}</th>'
+            f'<th scope="col">{b["plan_pro"]}</th></tr></thead><tbody>{filas}</tbody></table>')
+
 def banda_backup(b, titulo_h1=False):
     # "Automatic backup · Pro" (not built yet): weekly timeline, price and an email form posting to /api/pro.
     # Used on the landing page (#backup) and on /pro/, the page Ferry's "I'm interested" button opens.
@@ -198,7 +210,9 @@ def banda_backup(b, titulo_h1=False):
       <p>{b['lead']}</p>
     </div>
     <div class="backup-compra">
+      {tabla_planes(b)}
       <p class="precio"><b>{b['price']}</b> <span>{b['per']}, {b['alt']}</span></p>
+      <p class="reembolso">{b['refund']}</p>
       <form class="aviso-pro" id="aviso-pro" novalidate>
         <p class="aviso-pro-texto">{b['soon']}</p>
         <label for="pro-email">{b['label']}</label>
@@ -521,7 +535,7 @@ G = {
   canon='https://getferry.net/guides/move-claude-projects-to-another-account/',
   alt_en='https://getferry.net/guides/move-claude-projects-to-another-account/', alt_es='https://getferry.net/es/guias/mover-proyectos-de-claude-a-otra-cuenta/',
   title='How to move Claude projects to another account (2026 guide)',
-  desc='Three ways to move Claude projects, chats and memory to another claude.ai account: Claude\'s built-in move, doing it by hand, or with the free Ferry extension.',
+  desc='Three ways to move Claude projects, chats and memory to another claude.ai account: Claude\'s built-in move, doing it by hand, or with the Ferry extension (free plan).',
   add='Add to Chrome', updated='Updated 17 November 2026',
   h1='How to move Claude projects to another account',
   lead='New job, a company Team plan, a second personal account, or leaving a school account behind. Here is what Claude lets you move, what it does not, and the fastest way to bring your projects, chats and memory along.',
@@ -559,7 +573,7 @@ G = {
 <p>Claude's data export (Settings, Privacy) does not help here: it is a download for your records and cannot be imported into another account.</p>
 
 <h2>Option 3: With Ferry, in a few clicks</h2>
-<p>Ferry is a free Chrome extension that does option 2 for you, between any two claude.ai accounts.</p>
+<p>Ferry is a Chrome extension that does option 2 for you, between any two claude.ai accounts. Its free plan covers 10 chats and 2 projects.</p>
 <ol>
 <li>Install Ferry and open claude.ai with the <b>old account</b>.</li>
 <li>Open Ferry from the toolbar, choose <b>Take from this account</b>, pick the project and save it. You get one ZIP file with the instructions, files, project memory and chats.</li>
@@ -571,7 +585,7 @@ G = {
 <h2>What about Claude's memory?</h2>
 <p>Memory does not carry over between separate accounts, except with Claude's built-in move above. With Ferry, project memory arrives as a CONTEXT.md file inside the new project, so Claude can read it from the first chat. Your account memory can come along too, as an optional file.</p>
 """,
-  cta_h='Move your first project now', cta_p='Free, no sign-up, and it runs in your browser.', cta='Add to Chrome, it\'s free',
+  cta_h='Move your first project now', cta_p='Free plan, no sign-up, and it runs in your browser.', cta='Add to Chrome for free',
   foot='Ferry is an independent tool, not affiliated with Anthropic. Claude is a trademark of Anthropic.', foot_priv='Privacy policy', privacy='../../privacy.html',
  ),
  'es': dict(
@@ -579,7 +593,7 @@ G = {
   canon='https://getferry.net/es/guias/mover-proyectos-de-claude-a-otra-cuenta/',
   alt_en='https://getferry.net/guides/move-claude-projects-to-another-account/', alt_es='https://getferry.net/es/guias/mover-proyectos-de-claude-a-otra-cuenta/',
   title='Cómo mover proyectos de Claude a otra cuenta (guía 2026)',
-  desc='Tres formas de mover proyectos, chats y memoria de Claude a otra cuenta de claude.ai: la migración de Claude, a mano o con la extensión gratuita Ferry.',
+  desc='Tres formas de mover proyectos, chats y memoria de Claude a otra cuenta de claude.ai: la migración de Claude, a mano o con la extensión Ferry (plan gratis).',
   add='Añadir a Chrome', updated='Actualizada el 17 de noviembre de 2026',
   h1='Cómo mover proyectos de Claude a otra cuenta',
   lead='Un trabajo nuevo, el plan Team de tu empresa, una segunda cuenta personal o dejar atrás la cuenta de la universidad. Esto es lo que Claude te deja mover, lo que no, y la forma más rápida de llevarte tus proyectos, chats y memoria.',
@@ -617,7 +631,7 @@ G = {
 <p>La exportación de datos de Claude (Ajustes, Privacidad) no sirve para esto: es una descarga para tu archivo y no se puede importar en otra cuenta.</p>
 
 <h2>Opción 3: con Ferry, en unos clics</h2>
-<p>Ferry es una extensión gratuita de Chrome que hace la opción 2 por ti, entre dos cuentas de claude.ai cualesquiera.</p>
+<p>Ferry es una extensión de Chrome que hace la opción 2 por ti, entre dos cuentas de claude.ai cualesquiera. Su plan gratis llega a 10 chats y 2 proyectos.</p>
 <ol>
 <li>Instala Ferry y abre claude.ai con la <b>cuenta antigua</b>.</li>
 <li>Abre Ferry desde la barra, elige <b>Llevar desde esta cuenta</b>, escoge el proyecto y guárdalo. Obtienes un único ZIP con las instrucciones, los archivos, la memoria del proyecto y los chats.</li>
@@ -629,7 +643,7 @@ G = {
 <h2>¿Y la memoria de Claude?</h2>
 <p>La memoria no pasa entre cuentas separadas, salvo con la migración de Claude de arriba. Con Ferry, la memoria del proyecto llega como un archivo CONTEXTO.md dentro del proyecto nuevo, así Claude la puede leer desde el primer chat. La memoria de tu cuenta también puede venir, como archivo opcional.</p>
 """,
-  cta_h='Mueve tu primer proyecto ahora', cta_p='Gratis, sin registro y funciona en tu navegador.', cta='Añadir a Chrome, es gratis',
+  cta_h='Mueve tu primer proyecto ahora', cta_p='Plan gratis, sin registro y funciona en tu navegador.', cta='Añadir a Chrome gratis',
   foot='Ferry es una herramienta independiente, no afiliada a Anthropic. Claude es una marca de Anthropic.', foot_priv='Política de privacidad', privacy='../../../privacy.html#es',
  ),
 }
@@ -645,7 +659,7 @@ G2 = {
   alt_en='https://getferry.net/guides/move-claude-chats-to-another-account/', alt_es='https://getferry.net/es/guias/mover-chats-de-claude-a-otra-cuenta/',
   date='2026-12-16',
   title='How to move Claude chats to another account (yes, you can) · 2026',
-  desc="Claude can't import chats, but you can still move them: copy them by hand, keep Claude's export as a backup, or move your whole account with the free Ferry extension.",
+  desc="Claude can't import chats, but you can still move them: copy them by hand, keep Claude's export as a backup, or move your whole account with the Ferry extension (free plan).",
   add='Add to Chrome', updated='Updated 16 December 2026 · By Alex, who made Ferry',
   h1='How to move your Claude chats to another account',
   lead="Yes, you can. Claude can't import chats, and most guides stop there, but you can save every chat from your old account and keep using the ones you need in the new one, even with a different email. Free options first.",
@@ -676,8 +690,8 @@ G2 = {
 <h2>Option 2: Claude's data export (free, backup only)</h2>
 <p>In the old account, go to Settings → Privacy → Export data. Claude emails you a link to a ZIP with all your conversations in one JSON file. Download it soon, because the link expires. It's a good backup, but it's one huge JSON file that's hard to read, and you can't import it into the new account.</p>
 
-<h2>Option 3: With Ferry (free, the whole account at once)</h2>
-<p>Ferry is a free Chrome extension I built for exactly this. It saves your whole account into one file and brings it into the new one, even if the emails are different.</p>
+<h2>Option 3: With Ferry (the whole account at once)</h2>
+<p>Ferry is a Chrome extension I built for exactly this. It saves your whole account into one file and brings it into the new one, even if the emails are different. The free plan covers 10 chats and 2 projects; Pro has no limits.</p>
 <ol>
 <li>Install Ferry and open claude.ai with the <b>old account</b>.</li>
 <li>Open Ferry and choose <b>Take from this account</b> → <b>Whole account</b> → <b>Save the whole account</b>. You get one ZIP with every project, every chat and your memory.</li>
@@ -712,7 +726,7 @@ G2 = {
 <p>No. It's an independent tool I built. Claude is a trademark of Anthropic.</p>
 """,
   related='<p>Moving just one project? Read <a href="../move-claude-projects-to-another-account/">How to move Claude projects to another account</a>.</p>',
-  cta_h='Move your whole account now', cta_p='Free, no sign-up, and it runs in your browser.', cta="Add to Chrome, it's free",
+  cta_h='Move your whole account now', cta_p='Free plan, no sign-up, and it runs in your browser.', cta="Add to Chrome for free",
   foot='Ferry is an independent tool, not affiliated with Anthropic. Claude is a trademark of Anthropic.', foot_priv='Privacy policy', privacy='../../privacy.html',
  ),
  'es': dict(
@@ -721,7 +735,7 @@ G2 = {
   alt_en='https://getferry.net/guides/move-claude-chats-to-another-account/', alt_es='https://getferry.net/es/guias/mover-chats-de-claude-a-otra-cuenta/',
   date='2026-12-16',
   title='Cómo mover tus chats de Claude a otra cuenta (sí se puede) · 2026',
-  desc='Claude no importa chats, pero puedes moverlos igual: copiarlos a mano, guardar la exportación de Claude como copia o mover toda tu cuenta con la extensión gratuita Ferry.',
+  desc='Claude no importa chats, pero puedes moverlos igual: copiarlos a mano, guardar la exportación de Claude como copia o mover toda tu cuenta con la extensión Ferry (plan gratis).',
   add='Añadir a Chrome', updated='Actualizada el 16 de diciembre de 2026 · Por Alex, el creador de Ferry',
   h1='Cómo mover tus chats de Claude a otra cuenta',
   lead='Sí se puede. Claude no importa chats, y casi todas las guías se quedan ahí, pero puedes guardar todos los chats de tu cuenta antigua y seguir usando los que necesites en la nueva, aunque tenga otro correo. Primero, las opciones gratis.',
@@ -752,8 +766,8 @@ G2 = {
 <h2>Opción 2: La exportación de Claude (gratis, solo copia de seguridad)</h2>
 <p>En la cuenta antigua, ve a Configuración → Privacidad → Exportar datos. Claude te manda por correo un enlace a un ZIP con todas tus conversaciones en un archivo JSON. Descárgalo pronto, porque el enlace caduca. Es una buena copia de seguridad, pero es un JSON enorme y difícil de leer, y no se puede importar en la cuenta nueva.</p>
 
-<h2>Opción 3: Con Ferry (gratis, toda la cuenta de golpe)</h2>
-<p>Ferry es una extensión de Chrome gratuita que hice justo para esto. Guarda toda tu cuenta en un archivo y la lleva a la nueva, aunque tengan correos distintos.</p>
+<h2>Opción 3: Con Ferry (toda la cuenta de golpe)</h2>
+<p>Ferry es una extensión de Chrome que hice justo para esto. Guarda toda tu cuenta en un archivo y la lleva a la nueva, aunque tengan correos distintos. El plan gratis llega a 10 chats y 2 proyectos; Pro no tiene límites.</p>
 <ol>
 <li>Instala Ferry y abre claude.ai con la <b>cuenta antigua</b>.</li>
 <li>Abre Ferry y elige <b>Llevar desde esta cuenta</b> → <b>Toda la cuenta</b> → <b>Guardar toda la cuenta</b>. Te queda un ZIP con todos los proyectos, todos los chats y tu memoria.</li>
@@ -788,7 +802,7 @@ G2 = {
 <p>No. Es una herramienta independiente que he hecho yo. Claude es una marca de Anthropic.</p>
 """,
   related='<p>¿Solo quieres mover un proyecto? Lee <a href="../mover-proyectos-de-claude-a-otra-cuenta/">Cómo mover proyectos de Claude a otra cuenta</a>.</p>',
-  cta_h='Mueve toda tu cuenta ahora', cta_p='Gratis, sin registro y funciona en tu navegador.', cta='Añadir a Chrome, es gratis',
+  cta_h='Mueve toda tu cuenta ahora', cta_p='Plan gratis, sin registro y funciona en tu navegador.', cta='Añadir a Chrome gratis',
   foot='Ferry es una herramienta independiente, no afiliada a Anthropic. Claude es una marca de Anthropic.', foot_priv='Política de privacidad', privacy='../../../privacy.html#es',
  ),
 }
@@ -799,13 +813,13 @@ def _mk(lang, en_slug, es_slug, **kw):
         d = dict(lang='en', base='../../', home='../../', other=f'../../es/guias/{es_slug}/', other_lang='es', other_name='Español',
                  canon=f'https://getferry.net/guides/{en_slug}/', add='Add to Chrome',
                  updated='Updated 16 December 2026 · By Alex, who made Ferry',
-                 cta_p='Free, no sign-up, and it runs in your browser.', cta="Add to Chrome, it's free",
+                 cta_p='Free plan, no sign-up, and it runs in your browser.', cta="Add to Chrome for free",
                  foot='Ferry is an independent tool, not affiliated with Anthropic. Claude is a trademark of Anthropic.', foot_priv='Privacy policy', privacy='../../privacy.html')
     else:
         d = dict(lang='es', base='../../../', home='../../', other=f'../../../guides/{en_slug}/', other_lang='en', other_name='English',
                  canon=f'https://getferry.net/es/guias/{es_slug}/', add='Añadir a Chrome',
                  updated='Actualizada el 16 de diciembre de 2026 · Por Alex, el creador de Ferry',
-                 cta_p='Gratis, sin registro y funciona en tu navegador.', cta='Añadir a Chrome, es gratis',
+                 cta_p='Plan gratis, sin registro y funciona en tu navegador.', cta='Añadir a Chrome gratis',
                  foot='Ferry es una herramienta independiente, no afiliada a Anthropic. Claude es una marca de Anthropic.', foot_priv='Política de privacidad', privacy='../../../privacy.html#es')
     d.update(alt_en=f'https://getferry.net/guides/{en_slug}/', alt_es=f'https://getferry.net/es/guias/{es_slug}/', date='2026-12-16')
     d.update(kw)
@@ -1049,7 +1063,7 @@ G3['claude-team-to-pro'] = {
 G3['export-claude-chat'] = {
  'en': _mk('en', 'export-claude-chat', 'exportar-un-chat-de-claude',
   title='How to export a Claude chat to a file (2026)',
-  desc="Claude has no button to export one chat. Three ways to do it: copy it, use Claude's full data export, or save any chat as a Markdown file in seconds with the free Ferry extension.",
+  desc="Claude has no button to export one chat. Three ways to do it: copy it, use Claude's full data export, or save any chat as a Markdown file in seconds with the Ferry extension (free plan).",
   h1='How to export a single Claude chat',
   lead="You want one conversation as a file: to keep it, share it or continue it somewhere else. Claude doesn't have a button for that. Here are the options.",
   cta_h='Save your first chat now',
@@ -1064,7 +1078,7 @@ G3['export-claude-chat'] = {
 <p>Go to Settings → Privacy → Export data, on the web or in Claude Desktop (not in the mobile apps). Claude emails you a download link; you need to be signed in, and the link expires after 24 hours. You get every conversation in one JSON file, without the original files you uploaded. On a Team or Enterprise plan, members can only do this if an owner allows it.</p>
 <p>It's a complete backup, but finding one chat inside a large JSON file isn't easy.</p>
 
-<h2>Option 3: Save one chat as Markdown with Ferry (free)</h2>
+<h2>Option 3: Save one chat as Markdown with Ferry (free plan)</h2>
 <ol>
 <li>Install Ferry and open claude.ai.</li>
 <li>Open Ferry and choose <b>Take from this account</b> → <b>Chats</b>.</li>
@@ -1083,7 +1097,7 @@ G3['export-claude-chat'] = {
 """),
  'es': _mk('es', 'export-claude-chat', 'exportar-un-chat-de-claude',
   title='Cómo exportar un chat de Claude a un archivo (2026)',
-  desc='Claude no tiene un botón para exportar un solo chat. Tres formas: copiarlo, usar la exportación completa de Claude o guardar cualquier chat en Markdown en segundos con la extensión gratuita Ferry.',
+  desc='Claude no tiene un botón para exportar un solo chat. Tres formas: copiarlo, usar la exportación completa de Claude o guardar cualquier chat en Markdown en segundos con la extensión Ferry (plan gratis).',
   h1='Cómo exportar un solo chat de Claude',
   lead='Quieres una conversación en un archivo: para guardarla, compartirla o seguirla en otro sitio. Claude no tiene un botón para eso. Estas son las opciones.',
   cta_h='Guarda tu primer chat ahora',
@@ -1098,7 +1112,7 @@ G3['export-claude-chat'] = {
 <p>Ve a Configuración → Privacidad → Exportar datos, en la web o en Claude Desktop (no en las apps del móvil). Claude te manda por correo un enlace de descarga: tienes que tener la sesión iniciada y el enlace caduca a las 24 horas. Recibes todas las conversaciones en un archivo JSON, sin los archivos originales que subiste. En un plan Team o Enterprise, los miembros solo pueden hacerlo si un propietario lo permite.</p>
 <p>Es una copia completa, pero encontrar un chat dentro de un JSON grande no es fácil.</p>
 
-<h2>Opción 3: Guardar un chat en Markdown con Ferry (gratis)</h2>
+<h2>Opción 3: Guardar un chat en Markdown con Ferry (plan gratis)</h2>
 <ol>
 <li>Instala Ferry y abre claude.ai.</li>
 <li>Abre Ferry y elige <b>Llevar desde esta cuenta</b> → <b>Chats</b>.</li>
@@ -1268,7 +1282,7 @@ G3['export-all-claude-chats'] = {
 <p>What you get, according to Claude's help center: ZIP files (a large export can be split into several) with your conversations and account data. The original files you uploaded aren't included, and artifacts appear only as a list of links. Anthropic says the export can't be imported into another personal Claude account.</p>
 <p><b>On a Team or Enterprise plan</b>, members can only export their own data if an owner has turned it on; otherwise ask the Primary Owner.</p>
 
-<h2>Option 2: Every chat as Markdown with Ferry (free)</h2>
+<h2>Option 2: Every chat as Markdown with Ferry (10 free, all with Pro)</h2>
 <ol>
 <li>Install Ferry and open claude.ai.</li>
 <li>Open Ferry and choose <b>Take from this account</b> → <b>Whole account</b> → <b>Save the whole account</b>.</li>
@@ -1324,7 +1338,7 @@ G3['export-all-claude-chats'] = {
 <p>Qué recibes, según la ayuda de Claude: archivos ZIP (una exportación grande puede venir en varios) con tus conversaciones y los datos de tu cuenta. Los archivos originales que subiste no se incluyen, y los artefactos solo aparecen como una lista de enlaces. Anthropic dice que la exportación no se puede importar en otra cuenta personal de Claude.</p>
 <p><b>En un plan Team o Enterprise</b>, los miembros solo pueden exportar sus datos si un propietario lo ha activado; si no, pídeselo al propietario principal.</p>
 
-<h2>Opción 2: Todos los chats en Markdown con Ferry (gratis)</h2>
+<h2>Opción 2: Todos los chats en Markdown con Ferry (10 gratis, todos con Pro)</h2>
 <ol>
 <li>Instala Ferry y abre claude.ai.</li>
 <li>Abre Ferry y elige <b>Llevar desde esta cuenta</b> → <b>Toda la cuenta</b> → <b>Guardar toda la cuenta</b>.</li>
@@ -1419,7 +1433,7 @@ GI = {
    add='Add to Chrome', updated='Updated 16 December 2026', h1='Guides',
    lead='Moving to another Claude account, changing your email, leaving a company account or saving a single chat: what Claude lets you do, and how to do the rest.',
    body=_indice('en'), related='',
-   cta_h='Move your account with Ferry', cta_p='Free, no sign-up, and it runs in your browser.', cta="Add to Chrome, it's free",
+   cta_h='Move your account with Ferry', cta_p='Free plan, no sign-up, and it runs in your browser.', cta="Add to Chrome for free",
    foot='Ferry is an independent tool, not affiliated with Anthropic. Claude is a trademark of Anthropic.', foot_priv='Privacy policy', privacy='../privacy.html'),
  'es': dict(lang='es', base='../../', home='../', other='../../guides/', other_lang='en', other_name='English',
    canon='https://getferry.net/es/guias/', alt_en='https://getferry.net/guides/', alt_es='https://getferry.net/es/guias/', date='2026-12-16',
@@ -1428,7 +1442,7 @@ GI = {
    add='Añadir a Chrome', updated='Actualizadas el 16 de diciembre de 2026', h1='Guías',
    lead='Pasar a otra cuenta de Claude, cambiar el correo, dejar la cuenta de la empresa o guardar un solo chat: qué te deja hacer Claude y cómo hacer el resto.',
    body=_indice('es'), related='',
-   cta_h='Mueve tu cuenta con Ferry', cta_p='Gratis, sin registro y funciona en tu navegador.', cta='Añadir a Chrome, es gratis',
+   cta_h='Mueve tu cuenta con Ferry', cta_p='Plan gratis, sin registro y funciona en tu navegador.', cta='Añadir a Chrome gratis',
    foot='Ferry es una herramienta independiente, no afiliada a Anthropic. Claude es una marca de Anthropic.', foot_priv='Política de privacidad', privacy='../../privacy.html#es'),
 }
 G3_RUTAS += [(('guides',), GI['en']), (('es', 'guias'), GI['es'])]
@@ -1512,7 +1526,7 @@ F = {
   ok='Thanks for telling us.', need='Pick an option or write a few words first.',
   err='That did not work. Try again or write to support@getferry.net.', mail='Check the email address, or leave it empty.',
   steps_h='', steps=[], open_claude='',
-  again='If you need Ferry again, it is still free.', again_link='Add Ferry to Chrome',
+  again='If you need Ferry again, the free plan is still there.', again_link='Add Ferry to Chrome',
   foot='Ferry is an independent tool, not affiliated with Anthropic. Claude is a trademark of Anthropic.', foot_priv='Privacy policy',
  ),
  'bye_es': dict(
@@ -1532,7 +1546,7 @@ F = {
   ok='Gracias por contárnoslo.', need='Elige una opción o escribe algo primero.',
   err='No ha funcionado. Prueba otra vez o escribe a support@getferry.net.', mail='Revisa el correo o déjalo vacío.',
   steps_h='', steps=[], open_claude='',
-  again='Si vuelves a necesitar Ferry, sigue siendo gratis.', again_link='Añadir Ferry a Chrome',
+  again='Si vuelves a necesitar Ferry, el plan gratis sigue ahí.', again_link='Añadir Ferry a Chrome',
   foot='Ferry es una herramienta independiente, no afiliada a Anthropic. Claude es una marca de Anthropic.', foot_priv='Política de privacidad',
  ),
  'report_en': dict(
@@ -1722,7 +1736,7 @@ W = {
     '<p>Press <b>Download</b> in the chat (next to Share) and attach the file in ChatGPT, Gemini or any other AI: it will read the whole conversation. Ferry cannot bring chats from other AIs into Claude yet. If you need that, tell me below.</p>',
     ('Open claude.ai', 'https://claude.ai')),
    ('team', 'My team or company is changing accounts', 'Moving several people',
-    '<p>Everyone can use Ferry for free, each with their own account. If you want help moving the whole team, tell me how many people you are.</p>',
+    '<p>Everyone can use Ferry\'s free plan with their own account. If you want help moving the whole team, tell me how many people you are.</p>',
     ('Tell me about your team', '../?de=welcome#teams')),
    ('other', 'Something else', 'Tell me what you need', '<p>Write it below and I will reply.</p>', None),
   ],
@@ -1749,7 +1763,7 @@ W = {
     '<p>Pulsa <b>Descargar</b> en el chat (al lado de Compartir) y adjunta el archivo en ChatGPT, Gemini o cualquier otra IA: leerá toda la conversación. Ferry todavía no trae chats de otras IAs a Claude. Si lo necesitas, dímelo aquí abajo.</p>',
     ('Abrir claude.ai', 'https://claude.ai')),
    ('team', 'Mi equipo o empresa cambia de cuenta', 'Si sois varias personas',
-    '<p>Cada persona puede usar Ferry gratis con su cuenta. Si queréis ayuda para mover a todo el equipo, cuéntame cuántas personas sois.</p>',
+    '<p>Cada persona puede usar el plan gratis de Ferry con su cuenta. Si queréis ayuda para mover a todo el equipo, cuéntame cuántas personas sois.</p>',
     ('Cuéntame lo de tu equipo', '../?de=welcome#teams')),
    ('other', 'Otra cosa', 'Cuéntame qué necesitas', '<p>Escríbelo aquí abajo y te respondo.</p>', None),
   ],
@@ -1890,34 +1904,42 @@ def bienvenida(w):
 P = {
  'en': dict(
   lang='en', base='../', home='../', other='../es/pro/', other_lang='es', other_name='Español', privacy='../privacy.html',
-  title='Ferry automatic backup (Pro)', tag='Coming soon',
+  title='Ferry Pro: no limits and automatic backup', tag='Pro · Coming soon',
   h1='Your Claude account, saved by itself every week',
-  lead='Ferry makes a copy of your whole account (chats, projects and memory) every week, without you having to remember. If you ever lose access or switch accounts, you have everything.',
+  lead='Ferry Pro removes the limits of the free plan and makes a copy of your whole account (chats, projects and memory) every week, without you having to remember. If you ever lose access or switch accounts, you have everything.',
+  plan_free='Free', plan_pro='Pro',
+  plan=[('Chats you can save', '10 in total', 'No limit'), ('Projects, with their files', '2 in total', 'No limit'),
+        ('Your memory', True, True), ('Bring them to another account', True, True), ('Automatic backup every week', False, True)],
+  refund='7-day refund. The free plan needs no sign-up.',
   items=['Every week, or every day if you prefer', 'Everything: chats, projects with their files, and memory',
          'Saved on your computer: your chats never go through a Ferry server', 'Bring it to any other account with Ferry'],
   price='$3', per='a month', alt='or $24 a year',
   semanas=[('Mon 4 Jan', 'Saved', '312 chats', True), ('Mon 11 Jan', 'Saved', '318 chats', True),
            ('Mon 18 Jan', 'Saved', '325 chats', True), ('Mon 25 Jan', 'Next backup', 'in 3 days', False)],
-  soon='It is not ready yet. Leave your email and I will tell you first, with your first month free.',
+  soon='Pro is not on sale yet. Leave your email and I will tell you when it launches. Already at the free limit? Unlock Pro for free from inside Ferry until then.',
   label='Your email', btn='Notify me', note='One email when it is ready. Nothing else.',
   ok="You're on the list! I'll let you know as soon as it's ready.", err='That did not work. Check the email or write to support@getferry.net.',
-  free='Meanwhile, saving your whole account by hand is still free: Ferry → <b>Take from this account</b> → <b>Whole account</b>.',
+  free='Free plan: 10 chats and 2 projects in total, plus your memory, at no cost. In Ferry: <b>Take from this account</b> → <b>Whole account</b>.',
   foot='Ferry is an independent tool, not affiliated with Anthropic. Claude is a trademark of Anthropic.', foot_priv='Privacy policy',
  ),
  'es': dict(
   lang='es', base='../../', home='../', other='../../pro/', other_lang='en', other_name='English', privacy='../../privacy.html#es',
-  title='Copia automática de Ferry (Pro)', tag='Próximamente',
+  title='Ferry Pro: sin límites y copia automática', tag='Pro · Próximamente',
   h1='Tu cuenta de Claude, guardada sola cada semana',
-  lead='Ferry hace una copia de toda tu cuenta (chats, proyectos y memoria) cada semana, sin que tengas que acordarte. Si un día pierdes el acceso o cambias de cuenta, lo tienes todo.',
+  lead='Ferry Pro quita los límites del plan gratis y hace una copia de toda tu cuenta (chats, proyectos y memoria) cada semana, sin que tengas que acordarte. Si un día pierdes el acceso o cambias de cuenta, lo tienes todo.',
+  plan_free='Gratis', plan_pro='Pro',
+  plan=[('Chats que puedes guardar', '10 en total', 'Sin límite'), ('Proyectos, con sus archivos', '2 en total', 'Sin límite'),
+        ('Tu memoria', True, True), ('Llevarlos a otra cuenta', True, True), ('Copia automática cada semana', False, True)],
+  refund='Devolución en 7 días. El plan gratis no pide registro.',
   items=['Cada semana, o cada día si lo prefieres', 'Todo: chats, proyectos con sus archivos y la memoria',
          'Se guarda en tu ordenador: tus chats no pasan por ningún servidor de Ferry', 'La traes a cualquier otra cuenta con Ferry'],
   price='3 €', per='al mes', alt='o 24 € al año',
   semanas=[('Lun 4 ene', 'Guardada', '312 chats', True), ('Lun 11 ene', 'Guardada', '318 chats', True),
            ('Lun 18 ene', 'Guardada', '325 chats', True), ('Lun 25 ene', 'Próxima copia', 'dentro de 3 días', False)],
-  soon='Todavía no está lista. Déjame tu correo y te aviso el primero, con el primer mes gratis.',
+  soon='Pro todavía no está a la venta. Déjame tu correo y te aviso cuando salga. ¿Ya has llegado al límite gratis? Desbloquea Pro gratis desde Ferry hasta entonces.',
   label='Tu correo', btn='Avisarme', note='Un único correo cuando esté lista. Nada más.',
   ok='¡Apuntado! Te aviso en cuanto esté lista.', err='No ha funcionado. Revisa el correo o escribe a support@getferry.net.',
-  free='Mientras tanto, guardar toda la cuenta a mano sigue siendo gratis: Ferry → <b>Llevar desde esta cuenta</b> → <b>Toda la cuenta</b>.',
+  free='Plan gratis: 10 chats y 2 proyectos en total, más tu memoria, sin pagar nada. En Ferry: <b>Llevar desde esta cuenta</b> → <b>Toda la cuenta</b>.',
   foot='Ferry es una herramienta independiente, no afiliada a Anthropic. Claude es una marca de Anthropic.', foot_priv='Política de privacidad',
  ),
 }

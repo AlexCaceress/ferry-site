@@ -237,6 +237,16 @@ h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.08; margin: 0; }
 .precio { margin: 0 0 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .precio b { font-size: 46px; letter-spacing: -0.03em; line-height: 1; }
 .precio span { color: var(--suave); }
+/* Free plan vs Pro, in the white card of the Pro band */
+.planes { width: 100%; border-collapse: collapse; margin: 0 0 22px; font-size: 15px; }
+.planes th, .planes td { padding: 9px 0; border-bottom: 1px solid #E7E5DC; text-align: left; vertical-align: middle; }
+.planes thead th { font-size: 13px; font-weight: 600; color: var(--suave); padding-top: 0; }
+.planes tbody th { font-weight: 500; padding-right: 12px; }
+.planes td { width: 26%; font-weight: 600; }
+.planes td svg { width: 18px; height: 18px; display: block; }
+.planes td.no { color: var(--suave); font-weight: 400; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.reembolso { margin: -8px 0 18px; font-size: 14px; color: var(--suave); }
 .aviso-pro-texto { margin: 0 0 16px; font-weight: 600; }
 .aviso-pro label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
 .pro-gratis { margin: 0 calc(-1 * var(--margen)); padding: 22px var(--margen) 0; color: var(--suave); font-size: 15px; }
