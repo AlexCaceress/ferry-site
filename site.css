@@ -245,6 +245,7 @@ h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.08; margin: 0; }
 .planes td { width: 26%; font-weight: 600; }
 .planes td svg { width: 18px; height: 18px; display: block; }
 .planes td.no { color: var(--suave); font-weight: 400; }
+.planes .pronto { color: var(--suave); font-size: 14px; font-weight: 600; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .reembolso { margin: -8px 0 18px; font-size: 14px; color: var(--suave); }
 .aviso-pro-texto { margin: 0 0 16px; font-weight: 600; }
