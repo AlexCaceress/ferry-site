@@ -73,7 +73,7 @@ T = {
   zip_chatsd='307 chats in Markdown', zip_mem='memory/', zip_memd='what Claude knows about you', zip_leeme='README.md',
   pro_tag='New', pro_h='Move your whole account at once', pro_p='Save your whole Claude account in one file and bring it to another account, even one with a different email. Your projects arrive complete, and you choose which chats to keep using there.',
   pro_items=['All your projects, with their instructions, files and memory', 'Every chat saved in the file, and the ones you choose ready to continue', 'Your memory, if you want it'],
-  pro_price='Free', pro_price_note='up to 10 chats and 2 projects. No limits with Pro.', pro_buy='Add to Chrome for free', pro_free="Chats arrive as new chats with the old conversation attached: Claude doesn't let anyone recreate old chats exactly as they were.",
+  pro_price='Free', pro_price_note='up to 10 chats and 2 projects. As many as you like with Pro.', pro_buy='Add to Chrome for free', pro_free="Chats arrive as new chats with the old conversation attached: Claude doesn't let anyone recreate old chats exactly as they were.",
   pro_soon='It is not ready yet. Leave your email and you will be the first to get it, with an early-bird discount.',
   pro_label='Your email', pro_ph='you@example.com', pro_btn='Notify me', pro_note='One email when it is ready. Nothing else.',
   pro_ok="You're on the list. Thanks!", pro_err='That did not work. Check the email or write to support@getferry.net.',
@@ -135,7 +135,7 @@ T = {
   zip_chatsd='307 chats en Markdown', zip_mem='memoria/', zip_memd='lo que Claude sabe de ti', zip_leeme='LEEME.md',
   pro_tag='Nuevo', pro_h='Mueve toda tu cuenta de golpe', pro_p='Guarda toda tu cuenta de Claude en un archivo y tráela a otra cuenta, aunque tenga otro correo. Los proyectos llegan completos y tú eliges qué chats quieres seguir usando allí.',
   pro_items=['Todos tus proyectos, con sus instrucciones, archivos y memoria', 'Todos tus chats guardados en el archivo, y los que elijas listos para seguir', 'Tu memoria, si la quieres'],
-  pro_price='Gratis', pro_price_note='hasta 10 chats y 2 proyectos. Sin límites con Pro.', pro_buy='Añadir a Chrome gratis', pro_free='Los chats llegan como chats nuevos con la conversación anterior adjunta: Claude no deja recrear los chats antiguos tal cual.',
+  pro_price='Gratis', pro_price_note='hasta 10 chats y 2 proyectos. Todos los que quieras con Pro.', pro_buy='Añadir a Chrome gratis', pro_free='Los chats llegan como chats nuevos con la conversación anterior adjunta: Claude no deja recrear los chats antiguos tal cual.',
   pro_soon='Todavía no está listo. Déjanos tu correo y serás el primero en tenerlo, con descuento de lanzamiento.',
   pro_label='Tu correo', pro_ph='tu@ejemplo.com', pro_btn='Avisarme', pro_note='Un único correo cuando esté listo. Nada más.',
   pro_ok='¡Ya estás en la lista! Gracias.', pro_err='No ha funcionado. Revisa el correo o escribe a support@getferry.net.',
@@ -691,7 +691,7 @@ G2 = {
 <p>In the old account, go to Settings → Privacy → Export data. Claude emails you a link to a ZIP with all your conversations in one JSON file. Download it soon, because the link expires. It's a good backup, but it's one huge JSON file that's hard to read, and you can't import it into the new account.</p>
 
 <h2>Option 3: With Ferry (the whole account at once)</h2>
-<p>Ferry is a Chrome extension I built for exactly this. It saves your whole account into one file and brings it into the new one, even if the emails are different. The free plan covers 10 chats and 2 projects; Pro has no limits.</p>
+<p>Ferry is a Chrome extension I built for exactly this. It saves your whole account into one file and brings it into the new one, even if the emails are different. The free plan covers 10 chats and 2 projects; with Pro you can save as many as you like.</p>
 <ol>
 <li>Install Ferry and open claude.ai with the <b>old account</b>.</li>
 <li>Open Ferry and choose <b>Take from this account</b> → <b>Whole account</b> → <b>Save the whole account</b>. You get one ZIP with every project, every chat and your memory.</li>
@@ -1904,7 +1904,7 @@ def bienvenida(w):
 P = {
  'en': dict(
   lang='en', base='../', home='../', other='../es/pro/', other_lang='es', other_name='Español', privacy='../privacy.html',
-  title='Ferry Pro: no limits and automatic backup', tag='Pro · Coming soon',
+  title='Ferry Pro: all your chats and projects, with automatic backup', tag='Pro · Coming soon',
   h1='Your Claude account, saved by itself every week',
   lead='Ferry Pro removes the limits of the free plan and makes a copy of your whole account (chats, projects and memory) every week, without you having to remember. If you ever lose access or switch accounts, you have everything.',
   plan_free='Free', plan_pro='Pro',
@@ -1924,7 +1924,7 @@ P = {
  ),
  'es': dict(
   lang='es', base='../../', home='../', other='../../pro/', other_lang='en', other_name='English', privacy='../../privacy.html#es',
-  title='Ferry Pro: sin límites y copia automática', tag='Pro · Próximamente',
+  title='Ferry Pro: todos tus chats y proyectos, con copia automática', tag='Pro · Próximamente',
   h1='Tu cuenta de Claude, guardada sola cada semana',
   lead='Ferry Pro quita los límites del plan gratis y hace una copia de toda tu cuenta (chats, proyectos y memoria) cada semana, sin que tengas que acordarte. Si un día pierdes el acceso o cambias de cuenta, lo tienes todo.',
   plan_free='Gratis', plan_pro='Pro',
