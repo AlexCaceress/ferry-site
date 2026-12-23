@@ -391,7 +391,6 @@ async function acceso(request, env, ctx) {
     `Why: ${porque}`,
     `Ferry version: ${version || 'unknown'}`,
     `Language: ${lang}`,
-    `Country: ${request.cf && request.cf.country ? request.cf.country : 'unknown'}`,
     `Time: ${now.toISOString()}`,
   ].join('\r\n');
   try {
@@ -400,10 +399,9 @@ async function acceso(request, env, ctx) {
     console.error('acceso send failed', e && e.message);
     return cors(request, json({ ok: false, error: 'send' }, 502));
   }
-  const pais = paisDe(request);
   ctx.waitUntil(Promise.all([
-    contar(env, 'pro_acceso', version, pais),
-    contar(env, 'pro_acceso_' + motivo, version, pais),
+    contar(env, 'pro_acceso', version, ''),
+    contar(env, 'pro_acceso_' + motivo, version, ''),
   ]).catch((e) => console.error('count failed', e && e.message)));
   return cors(request, json({ ok: true }));
 }
