@@ -82,6 +82,14 @@ h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.08; margin: 0; }
 .p-resto { grid-area: resto; align-self: start; }
 .p-video { grid-area: video; }
 .p-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; background: #10161A; box-shadow: 0 40px 70px -30px rgba(15, 20, 23, .5); }
+/* Floating icons around the video */
+.marco { position: relative; }
+.orbita { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: 0 6px 20px rgba(15, 20, 23, .14), 0 0 0 1px var(--anillo);
+  display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.orbita svg { width: 24px; height: 24px; }
+.orbita.acento { background: var(--amarillo); }
+.o1 { left: 10%; top: -40px; } .o2 { left: -34px; top: 36%; } .o3 { left: 12%; bottom: -44px; }
+.o4 { right: 16%; top: -44px; } .o5 { right: -34px; top: 30%; } .o6 { right: 9%; bottom: -42px; }
 .video-mas { text-align: center; margin: 18px 0 0; font-size: 15px; font-weight: 500; color: var(--texto); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
 .chips span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--texto); background: var(--gris); border-radius: 999px; padding: 6px 12px; }
@@ -100,6 +108,12 @@ h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.08; margin: 0; }
 .js .centro .entrada { animation: sube .7s .75s both ease-out; }
 .js .centro .acciones { animation: sube .7s .9s both ease-out; }
 .js .centro .legal { animation: sube .7s 1.1s both ease-out; }
+
+@keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes aparece-orbita { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+.js .orbita { animation: aparece-orbita .6s both cubic-bezier(.2, .9, .3, 1.3), flota 6s ease-in-out infinite; }
+.js .o1 { animation-delay: 1.0s, 1.6s; } .js .o2 { animation-delay: 1.1s, 2.4s; } .js .o3 { animation-delay: 1.2s, 1.9s; }
+.js .o4 { animation-delay: 1.05s, 2.1s; } .js .o5 { animation-delay: 1.15s, 1.7s; } .js .o6 { animation-delay: 1.25s, 2.7s; }
 
 /* Scroll reveal: elements marked data-aparece rise in when they enter the screen */
 .js [data-aparece] { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--retraso, 0s); }
@@ -273,6 +287,7 @@ h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.08; margin: 0; }
   .menu { display: block; }
 }
 @media (max-width: 960px) {
+  .orbita { display: none; }
   .centro { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'titulo' 'video' 'resto'; min-height: 0; row-gap: 28px; text-align: center; padding-top: 40px; }
   .chips, .acciones { justify-content: center; }
   .centro .entrada { margin: 0 auto; }

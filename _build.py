@@ -333,9 +333,17 @@ def page(t):
       <p class="legal">{t['legal']}</p>
     </div>
     <div class="p-video">
+      <div class="marco">
       <video width="1600" height="900" poster="{t['base']}img/ferry-demo.jpg" preload="none" muted loop playsinline controls disablepictureinpicture aria-label="{t['vid_label']}">
         <source src="{t['base']}img/ferry-demo.mp4" type="video/mp4">
       </video>
+      <div class="orbita o1" aria-hidden="true">{svg(CARPETA)}</div>
+      <div class="orbita o2" aria-hidden="true">{svg(CHAT)}</div>
+      <div class="orbita o3" aria-hidden="true">{svg(DOC)}</div>
+      <div class="orbita o4" aria-hidden="true">{svg(ESTRELLA)}</div>
+      <div class="orbita o5" aria-hidden="true">{svg(ZIP)}</div>
+      <div class="orbita o6 acento" aria-hidden="true">{svg(BARCO, '#0F1417', '1.9')}</div>
+      </div>
       <p class="video-mas"><a href="{YOUTUBE}" target="_blank" rel="noopener">{t['vid_yt']}</a></p>
     </div>
   </div>
