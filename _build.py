@@ -4,7 +4,7 @@ import os
 
 STORE = 'https://chromewebstore.google.com/detail/hflghkalnkgcmkpppfkpddelokimodag'
 EMAIL = 'support@getferry.net'
-YOUTUBE = 'https://www.youtube.com/watch?v=90Kfis7dQIQ'
+YOUTUBE = 'https://www.youtube.com/watch?v=90Kfis7dQlQ'
 
 def svg(body, stroke='currentColor', width='1.8'):
     return (f'<svg viewBox="0 0 24 24" fill="none" stroke="{stroke}" stroke-width="{width}" '
