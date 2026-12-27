@@ -7,7 +7,8 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/img/ferry-demo.mp4"]
   },
   "send_email": [
     { "name": "AVISO", "destination_address": "ferry.extension@gmail.com" }

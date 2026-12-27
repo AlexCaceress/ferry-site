@@ -406,6 +406,32 @@ async function acceso(request, env, ctx) {
   return cors(request, json({ ok: true }));
 }
 
+// The demo video. Static assets ignore Range requests, and Safari needs them to play video,
+// so this path runs through the Worker first (run_worker_first in wrangler.jsonc).
+async function video(request, env) {
+  const r = await env.ASSETS.fetch(new Request(request.url, { method: 'GET' }));
+  if (r.status !== 200) return r;
+  const datos = await r.arrayBuffer();
+  const total = datos.byteLength;
+  const h = new Headers(r.headers);
+  h.set('Content-Type', 'video/mp4');
+  h.set('Accept-Ranges', 'bytes');
+  h.set('Content-Length', String(total));
+  const cuerpo = (x) => (request.method === 'HEAD' ? null : x);
+  const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('Range') || '');
+  if (!m || (!m[1] && !m[2])) return new Response(cuerpo(datos), { status: 200, headers: h });
+  const ini = m[1] ? Number(m[1]) : Math.max(0, total - Number(m[2]));
+  const fin = m[1] && m[2] ? Math.min(Number(m[2]), total - 1) : total - 1;
+  if (ini >= total || ini > fin) {
+    h.set('Content-Range', `bytes */${total}`);
+    h.delete('Content-Length');
+    return new Response(null, { status: 416, headers: h });
+  }
+  h.set('Content-Range', `bytes ${ini}-${fin}/${total}`);
+  h.set('Content-Length', String(fin - ini + 1));
+  return new Response(cuerpo(datos.slice(ini, fin + 1)), { status: 206, headers: h });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -417,6 +443,7 @@ export default {
     if (url.pathname === '/api/teams') return teams(request, env, ctx);
     if (url.pathname === '/api/pro') return pro(request, env, ctx);
     if (url.pathname === '/api/acceso') return acceso(request, env, ctx);
+    if (url.pathname === '/img/ferry-demo.mp4') return video(request, env);
     return env.ASSETS.fetch(request);
   },
 };

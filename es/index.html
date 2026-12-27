@@ -55,7 +55,7 @@
     <p class="entrada">Proyectos, chats y memoria, entre dos cuentas de claude.ai cualesquiera, aunque tengan correos distintos. Personal, del trabajo o de la universidad. Tú eliges exactamente qué se lleva.</p>
     <div class="acciones">
       <a class="boton boton-oscuro" href="https://chromewebstore.google.com/detail/hflghkalnkgcmkpppfkpddelokimodag">Añadir a Chrome gratis</a>
-      <a class="boton boton-claro" href="#how">Mira cómo funciona</a>
+      <a class="boton boton-claro" href="#video">Mira cómo funciona</a>
     </div>
     <div class="pila" aria-hidden="true">
       <div class="aviso-tarjeta t1"><span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1417" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16l-2.2 4.2a2 2 0 0 1-1.8 1.1H8a2 2 0 0 1-1.8-1.1z"/><path d="M7 14V9.5h8.5L18 14"/><path d="M10 9.5V6.5h3"/></svg></span><span><strong>Product launch ya está en tu cuenta del trabajo</strong><small>Ahora mismo</small></span></div>
@@ -65,6 +65,14 @@
     <p class="legal">Herramienta independiente, no afiliada a Anthropic.</p>
   </div>
 </div>
+
+  <section class="seccion video" id="video" aria-labelledby="video-h">
+    <div class="cabeza"><h2 id="video-h" data-aparece><span class="palabra" style="--i:0">Míralo</span> <span class="palabra" style="--i:1">en</span> <span class="palabra" style="--i:2">30</span> <span class="palabra" style="--i:3">segundos</span></h2></div>
+    <video data-aparece width="1600" height="900" poster="../img/ferry-demo.jpg" preload="none" muted loop playsinline controls disablepictureinpicture aria-label="Ferry moviendo una cuenta de Claude a otra, vídeo de 30 segundos sin sonido">
+      <source src="../img/ferry-demo.mp4" type="video/mp4">
+    </video>
+    <p class="video-mas"><a href="https://www.youtube.com/watch?v=90Kfis7dQIQ" target="_blank" rel="noopener">Verlo paso a paso en YouTube</a></p>
+  </section>
 
   <section class="seccion" aria-labelledby="cmp-h">
     <div class="cabeza"><h2 id="cmp-h" data-aparece><span class="palabra" style="--i:0">Deja</span> <span class="palabra" style="--i:1">de</span> <span class="palabra" style="--i:2">rehacer</span> <span class="palabra" style="--i:3">proyectos</span> <span class="palabra" style="--i:4">a</span> <span class="palabra" style="--i:5">mano</span></h2><p data-aparece style="--retraso:.2s">Claude solo une una cuenta personal a una de empresa si las dos usan el mismo correo, y entonces lo mueve todo. Cualquier otro cambio había que hacerlo pieza a pieza.</p></div>
@@ -255,6 +263,18 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   ['how', 'account', 'backup', 'teams', 'privacy', 'faq'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+})();
+(function () {
+  // The demo plays by itself while it is on screen, unless the visitor paused it or prefers less motion
+  var v = document.querySelector('.video video');
+  if (!v || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var solo = false, parado = false;
+  v.addEventListener('pause', function () { if (!solo && !v.ended) parado = true; solo = false; });
+  v.addEventListener('play', function () { parado = false; });
+  new IntersectionObserver(function (e) {
+    if (e[0].isIntersecting) { if (!parado) { var p = v.play(); if (p) p.catch(function () {}); } }
+    else if (!v.paused) { solo = true; v.pause(); }
+  }, { threshold: 0.4 }).observe(v);
 })();
 (function () {
   // "Moving several people at your company?" form (#teams). Sent to the Ferry inbox by /api/teams.

@@ -4,6 +4,7 @@ import os
 
 STORE = 'https://chromewebstore.google.com/detail/hflghkalnkgcmkpppfkpddelokimodag'
 EMAIL = 'support@getferry.net'
+YOUTUBE = 'https://www.youtube.com/watch?v=90Kfis7dQIQ'
 
 def svg(body, stroke='currentColor', width='1.8'):
     return (f'<svg viewBox="0 0 24 24" fill="none" stroke="{stroke}" stroke-width="{width}" '
@@ -34,6 +35,7 @@ T = {
   h1='Move your Claude projects to another account',
   lead='Projects, chats and memory, between any two claude.ai accounts, even with different emails. Personal, work or school. You pick exactly what comes along.',
   cta='Add to Chrome for free', see='See how it works',
+  vid_h='See it in 30 seconds', vid_label='Ferry moving a Claude account to another one, 30-second video without sound', vid_yt='Watch it step by step on YouTube',
   c1='Product launch is now in your work account', c1s='Just now',
   c2='42 chats saved, 12 brought in', c2s='The rest stay in your ZIP',
   c3='Project memory added as CONTEXT.md',
@@ -96,6 +98,7 @@ T = {
   h1='Lleva tus proyectos de Claude a otra cuenta',
   lead='Proyectos, chats y memoria, entre dos cuentas de claude.ai cualesquiera, aunque tengan correos distintos. Personal, del trabajo o de la universidad. Tú eliges exactamente qué se lleva.',
   cta='Añadir a Chrome gratis', see='Mira cómo funciona',
+  vid_h='Míralo en 30 segundos', vid_label='Ferry moviendo una cuenta de Claude a otra, vídeo de 30 segundos sin sonido', vid_yt='Verlo paso a paso en YouTube',
   c1='Product launch ya está en tu cuenta del trabajo', c1s='Ahora mismo',
   c2='42 chats guardados, 12 traídos', c2s='El resto se queda en tu ZIP',
   c3='Memoria del proyecto añadida como CONTEXTO.md',
@@ -334,7 +337,7 @@ def page(t):
     <p class="entrada">{t['lead']}</p>
     <div class="acciones">
       <a class="boton boton-oscuro" href="{STORE}">{t['cta']}</a>
-      <a class="boton boton-claro" href="#how">{t['see']}</a>
+      <a class="boton boton-claro" href="#video">{t['see']}</a>
     </div>
     <div class="pila" aria-hidden="true">
       <div class="aviso-tarjeta t1"><span class="icono">{svg(BARCO, '#0F1417', '1.9')}</span><span><strong>{t['c1']}</strong><small>{t['c1s']}</small></span></div>
@@ -344,6 +347,14 @@ def page(t):
     <p class="legal">{t['legal']}</p>
   </div>
 </div>
+
+  <section class="seccion video" id="video" aria-labelledby="video-h">
+    <div class="cabeza">{h2('video-h', t['vid_h'])}</div>
+    <video data-aparece width="1600" height="900" poster="{t['base']}img/ferry-demo.jpg" preload="none" muted loop playsinline controls disablepictureinpicture aria-label="{t['vid_label']}">
+      <source src="{t['base']}img/ferry-demo.mp4" type="video/mp4">
+    </video>
+    <p class="video-mas"><a href="{YOUTUBE}" target="_blank" rel="noopener">{t['vid_yt']}</a></p>
+  </section>
 
   <section class="seccion" aria-labelledby="cmp-h">
     <div class="cabeza">{h2('cmp-h', t['cmp_h'])}<p data-aparece style="--retraso:.2s">{t['cmp_p']}</p></div>
@@ -492,6 +503,18 @@ def page(t):
     }});
   }}, {{ rootMargin: '-45% 0px -50% 0px' }});
   ['how', 'account', 'backup', 'teams', 'privacy', 'faq'].forEach(function (id) {{ var s = document.getElementById(id); if (s) io.observe(s); }});
+}})();
+(function () {{
+  // The demo plays by itself while it is on screen, unless the visitor paused it or prefers less motion
+  var v = document.querySelector('.video video');
+  if (!v || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var solo = false, parado = false;
+  v.addEventListener('pause', function () {{ if (!solo && !v.ended) parado = true; solo = false; }});
+  v.addEventListener('play', function () {{ parado = false; }});
+  new IntersectionObserver(function (e) {{
+    if (e[0].isIntersecting) {{ if (!parado) {{ var p = v.play(); if (p) p.catch(function () {{}}); }} }}
+    else if (!v.paused) {{ solo = true; v.pause(); }}
+  }}, {{ threshold: 0.4 }}).observe(v);
 }})();
 (function () {{
   // "Moving several people at your company?" form (#teams). Sent to the Ferry inbox by /api/teams.

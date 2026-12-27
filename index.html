@@ -55,7 +55,7 @@
     <p class="entrada">Projects, chats and memory, between any two claude.ai accounts, even with different emails. Personal, work or school. You pick exactly what comes along.</p>
     <div class="acciones">
       <a class="boton boton-oscuro" href="https://chromewebstore.google.com/detail/hflghkalnkgcmkpppfkpddelokimodag">Add to Chrome for free</a>
-      <a class="boton boton-claro" href="#how">See how it works</a>
+      <a class="boton boton-claro" href="#video">See how it works</a>
     </div>
     <div class="pila" aria-hidden="true">
       <div class="aviso-tarjeta t1"><span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1417" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16l-2.2 4.2a2 2 0 0 1-1.8 1.1H8a2 2 0 0 1-1.8-1.1z"/><path d="M7 14V9.5h8.5L18 14"/><path d="M10 9.5V6.5h3"/></svg></span><span><strong>Product launch is now in your work account</strong><small>Just now</small></span></div>
@@ -65,6 +65,14 @@
     <p class="legal">Independent tool, not affiliated with Anthropic.</p>
   </div>
 </div>
+
+  <section class="seccion video" id="video" aria-labelledby="video-h">
+    <div class="cabeza"><h2 id="video-h" data-aparece><span class="palabra" style="--i:0">See</span> <span class="palabra" style="--i:1">it</span> <span class="palabra" style="--i:2">in</span> <span class="palabra" style="--i:3">30</span> <span class="palabra" style="--i:4">seconds</span></h2></div>
+    <video data-aparece width="1600" height="900" poster="img/ferry-demo.jpg" preload="none" muted loop playsinline controls disablepictureinpicture aria-label="Ferry moving a Claude account to another one, 30-second video without sound">
+      <source src="img/ferry-demo.mp4" type="video/mp4">
+    </video>
+    <p class="video-mas"><a href="https://www.youtube.com/watch?v=90Kfis7dQIQ" target="_blank" rel="noopener">Watch it step by step on YouTube</a></p>
+  </section>
 
   <section class="seccion" aria-labelledby="cmp-h">
     <div class="cabeza"><h2 id="cmp-h" data-aparece><span class="palabra" style="--i:0">Stop</span> <span class="palabra" style="--i:1">rebuilding</span> <span class="palabra" style="--i:2">projects</span> <span class="palabra" style="--i:3">by</span> <span class="palabra" style="--i:4">hand</span></h2><p data-aparece style="--retraso:.2s">Claude only merges a personal account into a work one when both use the same email, and then it moves everything. Any other move meant doing it piece by piece.</p></div>
@@ -255,6 +263,18 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   ['how', 'account', 'backup', 'teams', 'privacy', 'faq'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+})();
+(function () {
+  // The demo plays by itself while it is on screen, unless the visitor paused it or prefers less motion
+  var v = document.querySelector('.video video');
+  if (!v || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var solo = false, parado = false;
+  v.addEventListener('pause', function () { if (!solo && !v.ended) parado = true; solo = false; });
+  v.addEventListener('play', function () { parado = false; });
+  new IntersectionObserver(function (e) {
+    if (e[0].isIntersecting) { if (!parado) { var p = v.play(); if (p) p.catch(function () {}); } }
+    else if (!v.paused) { solo = true; v.pause(); }
+  }, { threshold: 0.4 }).observe(v);
 })();
 (function () {
   // "Moving several people at your company?" form (#teams). Sent to the Ferry inbox by /api/teams.
