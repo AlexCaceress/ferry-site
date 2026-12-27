@@ -35,10 +35,7 @@ T = {
   h1='Move your Claude projects to another account',
   lead='Projects, chats and memory, between any two claude.ai accounts, even with different emails. Personal, work or school. You pick exactly what comes along.',
   cta='Add to Chrome for free', see='See how it works',
-  vid_h='See it in 30 seconds', vid_label='Ferry moving a Claude account to another one, 30-second video without sound', vid_yt='Watch it step by step on YouTube',
-  c1='Product launch is now in your work account', c1s='Just now',
-  c2='42 chats saved, 12 brought in', c2s='The rest stay in your ZIP',
-  c3='Project memory added as CONTEXT.md',
+  vid_label='Ferry moving a Claude account to another one, 30-second video without sound', vid_yt='Watch it step by step on YouTube',
   legal='Independent tool, not affiliated with Anthropic.',
   cmp_h='Stop rebuilding projects by hand', cmp_p='Claude only merges a personal account into a work one when both use the same email, and then it moves everything. Any other move meant doing it piece by piece.',
   hand_h='By hand', hand=['Download every file, one by one', 'Copy and paste the instructions', 'Create the project again from scratch', 'Paste old chats back in, one at a time', 'Lose what Claude remembered'],
@@ -98,10 +95,7 @@ T = {
   h1='Lleva tus proyectos de Claude a otra cuenta',
   lead='Proyectos, chats y memoria, entre dos cuentas de claude.ai cualesquiera, aunque tengan correos distintos. Personal, del trabajo o de la universidad. Tú eliges exactamente qué se lleva.',
   cta='Añadir a Chrome gratis', see='Mira cómo funciona',
-  vid_h='Míralo en 30 segundos', vid_label='Ferry moviendo una cuenta de Claude a otra, vídeo de 30 segundos sin sonido', vid_yt='Verlo paso a paso en YouTube',
-  c1='Product launch ya está en tu cuenta del trabajo', c1s='Ahora mismo',
-  c2='42 chats guardados, 12 traídos', c2s='El resto se queda en tu ZIP',
-  c3='Memoria del proyecto añadida como CONTEXTO.md',
+  vid_label='Ferry moviendo una cuenta de Claude a otra, vídeo de 30 segundos sin sonido', vid_yt='Verlo paso a paso en YouTube',
   legal='Herramienta independiente, no afiliada a Anthropic.',
   cmp_h='Deja de rehacer proyectos a mano', cmp_p='Claude solo une una cuenta personal a una de empresa si las dos usan el mismo correo, y entonces lo mueve todo. Cualquier otro cambio había que hacerlo pieza a pieza.',
   hand_h='A mano', hand=['Descargar los archivos uno a uno', 'Copiar y pegar las instrucciones', 'Crear el proyecto otra vez desde cero', 'Pegar los chats antiguos uno a uno', 'Perder lo que Claude recordaba'],
@@ -325,36 +319,27 @@ def page(t):
   <div class="anillo anillo-2" aria-hidden="true"></div>
   <div class="anillo anillo-3" aria-hidden="true"></div>
   <div class="brillo" aria-hidden="true"></div>
-  <div class="orbita o1" aria-hidden="true">{svg(CARPETA)}</div>
-  <div class="orbita o2" aria-hidden="true">{svg(CHAT)}</div>
-  <div class="orbita o3" aria-hidden="true">{svg(DOC)}</div>
-  <div class="orbita o4" aria-hidden="true">{svg(ESTRELLA)}</div>
-  <div class="orbita o5" aria-hidden="true">{svg(ZIP)}</div>
-  <div class="orbita o6 acento" aria-hidden="true">{svg(BARCO, '#0F1417', '1.9')}</div>
   <div class="centro" id="contenido">
-    <div class="chips">{chips}</div>
-    <h1>{palabras(t['h1'])}</h1>
-    <p class="entrada">{t['lead']}</p>
-    <div class="acciones">
-      <a class="boton boton-oscuro" href="{STORE}">{t['cta']}</a>
-      <a class="boton boton-claro" href="#video">{t['see']}</a>
+    <div class="p-titulo">
+      <div class="chips">{chips}</div>
+      <h1>{palabras(t['h1'])}</h1>
     </div>
-    <div class="pila" aria-hidden="true">
-      <div class="aviso-tarjeta t1"><span class="icono">{svg(BARCO, '#0F1417', '1.9')}</span><span><strong>{t['c1']}</strong><small>{t['c1s']}</small></span></div>
-      <div class="aviso-tarjeta t2"><span class="icono">{svg(CHAT)}</span><span><strong>{t['c2']}</strong><small>{t['c2s']}</small></span></div>
-      <div class="aviso-tarjeta t3"><span class="icono">{svg(DOC)}</span><span><strong>{t['c3']}</strong></span></div>
+    <div class="p-resto">
+      <p class="entrada">{t['lead']}</p>
+      <div class="acciones">
+        <a class="boton boton-oscuro" href="{STORE}">{t['cta']}</a>
+        <a class="boton boton-claro" href="#how">{t['see']}</a>
+      </div>
+      <p class="legal">{t['legal']}</p>
     </div>
-    <p class="legal">{t['legal']}</p>
+    <div class="p-video">
+      <video width="1600" height="900" poster="{t['base']}img/ferry-demo.jpg" preload="none" muted loop playsinline controls disablepictureinpicture aria-label="{t['vid_label']}">
+        <source src="{t['base']}img/ferry-demo.mp4" type="video/mp4">
+      </video>
+      <p class="video-mas"><a href="{YOUTUBE}" target="_blank" rel="noopener">{t['vid_yt']}</a></p>
+    </div>
   </div>
 </div>
-
-  <section class="seccion video" id="video" aria-labelledby="video-h">
-    <div class="cabeza">{h2('video-h', t['vid_h'])}</div>
-    <video data-aparece width="1600" height="900" poster="{t['base']}img/ferry-demo.jpg" preload="none" muted loop playsinline controls disablepictureinpicture aria-label="{t['vid_label']}">
-      <source src="{t['base']}img/ferry-demo.mp4" type="video/mp4">
-    </video>
-    <p class="video-mas"><a href="{YOUTUBE}" target="_blank" rel="noopener">{t['vid_yt']}</a></p>
-  </section>
 
   <section class="seccion" aria-labelledby="cmp-h">
     <div class="cabeza">{h2('cmp-h', t['cmp_h'])}<p data-aparece style="--retraso:.2s">{t['cmp_p']}</p></div>
@@ -506,7 +491,7 @@ def page(t):
 }})();
 (function () {{
   // The demo plays by itself while it is on screen, unless the visitor paused it or prefers less motion
-  var v = document.querySelector('.video video');
+  var v = document.querySelector('.p-video video');
   if (!v || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var solo = false, parado = false;
   v.addEventListener('pause', function () {{ if (!solo && !v.ended) parado = true; solo = false; }});
