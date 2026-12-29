@@ -41,16 +41,16 @@ T = {
   hand_h='By hand', hand=['Download every file, one by one', 'Copy and paste the instructions', 'Create the project again from scratch', 'Paste old chats back in, one at a time', 'Lose what Claude remembered'],
   ferry_h='With Ferry', ferry=['Save the whole project as one ZIP', 'Log in to the other account', 'Bring it in with one click', 'Memory comes along as CONTEXT.md'],
   how_h='Three steps', how_p='Ferry opens in a side panel next to claude.ai, so you never leave the page.',
-  s1h='Take it from the old account', s1='Pick a project or any chat and save it. You get one ZIP file with everything inside.',
-  s1a='Product launch', s1b='Yesterday', s1c='Thesis research', s1d='3 days ago', s1btn='Save "Product launch"',
-  s2h='Switch accounts', s2='Log in to claude.ai with the account you want to move to.',
+  s1h='Take it from the old account', s1='Save your whole account in one ZIP. Or just one project or one chat.',
+  s1a='Product launch', s1c='Thesis research', m_p='Projects', m_c='Chats', m_m='Memory', s1mn='Yes', s1btn='Save the whole account',
+  s2h='Switch accounts', s2='Log in to claude.ai with your new account, even if it uses a different email.',
   s2a='Personal', s2am='you@gmail.com', s2b='Work', s2bm='you@company.com',
-  s3h='Bring it in', s3='Open Ferry again, choose the file and pick what to include. Then one click.',
-  s3a='Instructions', s3b='Files', s3bn='6', s3c='Chats', s3cn='12 of 42', s3btn='Bring project',
-  what_h='What comes with you', what_p='Ferry recreates the project as a private project in the new account.',
-  w1h='Projects', w1='Instructions, knowledge files, project memory and the chats inside.',
-  w2h='Single chats', w2='Search every chat, in a project or not, and continue it in the other account with its original title.',
-  w3h='Account memory', w3tag='Optional', w3='What Claude remembers about you. Off by default, so personal details stay out of a work account.',
+  s3h='Bring it in', s3='Open the ZIP with Ferry and pick the chats you want to keep using.',
+  s3pn='2 of 2', s3cn='4 of 8', s3mn='Optional', s3btn='Bring account',
+  what_h='What comes with you', what_p='You choose how much to take.',
+  w1h='Your whole account', w1='All your projects, chats and memory in one file. Your memory only moves to the new account if you tick it.',
+  w2h='One project', w2='With its instructions, files, memory and chats.',
+  w3h='One chat', w3='It opens in the new account with its title and the old conversation attached, so you can carry on.',
   priv_h='No servers in the middle', priv_p='Ferry runs in your browser. Your data goes from claude.ai to your computer and back, and nowhere else.',
   p1h='Nothing to sign up for', p1='Ferry uses the claude.ai session you already have. There is no Ferry account.',
   p2h='No tracking', p2='The extension has no analytics and no ads. Your data is never sold or shared.',
@@ -59,7 +59,7 @@ T = {
   faq_h='Questions',
   faq=[
    ('Is Ferry made by Anthropic?', 'No. Ferry is an independent tool. It is not made, endorsed or supported by Anthropic. Claude is a trademark of Anthropic.'),
-   ('Is it free?', 'There is a free plan: 10 chats and 2 projects in total, plus your memory, with no sign-up. Pro removes the limits and adds automatic backup for $3 a month or $24 a year, with a 7-day refund. Pro is not on sale yet: until then, the first 50 people can use it for free: unlock it with your email inside Ferry.'),
+   ('Is it free?', 'There is a free plan: 10 chats and 2 projects in total, plus your memory, with no sign-up. Pro removes the limits and adds automatic backup for $3 a month or $24 a year, with a 7-day refund. Pro is not on sale yet. Until then, the first 50 people can use it for free: unlock it with your email inside Ferry.'),
    ("Doesn't Claude already do this?", 'Only in one case: when you join a Team or Enterprise plan with the same email as your personal account, Claude can move that whole account into it. It cannot move between different emails, from a work account to a personal one, or between two personal accounts, and you cannot choose what moves. Ferry handles all of those.'),
    ('Which accounts does it work with?', 'Any claude.ai account you can log in to in Chrome. Ferry works on the claude.ai website, not inside the desktop or mobile apps.'),
    ('Does it move what Claude remembers?', 'Project memory comes as a CONTEXT.md file in the new project, so Claude can read it from the first chat. Account memory is optional and comes as an ABOUT-ME.md file.'),
@@ -101,16 +101,16 @@ T = {
   hand_h='A mano', hand=['Descargar los archivos uno a uno', 'Copiar y pegar las instrucciones', 'Crear el proyecto otra vez desde cero', 'Pegar los chats antiguos uno a uno', 'Perder lo que Claude recordaba'],
   ferry_h='Con Ferry', ferry=['Guardar el proyecto entero en un ZIP', 'Entrar en la otra cuenta', 'Traerlo con un clic', 'La memoria llega como CONTEXTO.md'],
   how_h='Tres pasos', how_p='Ferry se abre en un panel lateral junto a claude.ai, así que no sales de la página.',
-  s1h='Llévatelo de la cuenta antigua', s1='Elige un proyecto o cualquier chat y guárdalo. Obtienes un único ZIP con todo dentro.',
-  s1a='Product launch', s1b='Ayer', s1c='Thesis research', s1d='Hace 3 días', s1btn='Guardar "Product launch"',
-  s2h='Cambia de cuenta', s2='Entra en claude.ai con la cuenta a la que quieres moverlo.',
+  s1h='Llévatelo de la cuenta antigua', s1='Guarda toda tu cuenta en un ZIP. O solo un proyecto o un chat.',
+  s1a='Product launch', s1c='Thesis research', m_p='Proyectos', m_c='Chats', m_m='Memoria', s1mn='Sí', s1btn='Guardar toda la cuenta',
+  s2h='Cambia de cuenta', s2='Entra en claude.ai con tu cuenta nueva, aunque tenga otro correo.',
   s2a='Personal', s2am='tu@gmail.com', s2b='Trabajo', s2bm='tu@empresa.com',
-  s3h='Tráelo', s3='Abre Ferry otra vez, elige el archivo y marca qué incluir. Luego, un clic.',
-  s3a='Instrucciones', s3b='Archivos', s3bn='6', s3c='Chats', s3cn='12 de 42', s3btn='Traer proyecto',
-  what_h='Lo que viaja contigo', what_p='Ferry vuelve a crear el proyecto como proyecto privado en la cuenta nueva.',
-  w1h='Proyectos', w1='Instrucciones, archivos de conocimiento, memoria del proyecto y sus chats.',
-  w2h='Chats sueltos', w2='Busca cualquier chat, esté o no en un proyecto, y síguelo en la otra cuenta con su título original.',
-  w3h='Memoria de la cuenta', w3tag='Opcional', w3='Lo que Claude recuerda de ti. Viene desmarcada, para que tus datos personales no acaben en la cuenta del trabajo.',
+  s3h='Tráelo', s3='Abre el ZIP con Ferry y elige los chats que quieres seguir usando.',
+  s3pn='2 de 2', s3cn='4 de 8', s3mn='Opcional', s3btn='Traer cuenta',
+  what_h='Lo que viaja contigo', what_p='Tú eliges cuánto te llevas.',
+  w1h='Toda tu cuenta', w1='Todos tus proyectos, chats y memoria en un solo archivo. Tu memoria solo pasa a la otra cuenta si la marcas.',
+  w2h='Un proyecto', w2='Con sus instrucciones, archivos, memoria y chats.',
+  w3h='Un chat', w3='Se abre en la cuenta nueva con su título y la conversación anterior adjunta, para que sigas donde estabas.',
   priv_h='Sin servidores de por medio', priv_p='Ferry funciona en tu navegador. Tus datos van de claude.ai a tu ordenador y de vuelta, y a ningún otro sitio.',
   p1h='Sin registrarte', p1='Ferry usa la sesión de claude.ai que ya tienes. No existe una cuenta de Ferry.',
   p2h='Sin seguimiento', p2='La extensión no lleva analíticas ni anuncios. Tus datos nunca se venden ni se comparten.',
@@ -119,7 +119,7 @@ T = {
   faq_h='Preguntas',
   faq=[
    ('¿Ferry es de Anthropic?', 'No. Ferry es una herramienta independiente. No está hecha, respaldada ni soportada por Anthropic. Claude es una marca de Anthropic.'),
-   ('¿Es gratis?', 'Hay un plan gratis: 10 chats y 2 proyectos en total, más tu memoria, sin registrarte. Pro quita los límites y añade la copia automática por 3 € al mes o 24 € al año, con devolución en 7 días. Pro todavía no está a la venta: hasta entonces, los 50 primeros lo usan gratis: desbloquéalo con tu correo dentro de Ferry.'),
+   ('¿Es gratis?', 'Hay un plan gratis: 10 chats y 2 proyectos en total, más tu memoria, sin registrarte. Pro quita los límites y añade la copia automática por 3 € al mes o 24 € al año, con devolución en 7 días. Pro todavía no está a la venta. Hasta entonces, los 50 primeros lo usan gratis: desbloquéalo con tu correo dentro de Ferry.'),
    ('¿Claude no hace ya esto?', 'Solo en un caso: si te unes a un plan Team o Enterprise con el mismo correo que tu cuenta personal, Claude puede mover esa cuenta entera allí. No puede mover entre correos distintos, de una cuenta del trabajo a una personal ni entre dos cuentas personales, y no te deja elegir qué se mueve. Ferry hace todo eso.'),
    ('¿Con qué cuentas funciona?', 'Con cualquier cuenta de claude.ai en la que puedas entrar desde Chrome. Ferry funciona en la web de claude.ai, no dentro de las apps de escritorio o móvil.'),
    ('¿Se lleva lo que Claude recuerda?', 'La memoria del proyecto llega como un archivo CONTEXTO.md en el proyecto nuevo, así Claude la puede leer desde el primer chat. La memoria de la cuenta es opcional y llega como un archivo SOBRE-MI.md.'),
@@ -268,6 +268,7 @@ def page(t):
     mano = ''.join(f'<li>{svg(NO, "#8A9398", "2")}{x}</li>' for x in t['hand'])
     ferry = ''.join(f'<li>{svg(OK, "#16803C", "2.2")}{x}</li>' for x in t['ferry'])
     check = f'<span class="check">{svg(OK, "#FFFFFF", "3.2")}</span>'
+    vacio = '<span class="check vacio"></span>'
     faq = '\n'.join(f'      <details><summary>{q}</summary><p>{a}</p></details>' for q, a in t['faq'])
     # Sections in the menu, in page order (the menu marks the one on screen)
     menu = [('how', t['nav_how']), ('account', t['nav_pro']), ('backup', t['nav_backup']), ('teams', t['nav_teams']),
@@ -362,8 +363,9 @@ def page(t):
     <ol class="pasos">
       <li class="paso" data-aparece><h3>{t['s1h']}</h3><p>{t['s1']}</p>
         <div class="mini" aria-hidden="true">
-          <div class="mini-fila"><span class="radio"></span><b>{t['s1a']}</b><small>{t['s1b']}</small></div>
-          <div class="mini-fila"><span class="radio" style="border:1.5px solid #9AA3A8"></span>{t['s1c']}<small>{t['s1d']}</small></div>
+          <div class="mini-fila">{t['m_p']}<small>2</small></div>
+          <div class="mini-fila">{t['m_c']}<small>8</small></div>
+          <div class="mini-fila">{t['m_m']}<small>{t['s1mn']}</small></div>
           <div class="mini-boton">{t['s1btn']}</div>
         </div></li>
       <li class="paso" data-aparece style="--retraso:.12s"><h3>{t['s2h']}</h3><p>{t['s2']}</p>
@@ -376,9 +378,9 @@ def page(t):
         </div></li>
       <li class="paso" data-aparece style="--retraso:.24s"><h3>{t['s3h']}</h3><p>{t['s3']}</p>
         <div class="mini" aria-hidden="true">
-          <div class="mini-fila">{check}{t['s3a']}</div>
-          <div class="mini-fila">{check}{t['s3b']}<small>{t['s3bn']}</small></div>
-          <div class="mini-fila">{check}{t['s3c']}<small>{t['s3cn']}</small></div>
+          <div class="mini-fila">{check}{t['m_p']}<small>{t['s3pn']}</small></div>
+          <div class="mini-fila">{check}{t['m_c']}<small>{t['s3cn']}</small></div>
+          <div class="mini-fila">{vacio}{t['m_m']}<small>{t['s3mn']}</small></div>
           <div class="mini-boton">{t['s3btn']}</div>
         </div></li>
     </ol>
@@ -387,9 +389,9 @@ def page(t):
   <section class="seccion" aria-labelledby="what-h">
     <div class="cabeza">{h2('what-h', t['what_h'])}<p data-aparece style="--retraso:.2s">{t['what_p']}</p></div>
     <div class="carga">
-      <article data-aparece><div class="icono">{svg(CARPETA)}</div><h3>{t['w1h']}</h3><p>{t['w1']}</p></article>
-      <article data-aparece style="--retraso:.12s"><div class="icono">{svg(CHAT)}</div><h3>{t['w2h']}</h3><p>{t['w2']}</p></article>
-      <article data-aparece style="--retraso:.24s"><div class="icono">{svg(PERSONA)}</div><h3>{t['w3h']} <em>{t['w3tag']}</em></h3><p>{t['w3']}</p></article>
+      <article data-aparece><div class="icono">{svg(ZIP)}</div><h3>{t['w1h']}</h3><p>{t['w1']}</p></article>
+      <article data-aparece style="--retraso:.12s"><div class="icono">{svg(CARPETA)}</div><h3>{t['w2h']}</h3><p>{t['w2']}</p></article>
+      <article data-aparece style="--retraso:.24s"><div class="icono">{svg(CHAT)}</div><h3>{t['w3h']}</h3><p>{t['w3']}</p></article>
     </div>
   </section>
 

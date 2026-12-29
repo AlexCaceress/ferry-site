@@ -161,6 +161,7 @@ h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.08; margin: 0; }
 .radio { width: 16px; height: 16px; border-radius: 50%; border: 5px solid var(--tinta); }
 .check { width: 16px; height: 16px; border-radius: 5px; background: var(--tinta); display: flex; align-items: center; justify-content: center; }
 .check svg { width: 10px; height: 10px; }
+.mini .check.vacio { background: #fff; border: 1.5px solid #9AA3A8; }
 .mini-boton { margin-top: 10px; text-align: center; font-weight: 600; padding: 10px; border-radius: 10px; background: var(--grafito); color: var(--amarillo); }
 .cuentas { display: flex; align-items: center; gap: 10px; }
 .cuentas svg { width: 20px; height: 20px; }
