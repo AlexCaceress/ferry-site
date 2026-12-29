@@ -347,6 +347,43 @@ async function pro(request, env, ctx) {
 // it here only when the person asks; it arrives in the Ferry inbox and is counted as pro_acceso
 // (plus pro_acceso_<reason>). The extension has no permission for getferry.net, so this answers the
 // cross-origin request from Ferry's own pages (chrome-extension://…) and nothing else.
+// Pro early access is free for the first 50 people. Table "pro" keeps one row per person: a fingerprint
+// of the email (SHA-256, never the email itself), its state ('dentro' has Pro, 'espera' came too late) and the day.
+const PLAZAS_PRO = 50;
+// What Ferry tells whoever comes too late: 'semana' (Pro goes on sale next week) or 'pronto' (soon).
+const PRO_A_LA_VENTA = 'semana';
+
+async function huella(email) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ferry-pro:' + email.toLowerCase()));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+}
+
+// → { dentro, nuevo }. Someone who already has Pro always keeps it, on any computer.
+// If the database fails, the door stays open: better one person too many than an error.
+async function plaza(env, email, sinTope) {
+  try {
+    const h = await huella(email);
+    const ya = await env.STATS.prepare('SELECT estado FROM pro WHERE huella = ?1').bind(h).first();
+    if (ya && ya.estado === 'dentro') return { dentro: true, nuevo: false };
+    const { n } = await env.STATS.prepare("SELECT COUNT(*) AS n FROM pro WHERE estado = 'dentro'").first();
+    const dentro = sinTope || n < PLAZAS_PRO;
+    if (ya && !dentro) return { dentro, nuevo: false };
+    await env.STATS.prepare(
+      'INSERT INTO pro (huella, estado, dia) VALUES (?1, ?2, ?3) ON CONFLICT (huella) DO UPDATE SET estado = ?2, dia = ?3'
+    ).bind(h, dentro ? 'dentro' : 'espera', new Date().toISOString().slice(0, 10)).run();
+    return { dentro, nuevo: true };
+  } catch (e) {
+    console.error('pro places failed', e && e.message);
+    return { dentro: true, nuevo: true };
+  }
+}
+
+async function soltarPlaza(env, email) {
+  try {
+    await env.STATS.prepare('DELETE FROM pro WHERE huella = ?1').bind(await huella(email)).run();
+  } catch (e) { console.error('pro places failed', e && e.message); }
+}
+
 const MOTIVOS_ACCESO = ['chats', 'proyectos', 'cuenta', 'interes'];
 const ORIGEN_EXTENSION = /^chrome-extension:\/\/[a-p]{32}$/;
 
@@ -373,18 +410,22 @@ async function acceso(request, env, ctx) {
   const version = versionValida(data.version);
   const lang = data.lang === 'es' ? 'es' : 'en';
   const porque = { chats: 'used the 10 free chats', proyectos: 'used the 2 free projects', cuenta: 'whole account bigger than the free plan', interes: 'pressed "I\'m interested" before reaching the limit' }[motivo];
+  // Ferry 1.0.x does not know the "no places left" answer and never mentions the 50: it always gets Pro
+  const { dentro, nuevo } = await plaza(env, email, /^1\.0\./.test(version || ''));
+  const respuesta = dentro ? { ok: true } : { ok: false, error: 'lleno', cuando: PRO_A_LA_VENTA };
+  if (!nuevo) return cors(request, json(respuesta));
   const now = new Date();
   const raw = [
     `From: Ferry pro <${FROM}>`,
     `To: ${TO}`,
     `Reply-To: ${email}`,
-    'Subject: Ferry pro: early access',
+    'Subject: Ferry pro: ' + (dentro ? 'early access' : 'waiting for Pro'),
     `Date: ${now.toUTCString()}`,
     `Message-ID: <${crypto.randomUUID()}@getferry.net>`,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=utf-8',
     '',
-    'Someone unlocked Pro early access (free until Pro launches).',
+    dentro ? 'Someone unlocked Pro early access (free until Pro launches).' : `The ${PLAZAS_PRO} free places are taken. This person does NOT have Pro and wants to know when it goes on sale.`,
     'Write to them before charging anything.',
     '',
     `Email: ${email}`,
@@ -397,13 +438,15 @@ async function acceso(request, env, ctx) {
     await env.AVISO.send(new EmailMessage(FROM, TO, raw));
   } catch (e) {
     console.error('acceso send failed', e && e.message);
+    // The email only reaches us in that message: forget the place so that a retry sends it again
+    await soltarPlaza(env, email);
     return cors(request, json({ ok: false, error: 'send' }, 502));
   }
   ctx.waitUntil(Promise.all([
-    contar(env, 'pro_acceso', version, ''),
-    contar(env, 'pro_acceso_' + motivo, version, ''),
+    contar(env, dentro ? 'pro_acceso' : 'pro_espera', version, ''),
+    contar(env, (dentro ? 'pro_acceso_' : 'pro_espera_') + motivo, version, ''),
   ]).catch((e) => console.error('count failed', e && e.message)));
-  return cors(request, json({ ok: true }));
+  return cors(request, json(respuesta));
 }
 
 // The demo video. Static assets ignore Range requests, and Safari needs them to play video,
