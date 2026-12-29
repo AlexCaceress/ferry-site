@@ -347,7 +347,7 @@ async function pro(request, env, ctx) {
 // it here only when the person asks; it arrives in the Ferry inbox and is counted as pro_acceso
 // (plus pro_acceso_<reason>). The extension has no permission for getferry.net, so this answers the
 // cross-origin request from Ferry's own pages (chrome-extension://…) and nothing else.
-const MOTIVOS_ACCESO = ['chats', 'proyectos', 'cuenta'];
+const MOTIVOS_ACCESO = ['chats', 'proyectos', 'cuenta', 'interes'];
 const ORIGEN_EXTENSION = /^chrome-extension:\/\/[a-p]{32}$/;
 
 function cors(request, response) {
@@ -372,7 +372,7 @@ async function acceso(request, env, ctx) {
   const motivo = MOTIVOS_ACCESO.includes(data.motivo) ? data.motivo : 'chats';
   const version = versionValida(data.version);
   const lang = data.lang === 'es' ? 'es' : 'en';
-  const porque = { chats: 'used the 10 free chats', proyectos: 'used the 2 free projects', cuenta: 'whole account bigger than the free plan' }[motivo];
+  const porque = { chats: 'used the 10 free chats', proyectos: 'used the 2 free projects', cuenta: 'whole account bigger than the free plan', interes: 'pressed "I\'m interested" before reaching the limit' }[motivo];
   const now = new Date();
   const raw = [
     `From: Ferry pro <${FROM}>`,
@@ -384,7 +384,7 @@ async function acceso(request, env, ctx) {
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=utf-8',
     '',
-    'Someone reached the free plan limit and unlocked Pro early access (free until Pro launches).',
+    'Someone unlocked Pro early access (free until Pro launches).',
     'Write to them before charging anything.',
     '',
     `Email: ${email}`,
