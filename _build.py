@@ -1997,24 +1997,28 @@ def pro_page(t):
 </html>
 '''
 
+def marcar(html, medio, campana):
+    # Marca en los enlaces a la tienda: Google Analytics de la tienda dice desde qué página llega cada visita
+    return html.replace(f'href="{STORE}"', f'href="{STORE}?utm_source=getferry&amp;utm_medium={medio}&amp;utm_campaign={campana}"')
+
 here = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(os.path.join(here, 'es'), exist_ok=True)
-open(os.path.join(here, 'index.html'), 'w', encoding='utf-8').write(page(T['en']))
-open(os.path.join(here, 'es', 'index.html'), 'w', encoding='utf-8').write(page(T['es']))
+open(os.path.join(here, 'index.html'), 'w', encoding='utf-8').write(marcar(page(T['en']), 'home', 'en'))
+open(os.path.join(here, 'es', 'index.html'), 'w', encoding='utf-8').write(marcar(page(T['es']), 'home', 'es'))
 for ruta, g in [(('guides', 'move-claude-projects-to-another-account'), G['en']), (('es', 'guias', 'mover-proyectos-de-claude-a-otra-cuenta'), G['es']), (('guides', 'move-claude-chats-to-another-account'), G2['en']), (('es', 'guias', 'mover-chats-de-claude-a-otra-cuenta'), G2['es'])] + G3_RUTAS:
     d = os.path.join(here, *ruta)
     os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(guide(g))
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(marcar(guide(g), 'guide', ruta[-1]))
 for ruta, t in [(('pro',), P['en']), (('es', 'pro'), P['es'])]:
     d = os.path.join(here, *ruta)
     os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(pro_page(t))
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(marcar(pro_page(t), 'pro', ruta[0]))
 for ruta, w in [(('welcome',), W['en']), (('es', 'bienvenida'), W['es'])]:
     d = os.path.join(here, *ruta)
     os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(bienvenida(w))
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(marcar(bienvenida(w), 'welcome', ruta[-1]))
 for ruta, f in [(('bye',), F['bye_en']), (('es', 'adios'), F['bye_es']), (('report',), F['report_en']), (('es', 'problema'), F['report_es'])]:
     d = os.path.join(here, *ruta)
     os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(feedback(f))
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(marcar(feedback(f), 'form', ruta[-1]))
 print('ok')
